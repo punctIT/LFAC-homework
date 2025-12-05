@@ -1,0 +1,48 @@
+main - > SPAWN
+class -> Agent
+new -> Buy
+delete -> sell
+
+
+--------STAEMENTS-------
+if -> Peek
+else -> Fallback
+while->Spectate
+for -> Burst
+return->Score
+function->func
+this->me
+zona pt campuri -> LOADOUT
+zona pt metode -> execute/action
+break -> rushB
+---------OPERATORI ---------
+operatori 
+= -> Equip
+== -> == | Ties
+&& - > Teamwork | &&
+! -> ban
+!= -> noob
+|| -> trade
+< -> lose
+> -> win
+<= -> lose_eq
+>= -> win_eq
+------VARIABILES-----
+
+int->Cash
+float->Elo
+string->nametag
+bool ->Flag
+loop ->Spinbot
+void->xen
+
+TRUE-> Alive
+FAlse -> Dead
+
+-----------reguile de alea gen parantere
+{ [Start Block]  -> PLANT
+} [End Block] -> DEFUSE
+
+
+---------FUNTION
+print -> Radio
