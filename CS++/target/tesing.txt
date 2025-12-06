@@ -1,0 +1,10 @@
+func NUME (ceva:cash) -> cash
+PLANT
+    supply ceva:cash ;
+    supply ceva3:cash;
+DEFUSE
+
+func SPAWN
+PLANT
+
+DEFUSE

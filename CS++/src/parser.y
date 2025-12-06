@@ -28,21 +28,23 @@ int errorCount = 0;
 %token NR
 %token FUNC     
 
-%token PEEK       
-%token FALLBACK   
-%token SPECTATE 
-%token BURST     
-%token RUSHB     
-%token SCORE     
+%token IF      
+%token ELSE 
+%token WHILE 
+%token FOR     
+%token BREAK     
+%token RETURN     
 %token ARROW
 
-%token AGENT      
-%token BUY       
-%token SELL       
-%token ME        
+
+%token SUPPLY
+%token CLASS      
+%token NEW      
+%token DELETE       
+%token THIS       
 %token LOADOUT    
 %token EXECUTE      
-%token SPAWN   
+%token MAIN   
   
 %token EQ
 %token NEQ
@@ -58,7 +60,7 @@ int errorCount = 0;
 %token TRUE
 %token FALSE
 
-%token RADIO;
+%token PRINT;
 
 %token<Str> ID TYPE
 %start progr
@@ -70,17 +72,8 @@ declarations : decl
 	      |  declarations decl    
 	      ;
 
-decl       :  TYPE ID ';' { 
-                              if(!current->existsId($2)) {
-                                    current->addVar($1,$2);
-                                    delete $1;
-                                    delete $2;
-                              } else {
-                                   errorCount++; 
-                                   yyerror("Variable already defined");
-                              }
-                          }
-              | func_def
+decl       :    func_def
+              | let
            ;
 
 func_def   : FUNC ID '(' list_param ')' ARROW TYPE start
@@ -88,19 +81,43 @@ func_def   : FUNC ID '(' list_param ')' ARROW TYPE start
 start      : BGIN func_body END
            ;
 
-func_body  : TYPE ID ';'
-           | func_body TYPE ID ';'
+func_body  : let
+           | func_body let
            ;
+
+let  : SUPPLY ID ':' TYPE ';' { 
+                              if(!current->existsId($2)) {
+                                    current->addVar($4,$2);
+                                    delete $4;
+                                    delete $2;
+                              } else {
+                                   errorCount++; 
+                                   yyerror("Variable already defined");
+                              }
+                          }
+    |  SUPPLY ID ':' TYPE ASSIGN  ID ';' { 
+                              if(!current->existsId($2)) {
+                                    current->addVar($4,$2);
+                                    delete $4;
+                                    delete $2;
+                              } else {
+                                   errorCount++; 
+                                   yyerror("Variable already defined");
+                              }
+                          }
+    
+    ;
 
 list_param : param
             | list_param ','  param 
             ;
+
             
-param : TYPE ID 
+param : ID ':' TYPE
       ; 
       
 
-main : BGIN list END  
+main : FUNC MAIN BGIN list END  
      ;
      
 
@@ -123,7 +140,7 @@ void yyerror(const char * s){
 }
 
 int main(int argc, char** argv){
-     yyin=fopen(argv[1],"r");
+     yyin=fopen("tesing.txt","r");
      current = new SymTable("global");
      yyparse();
      cout << "Variables:" <<endl;

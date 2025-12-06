@@ -8,27 +8,29 @@
 
 "PLANT"         { return BGIN; }     
 "DEFUSE"        { return END; }      
-"SPAWN"         { return SPAWN; }
-"Agent"         { return AGENT; } 
+"SPAWN"         { return MAIN; }
+"agent"         { return CLASS; } 
 "LOADOUT"       { return LOADOUT;}
 "EXECUTE"       { return EXECUTE;}
 "func"          { return FUNC; }  
 
 
-"Peek"          { return PEEK; }    
-"Fallback"      { return FALLBACK; } 
-"Spectate"      { return SPECTATE; } 
-"Burst"         { return BURST; }   
-"rushB"         { return RUSHB; }    
-"Score"         { return SCORE; }    
-"Radio"         { return RADIO; }   
+"supply"        { return SUPPLY; }
 
-"Buy"           { return BUY; }      
-"sell"          { return SELL; }     
-"me"            { return ME; }       
-"Equip"         { return ASSIGN; }      
+"peek"          { return IF; }    
+"fallback"      { return ELSE; } 
+"spectate"      { return WHILE; } 
+"burst"         { return FOR; }   
+"rushB"         { return BREAK; }    
+"score"         { return RETURN ; }    
+"radio"         { return PRINT; }   
 
-"Ties"          { return EQ; }      
+"buy"           { return NEW; }      
+"sell"          { return DELETE; }     
+"me"            { return THIS; }       
+"equip"         { return ASSIGN; }      
+
+"ties"          { return EQ; }      
 "=="            { return EQ; }      
 "noob"          { return NEQ; }     
 "!="            { return NEQ; }
@@ -43,7 +45,7 @@
 "lose_eq"       { return LTE; }      
 "<="            { return LTE; }
 
-"Teamwork"      { return AND; }      
+"teamwork"      { return AND; }      
 "&&"            { return AND; }
 "trade"         { return OR; }      
 "||"            { return OR; }
