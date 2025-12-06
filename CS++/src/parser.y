@@ -25,7 +25,8 @@ int errorCount = 0;
 %token BGIN      
 %token END        
 %token ASSIGN    
-%token NR     
+%token NR
+%token FUNC     
 
 %token PEEK       
 %token FALLBACK   
@@ -33,15 +34,14 @@ int errorCount = 0;
 %token BURST     
 %token RUSHB     
 %token SCORE     
-    
+%token ARROW
 
 %token AGENT      
 %token BUY       
 %token SELL       
 %token ME        
 %token LOADOUT    
-%token EXECUTE    
-%token FUNC     
+%token EXECUTE      
 %token SPAWN   
   
 %token EQ
@@ -80,7 +80,16 @@ decl       :  TYPE ID ';' {
                                    yyerror("Variable already defined");
                               }
                           }
-              | TYPE ID  '(' list_param ')' ';'
+              | func_def
+           ;
+
+func_def   : FUNC ID '(' list_param ')' ARROW TYPE start
+
+start      : BGIN func_body END
+           ;
+
+func_body  : TYPE ID ';'
+           | func_body TYPE ID ';'
            ;
 
 list_param : param

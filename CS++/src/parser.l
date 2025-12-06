@@ -49,12 +49,13 @@
 "||"            { return OR; }
 "ban"           { return NOT; }      
 "!"             { return NOT; }
+"->"            { return ARROW; }
 
-"cash"  { yylval.Str = new string("int"); return TYPE; }
-"elo"   { yylval.Str = new string("float"); return TYPE; }
-"nametag" { yylval.Str = new string("string"); return TYPE; }
-"flag"   { yylval.Str = new string("bool"); return TYPE; }
-"xen"    { yylval.Str = new string("void"); return TYPE; }
+"cash"  { yylval.Str = new string(yytext); return TYPE; }
+"elo"   { yylval.Str = new string(yytext); return TYPE; }
+"nametag" { yylval.Str = new string(yytext); return TYPE; }
+"flag"   { yylval.Str = new string(yytext); return TYPE; }
+"xen"    { yylval.Str = new string(yytext); return TYPE; }
 
 
 "Alive"  { return TRUE; }
