@@ -1,0 +1,121 @@
+
+///functii cu valoare
+
+func NUME (PAR_NAME:TYPE,PAR_NAME2:TYPE,...) -> TYPE 
+
+PLANT
+	.....
+score ceva
+DEFUSE
+
+///functii cu xen
+
+func NUME (PAR_NAME:TYPE,PAR_NAME2:TYPE,...) -> xen
+PLANT
+	.....
+score 
+
+DEFUSE
+
+SAU
+
+func NUME (PAR_NAME:TYPE,PAR_NAME2:TYPE,...) -> xen
+PLANT
+	.....
+score 
+
+//variabile
+supply NUME:TYPE = VALUE; 
+supply NUME:TYPE ;
+
+
+//while
+specate(CONTITON)
+PLANT
+….
+DEFUSE
+
+//if
+ 
+peek (CONDITION)
+PLANT
+…
+DEFUSE
+
+
+//CONDITION
+
+
+PREDICAT1 OPERATOR PREDICAT2
+|
+(PREDICAT1 OPERATOR PREDICAT2) OPERATOR (CONDITION)
+
+
+P OP P | (P OP P)
+P -> P OP P  | P 
+
+//for
+
+
+burst NAME in VALUES
+PLANT
+
+DEFUSE
+
+
+
+BURST name, name op value, name op
+PLANT
+defuse
+
+
+
+
+//CLASS
+agent NUME 
+PLANT
+	LOADOUT
+PLANT
+	supply NUME :TYPE ;
+DEFUSE
+
+EXECTUE
+	PLANT
+	func … 
+DEFUSE
+DEFUSE
+
+///mai trebuie gandita
+
+
+//loop
+
+SPINBOT
+PLANT
+…..
+DEFUSE
+
+return ;
+reutrn ();
+
+
+in c++
+return 
+return {};
+
+
+void -> nu returnezi / return
+int, float, blah -> returnezi/ return something
+
+func cash, elo…
+plant
+return nume:void
+defuse
+
+$$$ - comentariu
+
+///apel de functie
+
+RETREAT nume( )
+
+
