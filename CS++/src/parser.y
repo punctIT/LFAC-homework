@@ -1,4 +1,3 @@
-
 %code requires {
   #include <string>
   using namespace std;
@@ -20,8 +19,6 @@ int errorCount = 0;
      std::string* Str;
 }
 
-//%destructor { delete $$; } <Str> 
-
 %token BGIN      
 %token END        
 %token ASSIGN    
@@ -35,7 +32,6 @@ int errorCount = 0;
 %token BREAK     
 %token RETURN     
 %token ARROW
-
 
 %token SUPPLY
 %token CLASS      
@@ -69,11 +65,11 @@ progr :  declarations main {if (errorCount == 0) cout<< "The program is correct!
       ;
 
 declarations : decl           
-	      |  declarations decl    
-	      ;
+             |  declarations decl    
+             ;
 
-decl       :    func_def
-              | let
+decl        :    func_def
+           | let
            ;
 
 func_def   : FUNC ID '(' list_param ')' ARROW TYPE start
@@ -81,9 +77,10 @@ func_def   : FUNC ID '(' list_param ')' ARROW TYPE start
 start      : BGIN func_body END
            ;
 
-func_body  : let
-           | func_body let
-           ;
+func_body : 
+          | func_body let
+          | func_body statement
+          ;
 
 let  : SUPPLY ID ':' TYPE ';' { 
                               if(!current->existsId($2)) {
@@ -91,8 +88,8 @@ let  : SUPPLY ID ':' TYPE ';' {
                                     delete $4;
                                     delete $2;
                               } else {
-                                   errorCount++; 
-                                   yyerror("Variable already defined");
+                                    errorCount++; 
+                                    yyerror("Variable already defined");
                               }
                           }
     |  SUPPLY ID ':' TYPE ASSIGN  ID ';' { 
@@ -101,11 +98,10 @@ let  : SUPPLY ID ':' TYPE ';' {
                                     delete $4;
                                     delete $2;
                               } else {
-                                   errorCount++; 
-                                   yyerror("Variable already defined");
+                                    errorCount++; 
+                                    yyerror("Variable already defined");
                               }
                           }
-    
     ;
 
 list_param : param
@@ -117,21 +113,31 @@ param : ID ':' TYPE
       ; 
       
 
-main : FUNC MAIN BGIN list END  
+main : FUNC MAIN BGIN func_body END  
      ;
      
-
-list :  statement ';' 
-     | list statement ';'
-     ;
-
-statement: ID ASSIGN ID
-         | ID ASSIGN NR  		 
-         | ID '(' call_list ')'
+statement: if_statement 
+         | while_statement
+         | ID ASSIGN ID ';'
+         | ID ASSIGN NR ';'
+         | ID '(' call_list ')' ';'
          ;
-        
+
+if_statement: IF '(' predicat ')' BGIN func_body END else_statement
+          ;    
+          
+else_statement: 
+               | ELSE BGIN func_body END
+               ;
+while_statement: WHILE '(' predicat ')' BGIN func_body END
+
+predicat: ID 
+        | NR
+        ;  
+
 call_list : NR
            | call_list ',' NR
+           | 
            ;
 %%
 
@@ -146,4 +152,4 @@ int main(int argc, char** argv){
      cout << "Variables:" <<endl;
      current->printVars();
      delete current;
-} 
+}

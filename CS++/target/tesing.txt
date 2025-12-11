@@ -1,7 +1,20 @@
 func NUME (ceva:cash) -> cash
 PLANT
-    supply ceva:cash ;
+    supply ceva:cash;
     supply ceva3:cash;
+    spectate ( P )
+    PLANT
+        peek ( P ) PLANT
+
+        DEFUSE 
+        fallback
+        PLANT
+        
+        DEFUSE
+    DEFUSE
+   
+
+
 DEFUSE
 
 func SPAWN
