@@ -23,6 +23,7 @@ int errorCount = 0;
 %token END        
 %token ASSIGN    
 %token NR
+%token OPERATORS
 %token FUNC     
 
 %token IF      
@@ -58,7 +59,7 @@ int errorCount = 0;
 
 %token PRINT;
 
-%token<Str> ID TYPE
+%token<Str> ID TYPE_NORET TYPE_RET
 %start progr
 %%
 progr :  declarations main {if (errorCount == 0) cout<< "The program is correct!" << endl;}
@@ -68,24 +69,43 @@ declarations : decl
              |  declarations decl    
              ;
 
-decl        :    func_def
+decl       : func_def
            | let
            ;
 
-func_def   : FUNC ID '(' list_param ')' ARROW TYPE start
+func_def   : FUNC ID '(' list_param ')' ARROW TYPE_RET start
+           | FUNC ID '(' list_param ')' ARROW TYPE_NORET start_void
+           ;
 
-start      : BGIN func_body END
+start      : BGIN func_body 
            ;
 
 func_body : 
           | func_body let
           | func_body statement
+          | func_body return END
           ;
 statement_body:
               | statement_body statement
               ;
 
-let  : SUPPLY ID ':' TYPE ';' { 
+return    : RETURN ID
+          | RETURN operatie
+          ;
+
+start_void : BGIN func_body_void END
+           ;
+
+func_body_void    : func_body_void let | let
+                  | func_body_void statement | statement
+
+
+operatie  : operatie OPERATORS ID OPERATORS ID
+          | ID OPERATORS ID
+          ;
+
+
+let  : SUPPLY ID ':' TYPE_RET ';' { 
                               if(!current->existsId($2)) {
                                     current->addVar($4,$2);
                                     delete $4;
@@ -95,7 +115,7 @@ let  : SUPPLY ID ':' TYPE ';' {
                                     yyerror("Variable already defined");
                               }
                           }
-    |  SUPPLY ID ':' TYPE ASSIGN  ID ';' { 
+    |  SUPPLY ID ':' TYPE_RET ASSIGN  ID ';' { 
                               if(!current->existsId($2)) {
                                     current->addVar($4,$2);
                                     delete $4;
@@ -105,14 +125,35 @@ let  : SUPPLY ID ':' TYPE ';' {
                                     yyerror("Variable already defined");
                               }
                           }
-    ;
+    |  SUPPLY ID ':' TYPE_NORET ';' { 
+                              if(!current->existsId($2)) {
+                                    current->addVar($4,$2);
+                                    delete $4;
+                                    delete $2;
+                              } else {
+                                    errorCount++; 
+                                    yyerror("Variable already defined");
+                              }
+                          }
+     |  SUPPLY ID ':' TYPE_NORET ASSIGN  ID ';' { 
+                              if(!current->existsId($2)) {
+                                    current->addVar($4,$2);
+                                    delete $4;
+                                    delete $2;
+                              } else {
+                                    errorCount++; 
+                                    yyerror("Variable already defined");
+                              }
+                          }
+      ;
 
 list_param : param
             | list_param ','  param 
             ;
 
             
-param : ID ':' TYPE
+param : ID ':' TYPE_NORET
+      | ID ':' TYPE_RET
       ; 
       
 
