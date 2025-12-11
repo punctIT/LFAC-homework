@@ -80,8 +80,10 @@ start      : BGIN func_body END
 func_body : 
           | func_body let
           | func_body statement
-          | func_body for_statement
           ;
+statement_body:
+              | statement_body statement
+              ;
 
 let  : SUPPLY ID ':' TYPE ';' { 
                               if(!current->existsId($2)) {
@@ -114,29 +116,30 @@ param : ID ':' TYPE
       ; 
       
 
-main : FUNC MAIN BGIN func_body END  
+main : FUNC MAIN BGIN statement_body END  
      ;
      
 statement: if_statement 
          | while_statement
+         | for_statement
          | ID ASSIGN ID ';'
          | ID ASSIGN NR ';'
          | ID '(' call_list ')' ';'
          ;
 
-if_statement: IF '(' predicat ')' BGIN func_body END else_statement
+if_statement: IF '(' predicat ')' BGIN statement_body END else_statement
           ;    
           
 else_statement: 
-               | ELSE BGIN func_body END
+               | ELSE BGIN statement_body END
                ;
-while_statement: WHILE '(' predicat ')' BGIN func_body END
+while_statement: WHILE '(' predicat ')' BGIN statement_body END
 
 assignment : ID ASSIGN ID 
            | ID ASSIGN NR
            ;
 
-for_statement: FOR '(' assignment ';' predicat ';' assignment ')' BGIN func_body END
+for_statement: FOR '(' assignment ';' predicat ';' assignment ')' BGIN statement_body END
             ;
 
 predicat: ID 
