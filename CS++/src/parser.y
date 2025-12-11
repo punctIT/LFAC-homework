@@ -77,19 +77,22 @@ func_def   : FUNC ID '(' list_param ')' ARROW TYPE_RET start
            | FUNC ID '(' list_param ')' ARROW TYPE_NORET start_void
            ;
 
-start      : BGIN func_body 
+start      : BGIN func_body END
            ;
 
 func_body : 
           | func_body let
           | func_body statement
-          | func_body return END
+          | func_body return
           ;
+
 statement_body:
               | statement_body statement
               ;
 
-return    : RETURN ID
+return    : RETURN ID ';'
+          | RETURN operatie ';'
+          | RETURN ID
           | RETURN operatie
           ;
 
@@ -98,6 +101,7 @@ start_void : BGIN func_body_void END
 
 func_body_void    : func_body_void let | let
                   | func_body_void statement | statement
+                  ;
 
 
 operatie  : operatie OPERATORS ID OPERATORS ID
@@ -157,7 +161,7 @@ param : ID ':' TYPE_NORET
       ; 
       
 
-main : FUNC MAIN BGIN statement_body END  
+main : FUNC MAIN '(' ')' BGIN statement_body END  
      ;
      
 statement: if_statement 
