@@ -80,6 +80,7 @@ start      : BGIN func_body END
 func_body : 
           | func_body let
           | func_body statement
+          | func_body for_statement
           ;
 
 let  : SUPPLY ID ':' TYPE ';' { 
@@ -130,6 +131,13 @@ else_statement:
                | ELSE BGIN func_body END
                ;
 while_statement: WHILE '(' predicat ')' BGIN func_body END
+
+assignment : ID ASSIGN ID 
+           | ID ASSIGN NR
+           ;
+
+for_statement: FOR '(' assignment ';' predicat ';' assignment ')' BGIN func_body END
+            ;
 
 predicat: ID 
         | NR

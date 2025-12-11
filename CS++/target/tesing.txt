@@ -12,7 +12,11 @@ PLANT
         
         DEFUSE
     DEFUSE
-   
+    
+    burst ( i := i ; a ; i:=1 )
+    PLANT
+
+    DEFUSE
 
 
 DEFUSE
