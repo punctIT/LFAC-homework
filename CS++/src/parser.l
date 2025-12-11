@@ -53,11 +53,12 @@
 "!"             { return NOT; }
 "->"            { return ARROW; }
 
-"cash"  { yylval.Str = new string(yytext); return TYPE; }
-"elo"   { yylval.Str = new string(yytext); return TYPE; }
-"nametag" { yylval.Str = new string(yytext); return TYPE; }
-"flag"   { yylval.Str = new string(yytext); return TYPE; }
-"xen"    { yylval.Str = new string(yytext); return TYPE; }
+
+"cash"  { yylval.Str = new string(yytext); return TYPE_RET; }
+"elo"   { yylval.Str = new string(yytext); return TYPE_RET; }
+"nametag" { yylval.Str = new string(yytext); return TYPE_RET; }
+"flag"   { yylval.Str = new string(yytext); return TYPE_RET; }
+"xen"    { yylval.Str = new string(yytext); return TYPE_NORET; }
 
 
 "Alive"  { return TRUE; }
@@ -65,6 +66,7 @@
 
 [a-zA-Z][a-zA-Z0-9]* {yylval.Str = new std::string(yytext); return ID;}
 ":=" {return ASSIGN;}
+"-"|"+"|"*"|"-" {return OPERATORS;}
 [0-9]+ {return NR;}
 [ \t] ;
 \n {yylineno++;}
