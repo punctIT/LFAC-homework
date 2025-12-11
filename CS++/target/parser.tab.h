@@ -65,36 +65,38 @@ extern int yydebug;
     END = 259,                     /* END  */
     ASSIGN = 260,                  /* ASSIGN  */
     NR = 261,                      /* NR  */
-    FUNC = 262,                    /* FUNC  */
-    IF = 263,                      /* IF  */
-    ELSE = 264,                    /* ELSE  */
-    WHILE = 265,                   /* WHILE  */
-    FOR = 266,                     /* FOR  */
-    BREAK = 267,                   /* BREAK  */
-    RETURN = 268,                  /* RETURN  */
-    ARROW = 269,                   /* ARROW  */
-    SUPPLY = 270,                  /* SUPPLY  */
-    CLASS = 271,                   /* CLASS  */
-    NEW = 272,                     /* NEW  */
-    DELETE = 273,                  /* DELETE  */
-    THIS = 274,                    /* THIS  */
-    LOADOUT = 275,                 /* LOADOUT  */
-    EXECUTE = 276,                 /* EXECUTE  */
-    MAIN = 277,                    /* MAIN  */
-    EQ = 278,                      /* EQ  */
-    NEQ = 279,                     /* NEQ  */
-    GT = 280,                      /* GT  */
-    LT = 281,                      /* LT  */
-    GTE = 282,                     /* GTE  */
-    LTE = 283,                     /* LTE  */
-    AND = 284,                     /* AND  */
-    OR = 285,                      /* OR  */
-    NOT = 286,                     /* NOT  */
-    TRUE = 287,                    /* TRUE  */
-    FALSE = 288,                   /* FALSE  */
-    PRINT = 289,                   /* PRINT  */
-    ID = 290,                      /* ID  */
-    TYPE = 291                     /* TYPE  */
+    OPERATORS = 262,               /* OPERATORS  */
+    FUNC = 263,                    /* FUNC  */
+    IF = 264,                      /* IF  */
+    ELSE = 265,                    /* ELSE  */
+    WHILE = 266,                   /* WHILE  */
+    FOR = 267,                     /* FOR  */
+    BREAK = 268,                   /* BREAK  */
+    RETURN = 269,                  /* RETURN  */
+    ARROW = 270,                   /* ARROW  */
+    SUPPLY = 271,                  /* SUPPLY  */
+    CLASS = 272,                   /* CLASS  */
+    NEW = 273,                     /* NEW  */
+    DELETE = 274,                  /* DELETE  */
+    THIS = 275,                    /* THIS  */
+    LOADOUT = 276,                 /* LOADOUT  */
+    EXECUTE = 277,                 /* EXECUTE  */
+    MAIN = 278,                    /* MAIN  */
+    EQ = 279,                      /* EQ  */
+    NEQ = 280,                     /* NEQ  */
+    GT = 281,                      /* GT  */
+    LT = 282,                      /* LT  */
+    GTE = 283,                     /* GTE  */
+    LTE = 284,                     /* LTE  */
+    AND = 285,                     /* AND  */
+    OR = 286,                      /* OR  */
+    NOT = 287,                     /* NOT  */
+    TRUE = 288,                    /* TRUE  */
+    FALSE = 289,                   /* FALSE  */
+    PRINT = 290,                   /* PRINT  */
+    ID = 291,                      /* ID  */
+    TYPE_NORET = 292,              /* TYPE_NORET  */
+    TYPE_RET = 293                 /* TYPE_RET  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -107,7 +109,7 @@ union YYSTYPE
 
      std::string* Str;
 
-#line 111 "target/parser.tab.h"
+#line 113 "target/parser.tab.h"
 
 };
 typedef union YYSTYPE YYSTYPE;

@@ -114,58 +114,64 @@ enum yysymbol_kind_t
   YYSYMBOL_END = 4,                        /* END  */
   YYSYMBOL_ASSIGN = 5,                     /* ASSIGN  */
   YYSYMBOL_NR = 6,                         /* NR  */
-  YYSYMBOL_FUNC = 7,                       /* FUNC  */
-  YYSYMBOL_IF = 8,                         /* IF  */
-  YYSYMBOL_ELSE = 9,                       /* ELSE  */
-  YYSYMBOL_WHILE = 10,                     /* WHILE  */
-  YYSYMBOL_FOR = 11,                       /* FOR  */
-  YYSYMBOL_BREAK = 12,                     /* BREAK  */
-  YYSYMBOL_RETURN = 13,                    /* RETURN  */
-  YYSYMBOL_ARROW = 14,                     /* ARROW  */
-  YYSYMBOL_SUPPLY = 15,                    /* SUPPLY  */
-  YYSYMBOL_CLASS = 16,                     /* CLASS  */
-  YYSYMBOL_NEW = 17,                       /* NEW  */
-  YYSYMBOL_DELETE = 18,                    /* DELETE  */
-  YYSYMBOL_THIS = 19,                      /* THIS  */
-  YYSYMBOL_LOADOUT = 20,                   /* LOADOUT  */
-  YYSYMBOL_EXECUTE = 21,                   /* EXECUTE  */
-  YYSYMBOL_MAIN = 22,                      /* MAIN  */
-  YYSYMBOL_EQ = 23,                        /* EQ  */
-  YYSYMBOL_NEQ = 24,                       /* NEQ  */
-  YYSYMBOL_GT = 25,                        /* GT  */
-  YYSYMBOL_LT = 26,                        /* LT  */
-  YYSYMBOL_GTE = 27,                       /* GTE  */
-  YYSYMBOL_LTE = 28,                       /* LTE  */
-  YYSYMBOL_AND = 29,                       /* AND  */
-  YYSYMBOL_OR = 30,                        /* OR  */
-  YYSYMBOL_NOT = 31,                       /* NOT  */
-  YYSYMBOL_TRUE = 32,                      /* TRUE  */
-  YYSYMBOL_FALSE = 33,                     /* FALSE  */
-  YYSYMBOL_PRINT = 34,                     /* PRINT  */
-  YYSYMBOL_ID = 35,                        /* ID  */
-  YYSYMBOL_TYPE = 36,                      /* TYPE  */
-  YYSYMBOL_37_ = 37,                       /* '('  */
-  YYSYMBOL_38_ = 38,                       /* ')'  */
-  YYSYMBOL_39_ = 39,                       /* ':'  */
-  YYSYMBOL_40_ = 40,                       /* ';'  */
-  YYSYMBOL_41_ = 41,                       /* ','  */
-  YYSYMBOL_YYACCEPT = 42,                  /* $accept  */
-  YYSYMBOL_progr = 43,                     /* progr  */
-  YYSYMBOL_declarations = 44,              /* declarations  */
-  YYSYMBOL_decl = 45,                      /* decl  */
-  YYSYMBOL_func_def = 46,                  /* func_def  */
-  YYSYMBOL_start = 47,                     /* start  */
-  YYSYMBOL_func_body = 48,                 /* func_body  */
-  YYSYMBOL_let = 49,                       /* let  */
-  YYSYMBOL_list_param = 50,                /* list_param  */
-  YYSYMBOL_param = 51,                     /* param  */
-  YYSYMBOL_main = 52,                      /* main  */
-  YYSYMBOL_statement = 53,                 /* statement  */
-  YYSYMBOL_if_statement = 54,              /* if_statement  */
-  YYSYMBOL_else_statement = 55,            /* else_statement  */
-  YYSYMBOL_while_statement = 56,           /* while_statement  */
-  YYSYMBOL_predicat = 57,                  /* predicat  */
-  YYSYMBOL_call_list = 58                  /* call_list  */
+  YYSYMBOL_OPERATORS = 7,                  /* OPERATORS  */
+  YYSYMBOL_FUNC = 8,                       /* FUNC  */
+  YYSYMBOL_IF = 9,                         /* IF  */
+  YYSYMBOL_ELSE = 10,                      /* ELSE  */
+  YYSYMBOL_WHILE = 11,                     /* WHILE  */
+  YYSYMBOL_FOR = 12,                       /* FOR  */
+  YYSYMBOL_BREAK = 13,                     /* BREAK  */
+  YYSYMBOL_RETURN = 14,                    /* RETURN  */
+  YYSYMBOL_ARROW = 15,                     /* ARROW  */
+  YYSYMBOL_SUPPLY = 16,                    /* SUPPLY  */
+  YYSYMBOL_CLASS = 17,                     /* CLASS  */
+  YYSYMBOL_NEW = 18,                       /* NEW  */
+  YYSYMBOL_DELETE = 19,                    /* DELETE  */
+  YYSYMBOL_THIS = 20,                      /* THIS  */
+  YYSYMBOL_LOADOUT = 21,                   /* LOADOUT  */
+  YYSYMBOL_EXECUTE = 22,                   /* EXECUTE  */
+  YYSYMBOL_MAIN = 23,                      /* MAIN  */
+  YYSYMBOL_EQ = 24,                        /* EQ  */
+  YYSYMBOL_NEQ = 25,                       /* NEQ  */
+  YYSYMBOL_GT = 26,                        /* GT  */
+  YYSYMBOL_LT = 27,                        /* LT  */
+  YYSYMBOL_GTE = 28,                       /* GTE  */
+  YYSYMBOL_LTE = 29,                       /* LTE  */
+  YYSYMBOL_AND = 30,                       /* AND  */
+  YYSYMBOL_OR = 31,                        /* OR  */
+  YYSYMBOL_NOT = 32,                       /* NOT  */
+  YYSYMBOL_TRUE = 33,                      /* TRUE  */
+  YYSYMBOL_FALSE = 34,                     /* FALSE  */
+  YYSYMBOL_PRINT = 35,                     /* PRINT  */
+  YYSYMBOL_ID = 36,                        /* ID  */
+  YYSYMBOL_TYPE_NORET = 37,                /* TYPE_NORET  */
+  YYSYMBOL_TYPE_RET = 38,                  /* TYPE_RET  */
+  YYSYMBOL_39_ = 39,                       /* '('  */
+  YYSYMBOL_40_ = 40,                       /* ')'  */
+  YYSYMBOL_41_ = 41,                       /* ':'  */
+  YYSYMBOL_42_ = 42,                       /* ';'  */
+  YYSYMBOL_43_ = 43,                       /* ','  */
+  YYSYMBOL_YYACCEPT = 44,                  /* $accept  */
+  YYSYMBOL_progr = 45,                     /* progr  */
+  YYSYMBOL_declarations = 46,              /* declarations  */
+  YYSYMBOL_decl = 47,                      /* decl  */
+  YYSYMBOL_func_def = 48,                  /* func_def  */
+  YYSYMBOL_start = 49,                     /* start  */
+  YYSYMBOL_func_body = 50,                 /* func_body  */
+  YYSYMBOL_return = 51,                    /* return  */
+  YYSYMBOL_start_void = 52,                /* start_void  */
+  YYSYMBOL_func_body_void = 53,            /* func_body_void  */
+  YYSYMBOL_operatie = 54,                  /* operatie  */
+  YYSYMBOL_let = 55,                       /* let  */
+  YYSYMBOL_list_param = 56,                /* list_param  */
+  YYSYMBOL_param = 57,                     /* param  */
+  YYSYMBOL_main = 58,                      /* main  */
+  YYSYMBOL_statement = 59,                 /* statement  */
+  YYSYMBOL_if_statement = 60,              /* if_statement  */
+  YYSYMBOL_else_statement = 61,            /* else_statement  */
+  YYSYMBOL_while_statement = 62,           /* while_statement  */
+  YYSYMBOL_predicat = 63,                  /* predicat  */
+  YYSYMBOL_call_list = 64                  /* call_list  */
 };
 typedef enum yysymbol_kind_t yysymbol_kind_t;
 
@@ -493,19 +499,19 @@ union yyalloc
 /* YYFINAL -- State number of the termination state.  */
 #define YYFINAL  10
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   80
+#define YYLAST   117
 
 /* YYNTOKENS -- Number of terminals.  */
-#define YYNTOKENS  42
+#define YYNTOKENS  44
 /* YYNNTS -- Number of nonterminals.  */
-#define YYNNTS  17
+#define YYNNTS  21
 /* YYNRULES -- Number of rules.  */
-#define YYNRULES  31
+#define YYNRULES  45
 /* YYNSTATES -- Number of states.  */
-#define YYNSTATES  77
+#define YYNSTATES  102
 
 /* YYMAXUTOK -- Last valid token kind.  */
-#define YYMAXUTOK   291
+#define YYMAXUTOK   293
 
 
 /* YYTRANSLATE(TOKEN-NUM) -- Symbol number corresponding to TOKEN-NUM
@@ -523,8 +529,8 @@ static const yytype_int8 yytranslate[] =
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
-      37,    38,     2,     2,    41,     2,     2,     2,     2,     2,
-       2,     2,     2,     2,     2,     2,     2,     2,    39,    40,
+      39,    40,     2,     2,    43,     2,     2,     2,     2,     2,
+       2,     2,     2,     2,     2,     2,     2,     2,    41,    42,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
@@ -548,17 +554,18 @@ static const yytype_int8 yytranslate[] =
        5,     6,     7,     8,     9,    10,    11,    12,    13,    14,
       15,    16,    17,    18,    19,    20,    21,    22,    23,    24,
       25,    26,    27,    28,    29,    30,    31,    32,    33,    34,
-      35,    36
+      35,    36,    37,    38
 };
 
 #if YYDEBUG
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_uint8 yyrline[] =
 {
-       0,    64,    64,    67,    68,    71,    72,    75,    77,    80,
-      81,    82,    85,    95,   107,   108,   112,   116,   119,   120,
-     121,   122,   123,   126,   129,   130,   132,   134,   135,   138,
-     139,   140
+       0,    65,    65,    68,    69,    72,    73,    76,    77,    80,
+      83,    84,    85,    86,    89,    90,    93,    96,    96,    97,
+      97,   100,   101,   105,   115,   125,   135,   147,   148,   152,
+     153,   157,   160,   161,   162,   163,   164,   167,   170,   171,
+     173,   175,   176,   179,   180,   181
 };
 #endif
 
@@ -575,14 +582,15 @@ static const char *yysymbol_name (yysymbol_kind_t yysymbol) YY_ATTRIBUTE_UNUSED;
 static const char *const yytname[] =
 {
   "\"end of file\"", "error", "\"invalid token\"", "BGIN", "END",
-  "ASSIGN", "NR", "FUNC", "IF", "ELSE", "WHILE", "FOR", "BREAK", "RETURN",
-  "ARROW", "SUPPLY", "CLASS", "NEW", "DELETE", "THIS", "LOADOUT",
-  "EXECUTE", "MAIN", "EQ", "NEQ", "GT", "LT", "GTE", "LTE", "AND", "OR",
-  "NOT", "TRUE", "FALSE", "PRINT", "ID", "TYPE", "'('", "')'", "':'",
-  "';'", "','", "$accept", "progr", "declarations", "decl", "func_def",
-  "start", "func_body", "let", "list_param", "param", "main", "statement",
-  "if_statement", "else_statement", "while_statement", "predicat",
-  "call_list", YY_NULLPTR
+  "ASSIGN", "NR", "OPERATORS", "FUNC", "IF", "ELSE", "WHILE", "FOR",
+  "BREAK", "RETURN", "ARROW", "SUPPLY", "CLASS", "NEW", "DELETE", "THIS",
+  "LOADOUT", "EXECUTE", "MAIN", "EQ", "NEQ", "GT", "LT", "GTE", "LTE",
+  "AND", "OR", "NOT", "TRUE", "FALSE", "PRINT", "ID", "TYPE_NORET",
+  "TYPE_RET", "'('", "')'", "':'", "';'", "','", "$accept", "progr",
+  "declarations", "decl", "func_def", "start", "func_body", "return",
+  "start_void", "func_body_void", "operatie", "let", "list_param", "param",
+  "main", "statement", "if_statement", "else_statement", "while_statement",
+  "predicat", "call_list", YY_NULLPTR
 };
 
 static const char *
@@ -592,7 +600,7 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 }
 #endif
 
-#define YYPACT_NINF (-34)
+#define YYPACT_NINF (-60)
 
 #define yypact_value_is_default(Yyn) \
   ((Yyn) == YYPACT_NINF)
@@ -606,14 +614,17 @@ yysymbol_name (yysymbol_kind_t yysymbol)
    STATE-NUM.  */
 static const yytype_int8 yypact[] =
 {
-      17,   -33,   -12,    28,    36,   -34,   -34,   -34,     8,    15,
-     -34,   -17,   -34,   -34,     9,     3,    47,    18,     0,   -34,
-      -5,   -34,    23,    39,     9,    25,   -34,    -1,   -34,    26,
-     -34,    24,   -34,    29,    30,    -4,   -34,   -34,   -34,   -34,
-      58,   -34,     5,     5,     7,    57,   -34,   -34,   -34,   -34,
-      27,    31,    32,    33,   -34,    14,     2,    65,    67,   -34,
-     -34,    34,    69,   -34,   -34,   -34,   -34,   -34,    11,    12,
-      62,   -34,    73,   -34,   -34,    21,   -34
+      15,   -29,   -24,    18,    16,   -60,   -60,   -60,    -5,    20,
+     -60,   -10,   -60,   -60,    11,    31,    60,    29,   -13,   -60,
+      -3,     1,   -60,    42,    59,    11,    39,   -60,    47,   -60,
+       5,   -60,   -60,    44,   -60,    36,    43,   -60,    45,    49,
+      50,    -2,    85,   -60,   -60,   -60,   -60,    87,    89,   -60,
+     -60,    -1,    -1,    86,    88,     2,    90,   -60,    37,   -60,
+     -60,   -60,   -60,   -60,    54,    57,    62,    63,    58,    61,
+     -60,    -7,    55,   -60,   -60,    51,    98,    99,   -60,    97,
+     -60,   -60,    64,   101,   -60,   -60,   -60,   -60,   -60,    69,
+     -60,   -60,     6,    40,   -60,   100,   -60,   105,   -60,   -60,
+      41,   -60
 };
 
 /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
@@ -622,27 +633,32 @@ static const yytype_int8 yypact[] =
 static const yytype_int8 yydefact[] =
 {
        0,     0,     0,     0,     0,     3,     5,     6,     0,     0,
-       1,     0,     4,     2,     0,     0,     0,     0,     0,    14,
-       0,     9,     0,     0,     0,     0,    12,     0,    16,     0,
-      15,     0,    17,     0,     0,     0,    10,    11,    18,    19,
-       0,    13,     0,     0,     0,    31,     9,     7,    28,    27,
-       0,     0,     0,     0,    29,     0,     0,     0,     0,    21,
-      20,     0,     0,     8,     9,     9,    22,    30,     0,     0,
-      24,    26,     0,    23,     9,     0,    25
+       1,     0,     4,     2,     0,     0,     0,     0,     0,    27,
+       0,     0,    10,     0,     0,     0,     0,    25,     0,    23,
+       0,    29,    30,     0,    28,     0,     0,    31,     0,     0,
+       0,     0,     0,    11,    12,    32,    33,     0,     0,    26,
+      24,     0,     0,    14,    15,     0,    45,    13,     0,     8,
+      10,     7,    42,    41,     0,     0,     0,     0,     0,     0,
+      43,     0,     0,    18,    20,     9,     0,     0,    22,     0,
+      35,    34,     0,     0,    16,    17,    19,    10,    10,     0,
+      36,    44,     0,     0,    21,    38,    40,     0,    37,    10,
+       0,    39
 };
 
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int8 yypgoto[] =
 {
-     -34,   -34,   -34,    74,   -34,   -34,   -16,     4,   -34,    53,
-     -34,   -34,   -34,   -34,   -34,    37,   -34
+     -60,   -60,   -60,   107,   -60,   -60,   -59,   -60,   -60,   -60,
+     -60,     0,   -60,    84,   -60,   -47,   -60,   -60,   -60,    65,
+     -60
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
 static const yytype_int8 yydefgoto[] =
 {
-       0,     3,     4,     5,     6,    47,    27,    36,    18,    19,
-      13,    37,    38,    73,    39,    50,    55
+       0,     3,     4,     5,     6,    61,    30,    42,    59,    72,
+      54,    43,    18,    19,    13,    44,    45,    98,    46,    64,
+      71
 };
 
 /* YYTABLE[YYPACT[STATE-NUM]] -- What to do in state STATE-NUM.  If
@@ -650,60 +666,71 @@ static const yytype_int8 yydefgoto[] =
    number is the opposite.  If YYTABLE_NINF, syntax error.  */
 static const yytype_int8 yytable[] =
 {
-      25,    44,     8,    32,     7,    16,    63,    33,     7,    34,
-      33,    48,    34,    52,     2,    70,    71,     2,     8,    33,
-      33,    34,    34,     9,     1,    76,     2,     2,    10,    33,
-      56,    34,     2,    45,    35,    26,     2,    35,    23,    20,
-      49,    24,    53,    11,    17,    14,    35,    35,    68,    69,
-      21,     2,    61,    29,    15,    62,    35,    22,    75,    28,
-      31,    46,    40,    54,    41,    57,    42,    43,    64,    58,
-      65,    72,    59,    60,    66,    67,    74,    30,    12,     0,
-      51
+       7,    75,    26,    55,     7,    62,    28,     8,    68,    37,
+      95,    74,     9,    16,    38,    38,    39,    39,    10,    40,
+      40,     2,     2,     1,    11,    86,     8,    24,    92,    93,
+      25,     2,     2,    82,    14,    63,    83,    56,    69,    27,
+     100,    41,    41,    29,    96,   101,    38,    17,    39,    38,
+      38,    39,    39,     2,    40,    40,     2,     2,    73,    84,
+      38,    15,    39,    22,    38,    40,    39,     2,    20,    21,
+      23,     2,    85,    41,    33,    35,    41,    41,    49,    31,
+      32,    47,    48,    36,    51,    50,    53,    41,    52,    57,
+      58,    41,    60,    66,    76,    67,    70,    77,    78,    79,
+      80,    87,    88,    81,    89,    94,    90,    91,    99,    34,
+      97,    12,     0,     0,     0,     0,     0,    65
 };
 
 static const yytype_int8 yycheck[] =
 {
-       5,     5,    35,     4,     0,    22,     4,     8,     4,    10,
-       8,     6,    10,     6,    15,     4,     4,    15,    35,     8,
-       8,    10,    10,    35,     7,     4,    15,    15,     0,     8,
-      46,    10,    15,    37,    35,    40,    15,    35,    38,    36,
-      35,    41,    35,     7,    35,    37,    35,    35,    64,    65,
-       3,    15,    38,    14,    39,    41,    35,    39,    74,    36,
-      35,     3,    36,     6,    40,    38,    37,    37,     3,    38,
-       3,     9,    40,    40,    40,     6,     3,    24,     4,    -1,
-      43
+       0,    60,     5,     5,     4,     6,     5,    36,     6,     4,
+       4,    58,    36,    23,     9,     9,    11,    11,     0,    14,
+      14,    16,    16,     8,     8,    72,    36,    40,    87,    88,
+      43,    16,    16,    40,    39,    36,    43,    39,    36,    42,
+      99,    36,    36,    42,     4,     4,     9,    36,    11,     9,
+       9,    11,    11,    16,    14,    14,    16,    16,    58,     4,
+       9,    41,    11,     3,     9,    14,    11,    16,    37,    38,
+      41,    16,    72,    36,    15,    36,    36,    36,    42,    37,
+      38,    37,    38,    36,    39,    42,    36,    36,    39,     4,
+       3,    36,     3,     7,    40,     7,     6,    40,    36,    36,
+      42,     3,     3,    42,     7,    36,    42,     6,     3,    25,
+      10,     4,    -1,    -1,    -1,    -1,    -1,    52
 };
 
 /* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
    state STATE-NUM.  */
 static const yytype_int8 yystos[] =
 {
-       0,     7,    15,    43,    44,    45,    46,    49,    35,    35,
-       0,     7,    45,    52,    37,    39,    22,    35,    50,    51,
-      36,     3,    39,    38,    41,     5,    40,    48,    36,    14,
-      51,    35,     4,     8,    10,    35,    49,    53,    54,    56,
-      36,    40,    37,    37,     5,    37,     3,    47,     6,    35,
-      57,    57,     6,    35,     6,    58,    48,    38,    38,    40,
-      40,    38,    41,     4,     3,     3,    40,     6,    48,    48,
-       4,     4,     9,    55,     3,    48,     4
+       0,     8,    16,    45,    46,    47,    48,    55,    36,    36,
+       0,     8,    47,    58,    39,    41,    23,    36,    56,    57,
+      37,    38,     3,    41,    40,    43,     5,    42,     5,    42,
+      50,    37,    38,    15,    57,    36,    36,     4,     9,    11,
+      14,    36,    51,    55,    59,    60,    62,    37,    38,    42,
+      42,    39,    39,    36,    54,     5,    39,     4,     3,    52,
+       3,    49,     6,    36,    63,    63,     7,     7,     6,    36,
+       6,    64,    53,    55,    59,    50,    40,    40,    36,    36,
+      42,    42,    40,    43,     4,    55,    59,     3,     3,     7,
+      42,     6,    50,    50,    36,     4,     4,    10,    61,     3,
+      50,     4
 };
 
 /* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr1[] =
 {
-       0,    42,    43,    44,    44,    45,    45,    46,    47,    48,
-      48,    48,    49,    49,    50,    50,    51,    52,    53,    53,
-      53,    53,    53,    54,    55,    55,    56,    57,    57,    58,
-      58,    58
+       0,    44,    45,    46,    46,    47,    47,    48,    48,    49,
+      50,    50,    50,    50,    51,    51,    52,    53,    53,    53,
+      53,    54,    54,    55,    55,    55,    55,    56,    56,    57,
+      57,    58,    59,    59,    59,    59,    59,    60,    61,    61,
+      62,    63,    63,    64,    64,    64
 };
 
 /* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr2[] =
 {
-       0,     2,     2,     1,     2,     1,     1,     8,     3,     0,
-       2,     2,     5,     7,     1,     3,     3,     5,     1,     1,
-       4,     4,     5,     8,     0,     4,     7,     1,     1,     1,
-       3,     0
+       0,     2,     2,     1,     2,     1,     1,     8,     8,     2,
+       0,     2,     2,     3,     2,     2,     3,     2,     1,     2,
+       1,     5,     3,     5,     7,     5,     7,     1,     3,     3,
+       3,     5,     1,     1,     4,     4,     5,     8,     0,     4,
+       7,     1,     1,     1,     3,     0
 };
 
 
@@ -1167,14 +1194,14 @@ yyreduce:
   switch (yyn)
     {
   case 2: /* progr: declarations main  */
-#line 64 "src/parser.y"
+#line 65 "src/parser.y"
                            {if (errorCount == 0) cout<< "The program is correct!" << endl;}
-#line 1173 "target/parser.tab.c"
+#line 1200 "target/parser.tab.c"
     break;
 
-  case 12: /* let: SUPPLY ID ':' TYPE ';'  */
-#line 85 "src/parser.y"
-                              { 
+  case 23: /* let: SUPPLY ID ':' TYPE_RET ';'  */
+#line 105 "src/parser.y"
+                                  { 
                               if(!current->existsId((yyvsp[-3].Str))) {
                                     current->addVar((yyvsp[-1].Str),(yyvsp[-3].Str));
                                     delete (yyvsp[-1].Str);
@@ -1184,12 +1211,12 @@ yyreduce:
                                     yyerror("Variable already defined");
                               }
                           }
-#line 1188 "target/parser.tab.c"
+#line 1215 "target/parser.tab.c"
     break;
 
-  case 13: /* let: SUPPLY ID ':' TYPE ASSIGN ID ';'  */
-#line 95 "src/parser.y"
-                                         { 
+  case 24: /* let: SUPPLY ID ':' TYPE_RET ASSIGN ID ';'  */
+#line 115 "src/parser.y"
+                                             { 
                               if(!current->existsId((yyvsp[-5].Str))) {
                                     current->addVar((yyvsp[-3].Str),(yyvsp[-5].Str));
                                     delete (yyvsp[-3].Str);
@@ -1199,11 +1226,41 @@ yyreduce:
                                     yyerror("Variable already defined");
                               }
                           }
-#line 1203 "target/parser.tab.c"
+#line 1230 "target/parser.tab.c"
+    break;
+
+  case 25: /* let: SUPPLY ID ':' TYPE_NORET ';'  */
+#line 125 "src/parser.y"
+                                    { 
+                              if(!current->existsId((yyvsp[-3].Str))) {
+                                    current->addVar((yyvsp[-1].Str),(yyvsp[-3].Str));
+                                    delete (yyvsp[-1].Str);
+                                    delete (yyvsp[-3].Str);
+                              } else {
+                                    errorCount++; 
+                                    yyerror("Variable already defined");
+                              }
+                          }
+#line 1245 "target/parser.tab.c"
+    break;
+
+  case 26: /* let: SUPPLY ID ':' TYPE_NORET ASSIGN ID ';'  */
+#line 135 "src/parser.y"
+                                                { 
+                              if(!current->existsId((yyvsp[-5].Str))) {
+                                    current->addVar((yyvsp[-3].Str),(yyvsp[-5].Str));
+                                    delete (yyvsp[-3].Str);
+                                    delete (yyvsp[-5].Str);
+                              } else {
+                                    errorCount++; 
+                                    yyerror("Variable already defined");
+                              }
+                          }
+#line 1260 "target/parser.tab.c"
     break;
 
 
-#line 1207 "target/parser.tab.c"
+#line 1264 "target/parser.tab.c"
 
       default: break;
     }
@@ -1396,7 +1453,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 142 "src/parser.y"
+#line 183 "src/parser.y"
 
 
 void yyerror(const char * s){
