@@ -64,8 +64,12 @@
 "Alive"  { return TRUE; }
 "Dead"  { return FALSE; }
 
+"="  {return ASSIGN;}
+"equip" {return ASSIGN;}
+
+
 [a-zA-Z][a-zA-Z0-9]* {yylval.Str = new std::string(yytext); return ID;}
-":=" {return ASSIGN;}
+
 "-"|"+"|"*"|"-" {return OPERATORS;}
 [0-9]+ {return NR;}
 [ \t] ;

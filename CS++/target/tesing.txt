@@ -14,14 +14,22 @@ PLANT
     DEFUSE
     
     burst ( i := i ; a ; i:=1 )
-    PLANT
-
+    PLANT   
+        radio ( salut ) ;
     DEFUSE
 
 
 DEFUSE
 
-func SPAWN
+
+agent NUME:
+PLANT
+    supply nume2:cash;
+DEFUSE
+
+
+
+func SPAWN()
 PLANT
 
 DEFUSE

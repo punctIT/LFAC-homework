@@ -71,6 +71,7 @@ declarations : decl
 
 decl       : func_def
            | let
+           | class_def
            ;
 
 func_def   : FUNC ID '(' list_param ')' ARROW TYPE_RET start
@@ -107,6 +108,9 @@ func_body_void    : func_body_void let | let
 operatie  : operatie OPERATORS ID OPERATORS ID
           | ID OPERATORS ID
           ;
+
+radio_statment : PRINT '(' ID ')' ';' { /* print */} 
+      ;
 
 
 let  : SUPPLY ID ':' TYPE_RET ';' { 
@@ -167,6 +171,7 @@ main : FUNC MAIN '(' ')' BGIN statement_body END
 statement: if_statement 
          | while_statement
          | for_statement
+         | radio_statment
          | ID ASSIGN ID ';'
          | ID ASSIGN NR ';'
          | ID '(' call_list ')' ';'
@@ -195,6 +200,14 @@ call_list : NR
            | call_list ',' NR
            | 
            ;
+
+/*        Clsases         */
+class_body: 
+          | class_body let
+          | class_body statement
+          ;
+class_def: CLASS ID':' BGIN class_body END;
+
 %%
 
 void yyerror(const char * s){
