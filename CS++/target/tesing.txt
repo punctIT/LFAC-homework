@@ -2,9 +2,9 @@ func NUME (ceva:cash) -> cash
 PLANT
     supply ceva:cash;
     supply ceva3:cash;
-    spectate ( P )
+    spectate ( P > 0  )
     PLANT
-        peek ( P ) PLANT
+        peek ( P > 0 ) PLANT
 
         DEFUSE 
         fallback
@@ -13,7 +13,7 @@ PLANT
         DEFUSE
     DEFUSE
     
-    burst ( i equip i ; a ; i equip 1 )
+    burst ( i equip i ; a < 3 ; i equip 1 )
     PLANT   
         radio ( salut ) ;
     DEFUSE

@@ -23,7 +23,6 @@ int errorCount = 0;
 %token END        
 %token ASSIGN    
 %token NR
-%token OPERATORS
 %token FUNC     
 
 %token IF      
@@ -38,15 +37,20 @@ int errorCount = 0;
 %token CLASS      
 %token NEW      
 %token DELETE       
-%token THIS       
-%token LOADOUT    
-%token EXECUTE      
+%token THIS           
 %token MAIN   
   
-%nonassoc EQ NEQ GT LT GTE LTE
-%left AND OR
-%right NOT
+%token PLUS
+%token MINUS
+%token DIVIDE
+%token TIMES
+%token MOD
 
+%left OR
+%left AND
+%nonassoc EQ NEQ GT LT GTE LTE
+%left PLUS MINUS DIVIDE TIMES MOD 
+%right NOT
 
 %token TRUE
 %token FALSE
@@ -85,10 +89,9 @@ statement_body:
               | statement_body statement
               ;
 
-return    : RETURN ID ';'
-          | RETURN operatie ';'
-          | RETURN ID
-          | RETURN operatie
+return   :
+            RETURN expr ';'
+          | RETURN expr
           ;
 
 start_void : BGIN func_body_void END
@@ -99,9 +102,6 @@ func_body_void    : func_body_void let | let
                   ;
 
 
-operatie  : operatie OPERATORS ID OPERATORS ID
-          | ID OPERATORS ID
-          ;
 
 
 let  : SUPPLY ID ':' TYPE_RET ';' { 
@@ -167,31 +167,24 @@ statement: if_statement
          | ID ASSIGN NR ';'
          ;
 
-if_statement: IF '(' predicat ')' BGIN statement_body END else_statement
+if_statement: IF '(' expr ')' BGIN statement_body END else_statement
           ;    
           
 else_statement: 
                | ELSE BGIN statement_body END
                ;
-while_statement: WHILE '(' predicat ')' BGIN statement_body END
+while_statement: WHILE '(' expr ')' BGIN statement_body END
 
 assignment : ID ASSIGN ID 
            | ID ASSIGN NR
            ;
 
-for_statement: FOR '(' assignment ';' predicat ';' assignment ')' BGIN statement_body END
+for_statement: FOR '(' assignment ';' expr ';' assignment ')' BGIN statement_body END
             ;
 
 radio_statment : PRINT '(' ID ')' ';' { /* print */} 
       ;
 
-predicat: ID 
-        | '(' predicat ')' 
-        | NOT predicat
-        | predicat OR predicat
-        | predicat AND predicat
-        | comparari
-        ;  
 
 /*        Clsases         */
 class_body: 
@@ -202,12 +195,26 @@ class_body:
 class_def: CLASS ID':' BGIN class_body END;
 
 
-operatori_comp : EQ | LT | LTE | GT | GTE | NEQ
-               ;
-
-comparari : ID operatori_comp ID
-          | operatie operatori_comp operatie
-          ;
+expr : ID
+     | NR
+     | TRUE
+     | FALSE 
+     | expr AND expr          
+     | expr OR expr          
+     | NOT expr            
+     | expr EQ expr       
+     | expr NEQ expr
+     | expr LT expr
+     | expr LTE expr
+     | expr GT expr
+     | expr GTE expr
+     | '(' expr ')'  
+     | expr PLUS expr
+     | expr MINUS expr
+     | expr DIVIDE expr
+     | expr TIMES expr
+     | expr MOD expr   
+     ;
 
 %%
 

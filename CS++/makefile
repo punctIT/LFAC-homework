@@ -17,10 +17,10 @@ BIN := $(TARGET)/$(PROG)
 all: $(BIN)
 
 $(TARGET):
-	mkdir -p $(TARGET)
+	mkdir -p $(TARGET) 
 
 $(TAB_C) $(TAB_H): $(YFILE) | $(TARGET)
-	bison -d -o $(TAB_C) $(YFILE)
+	bison -d -o $(TAB_C) $(YFILE) -Wcounterexamples
 
 $(LEX_C): $(LFILE) $(TAB_H)
 	lex -o $(LEX_C) $(LFILE)
