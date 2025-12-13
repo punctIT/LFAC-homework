@@ -43,16 +43,10 @@ int errorCount = 0;
 %token EXECUTE      
 %token MAIN   
   
-%token EQ
-%token NEQ
-%token GT
-%token LT
-%token GTE
-%token LTE
+%nonassoc EQ NEQ GT LT GTE LTE
+%left AND OR
+%right NOT
 
-%token AND
-%token OR
-%token NOT
 
 %token TRUE
 %token FALSE
@@ -71,7 +65,6 @@ declarations : decl
 
 decl       : func_def
            | let
-           | class_def
            ;
 
 func_def   : FUNC ID '(' list_param ')' ARROW TYPE_RET start
@@ -108,9 +101,6 @@ func_body_void    : func_body_void let | let
 operatie  : operatie OPERATORS ID OPERATORS ID
           | ID OPERATORS ID
           ;
-
-radio_statment : PRINT '(' ID ')' ';' { /* print */} 
-      ;
 
 
 let  : SUPPLY ID ':' TYPE_RET ';' { 
@@ -155,7 +145,7 @@ let  : SUPPLY ID ':' TYPE_RET ';' {
                           }
       ;
 
-list_param : param
+list_param  : param
             | list_param ','  param 
             ;
 
@@ -171,10 +161,8 @@ main : FUNC MAIN '(' ')' BGIN statement_body END
 statement: if_statement 
          | while_statement
          | for_statement
-         | radio_statment
          | ID ASSIGN ID ';'
          | ID ASSIGN NR ';'
-         | ID '(' call_list ')' ';'
          ;
 
 if_statement: IF '(' predicat ')' BGIN statement_body END else_statement
@@ -193,20 +181,21 @@ for_statement: FOR '(' assignment ';' predicat ';' assignment ')' BGIN statement
             ;
 
 predicat: ID 
-        | NR
+        | '(' predicat ')' 
+        | NOT predicat
+        | predicat OR predicat
+        | predicat AND predicat
+        | comparari
         ;  
 
-call_list : NR
-           | call_list ',' NR
-           | 
-           ;
-
-/*        Clsases         */
-class_body: 
-          | class_body let
-          | class_body statement
+comparari : ID operatori_comp ID
+          | operatie operatori_comp operatie
           ;
-class_def: CLASS ID':' BGIN class_body END;
+
+operatori_comp : EQ | LT | LTE | GT | GTE | NEQ
+               ;
+
+
 
 %%
 
