@@ -56,7 +56,7 @@ int errorCount = 0;
 %token TRUE
 %token FALSE
 
-%token PRINT;
+%token PRINT
 
 %token<Str> ID TYPE_NORET TYPE_RET
 %start progr
@@ -71,7 +71,6 @@ declarations :  decl
 decl       : func_def
            | let
            | class_def
-           | aloc_new
            ;
 
 
@@ -80,8 +79,17 @@ statement_body:
               | statement_body statement
               ;
 
-
-
+main_body: 
+         | main_body main_types_allowed
+         ;
+main_types_allowed: if_statement 
+                  | while_statement
+                  | call_func
+                  | for_statement
+                  | radio_statment
+                  | assignment
+                  | method_class_call
+                  ;
 
 
 
@@ -137,7 +145,7 @@ param : ID ':' TYPE_NORET
       ; 
       
 
-main : FUNC MAIN '(' ')' BGIN statement_body END  
+main : FUNC MAIN '(' ')' BGIN main_body END  
      ;
      
 statement: if_statement 
@@ -163,12 +171,12 @@ while_statement: WHILE '(' expr ')' BGIN statement_body END
 for_statement: FOR '(' ID ASSIGN expr ';' expr ';' ID ASSIGN expr ')' BGIN statement_body END
             ;
 
-radio_statment : PRINT '(' ID ')' ';' { /* print */} 
+radio_statment : PRINT '(' expr ')' ';' { /* print */} 
       ;
 
 
-list_param_without_type:  ID
-                        | list_param_without_type ','  ID 
+list_param_without_type:  expr
+                        | list_param_without_type ','  expr
                         |
                         ;
 
@@ -180,7 +188,6 @@ aloc_new: '#' ID ASSIGN NEW ID '(' list_param_without_type ')' ';'
 class_body: 
           | class_body let
           | class_body func_def
-          | class_body aloc_new
           ;
 class_def: CLASS ID':' BGIN class_body END;
 class_call: ID'.'ID 
@@ -192,7 +199,7 @@ expr : ID
      | NR
      | TRUE
      | FALSE 
-     | call_func
+     | call_func_expr
      | expr AND expr          
      | expr OR expr          
      | NOT expr            
@@ -214,7 +221,8 @@ expr : ID
 /*        Functii        */
 
 call_func : CALL ID '(' list_param_without_type ')' ';'
-         
+
+call_func_expr : ID '(' list_param_without_type ')'
 
 func_def   : FUNC ID '(' list_param ')' ARROW TYPE_RET start
            | FUNC ID '(' list_param ')' ARROW TYPE_NORET start_void
@@ -232,15 +240,15 @@ func_body :
           ;
 
 return    : RETURN expr ';'
-          | RETURN expr
           ;
 
 start_void : BGIN func_body_void END
            ;
 
-func_body_void    : func_body_void let | let
-                  | func_body_void statement | statement
-                  ;
+func_body_void : /* empty */
+               | func_body_void let
+               | func_body_void statement
+               ;
 
 /*        Asignare        */
 

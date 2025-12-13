@@ -37,8 +37,8 @@ PLANT
     supply nume22:cash;
 DEFUSE
 
+func SPAWN() PLANT
 
-func SPAWN()
-PLANT
-
+    x equip 10;
+    radio(x);
 DEFUSE
