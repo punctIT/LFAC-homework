@@ -10,8 +10,6 @@
 "DEFUSE"        { return END; }      
 "SPAWN"         { return MAIN; }
 "agent"         { return CLASS; } 
-"LOADOUT"       { return LOADOUT;}
-"EXECUTE"       { return EXECUTE;}
 "func"          { return FUNC; }  
 
 
@@ -53,6 +51,11 @@
 "!"             { return NOT; }
 "->"            { return ARROW; }
 
+"-"          {return MINUS;}
+"+"          {return PLUS;}
+"*"          {return TIMES;}
+"/"          {return DIVIDE;}
+"%"          {return MOD;}
 
 "cash"  { yylval.Str = new string(yytext); return TYPE_RET; }
 "elo"   { yylval.Str = new string(yytext); return TYPE_RET; }
@@ -70,7 +73,7 @@
 
 [a-zA-Z][a-zA-Z0-9]* {yylval.Str = new std::string(yytext); return ID;}
 
-"-"|"+"|"*"|"-" {return OPERATORS;}
+
 [0-9]+ {return NR;}
 [ \t] ;
 \n {yylineno++;}
