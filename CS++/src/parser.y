@@ -184,7 +184,7 @@ class_body:
           ;
 class_def: CLASS ID':' BGIN class_body END;
 class_call: ID'.'ID 
-method_class_call: ID'.'ID'('list_param_without_type')'
+method_class_call: ID'.'ID'('list_param_without_type')' ';'
 
 /*        Expresii        */
 

@@ -19,7 +19,8 @@ PLANT
     DEFUSE
 
     nume.ceva equip 1+1 ;
-
+    munue.ceva(sa);
+    call ceva(cea);
 
     #ceva equip buy ceva();
 
