@@ -65,6 +65,7 @@ declarations : decl
 
 decl       : func_def
            | let
+           | class_def
            ;
 
 func_def   : FUNC ID '(' list_param ')' ARROW TYPE_RET start
@@ -161,6 +162,7 @@ main : FUNC MAIN '(' ')' BGIN statement_body END
 statement: if_statement 
          | while_statement
          | for_statement
+         | radio_statment
          | ID ASSIGN ID ';'
          | ID ASSIGN NR ';'
          ;
@@ -180,6 +182,9 @@ assignment : ID ASSIGN ID
 for_statement: FOR '(' assignment ';' predicat ';' assignment ')' BGIN statement_body END
             ;
 
+radio_statment : PRINT '(' ID ')' ';' { /* print */} 
+      ;
+
 predicat: ID 
         | '(' predicat ')' 
         | NOT predicat
@@ -188,22 +193,21 @@ predicat: ID
         | comparari
         ;  
 
-call_list : NR
-           | call_list ',' NR
-           | 
-           ;
-
 /*        Clsases         */
 class_body: 
           | class_body let
           | class_body func_def
           | class_body statement
           ;
+class_def: CLASS ID':' BGIN class_body END;
+
 
 operatori_comp : EQ | LT | LTE | GT | GTE | NEQ
                ;
 
-
+comparari : ID operatori_comp ID
+          | operatie operatori_comp operatie
+          ;
 
 %%
 
