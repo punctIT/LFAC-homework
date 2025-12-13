@@ -18,6 +18,10 @@ PLANT
         radio ( salut ) ;
     DEFUSE
 
+    nume.ceva equip 1+1 ;
+
+
+    #ceva equip buy ceva();
 
 DEFUSE
 
@@ -31,7 +35,6 @@ PLANT
     DEFUSE
     supply nume22:cash;
 DEFUSE
-
 
 
 func SPAWN()
