@@ -204,6 +204,7 @@ call_list : NR
 /*        Clsases         */
 class_body: 
           | class_body let
+          | class_body func_def
           | class_body statement
           ;
 class_def: CLASS ID':' BGIN class_body END;
