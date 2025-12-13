@@ -56,7 +56,8 @@
 "*"          {return TIMES;}
 "/"          {return DIVIDE;}
 "%"          {return MOD;}
-
+"call"         {return CALL;}
+ 
 "cash"  { yylval.Str = new string(yytext); return TYPE_RET; }
 "elo"   { yylval.Str = new string(yytext); return TYPE_RET; }
 "nametag" { yylval.Str = new string(yytext); return TYPE_RET; }

@@ -24,6 +24,7 @@ int errorCount = 0;
 %token ASSIGN    
 %token NR
 %token FUNC     
+%token CALL
 
 %token IF      
 %token ELSE 
@@ -63,43 +64,23 @@ int errorCount = 0;
 progr :  declarations main {if (errorCount == 0) cout<< "The program is correct!" << endl;}
       ;
 
-declarations : decl           
+declarations :  decl           
              |  declarations decl    
              ;
 
 decl       : func_def
            | let
            | class_def
+           | aloc_new
            ;
 
-func_def   : FUNC ID '(' list_param ')' ARROW TYPE_RET start
-           | FUNC ID '(' list_param ')' ARROW TYPE_NORET start_void
-           ;
 
-start      : BGIN func_body END
-           ;
-
-func_body : 
-          | func_body let
-          | func_body statement
-          | func_body return
-          ;
 
 statement_body:
               | statement_body statement
               ;
 
-return   :
-            RETURN expr ';'
-          | RETURN expr
-          ;
 
-start_void : BGIN func_body_void END
-           ;
-
-func_body_void    : func_body_void let | let
-                  | func_body_void statement | statement
-                  ;
 
 
 
@@ -161,10 +142,12 @@ main : FUNC MAIN '(' ')' BGIN statement_body END
      
 statement: if_statement 
          | while_statement
+         | call_func
          | for_statement
          | radio_statment
-         | ID ASSIGN ID ';'
-         | ID ASSIGN NR ';'
+         | assignment
+         | method_class_call
+         | aloc_new
          ;
 
 if_statement: IF '(' expr ')' BGIN statement_body END else_statement
@@ -175,30 +158,41 @@ else_statement:
                ;
 while_statement: WHILE '(' expr ')' BGIN statement_body END
 
-assignment : ID ASSIGN ID 
-           | ID ASSIGN NR
-           ;
 
-for_statement: FOR '(' assignment ';' expr ';' assignment ')' BGIN statement_body END
+
+for_statement: FOR '(' ID ASSIGN expr ';' expr ';' ID ASSIGN expr ')' BGIN statement_body END
             ;
 
 radio_statment : PRINT '(' ID ')' ';' { /* print */} 
       ;
 
 
-/*        Clsases         */
+list_param_without_type:  ID
+                        | list_param_without_type ','  ID 
+                        |
+                        ;
+
+
+
+aloc_new: '#' ID ASSIGN NEW ID '(' list_param_without_type ')' ';'
+
+/*        Classes         */
 class_body: 
           | class_body let
           | class_body func_def
-          | class_body statement
+          | class_body aloc_new
           ;
 class_def: CLASS ID':' BGIN class_body END;
+class_call: ID'.'ID 
+method_class_call: ID'.'ID'('list_param_without_type')' ';'
 
+/*        Expresii        */
 
 expr : ID
      | NR
      | TRUE
      | FALSE 
+     | call_func
      | expr AND expr          
      | expr OR expr          
      | NOT expr            
@@ -214,7 +208,47 @@ expr : ID
      | expr DIVIDE expr
      | expr TIMES expr
      | expr MOD expr   
+     | NEW ID '(' list_param_without_type ')'  
      ;
+
+/*        Functii        */
+
+call_func : CALL ID '(' list_param_without_type ')' ';'
+         
+
+func_def   : FUNC ID '(' list_param ')' ARROW TYPE_RET start
+           | FUNC ID '(' list_param ')' ARROW TYPE_NORET start_void
+           | FUNC ID '(' ')' ARROW TYPE_NORET start_void
+           | FUNC ID '(' ')' ARROW TYPE_RET start
+           ;
+
+start      : BGIN func_body END
+           ;
+
+func_body : 
+          | func_body let
+          | func_body statement
+          | func_body return
+          ;
+
+return    : RETURN expr ';'
+          | RETURN expr
+          ;
+
+start_void : BGIN func_body_void END
+           ;
+
+func_body_void    : func_body_void let | let
+                  | func_body_void statement | statement
+                  ;
+
+/*        Asignare        */
+
+
+
+assignment : ID ASSIGN expr ';'
+           | class_call ASSIGN expr ';'
+           ;
 
 %%
 
