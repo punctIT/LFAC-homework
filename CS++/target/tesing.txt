@@ -13,7 +13,7 @@ PLANT
         DEFUSE
     DEFUSE
     
-    burst ( i := i ; a ; i:=1 )
+    burst ( i equip i ; a ; i equip 1 )
     PLANT   
         radio ( salut ) ;
     DEFUSE
@@ -25,6 +25,11 @@ DEFUSE
 agent NUME:
 PLANT
     supply nume2:cash;
+    func ceva(nimic:elo)->elo
+    PLANT
+        supply pi:elo;
+    DEFUSE
+    supply nume22:cash;
 DEFUSE
 
 

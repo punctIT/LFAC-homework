@@ -188,8 +188,16 @@ predicat: ID
         | comparari
         ;  
 
-comparari : ID operatori_comp ID
-          | operatie operatori_comp operatie
+call_list : NR
+           | call_list ',' NR
+           | 
+           ;
+
+/*        Clsases         */
+class_body: 
+          | class_body let
+          | class_body func_def
+          | class_body statement
           ;
 
 operatori_comp : EQ | LT | LTE | GT | GTE | NEQ
