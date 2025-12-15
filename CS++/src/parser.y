@@ -34,6 +34,8 @@ int errorCount = 0;
 %token RETURN     
 %token ARROW
 
+%token STR
+
 %token SUPPLY
 %token CLASS      
 %token NEW      
@@ -113,6 +115,17 @@ let  : SUPPLY ID ':' TYPE_RET ';' {
                                     yyerror("Variable already defined");
                               }
                           }
+    |  SUPPLY ID ':' TYPE_RET ASSIGN  STR ';' { 
+                              if(!current->existsId($2)) {
+                                    current->addVar($4,$2);
+                                    delete $4;
+                                    delete $2;
+                              } else {
+                                    errorCount++; 
+                                    yyerror("Variable already defined");
+                              }
+                          }
+
     |  SUPPLY ID ':' TYPE_NORET ';' { 
                               if(!current->existsId($2)) {
                                     current->addVar($4,$2);
@@ -139,7 +152,7 @@ list_param  : param
             | list_param ','  param 
             ;
 
-            
+
 param : ID ':' TYPE_NORET
       | ID ':' TYPE_RET
       ; 
@@ -197,6 +210,7 @@ method_class_call: ID'.'ID'('list_param_without_type')' ';'
 
 expr : ID
      | NR
+     | STR
      | TRUE
      | FALSE 
      | call_func_expr

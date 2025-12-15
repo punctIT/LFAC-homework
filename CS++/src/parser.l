@@ -71,7 +71,7 @@
 "="  {return ASSIGN;}
 "equip" {return ASSIGN;}
 
-
+\"[^\"\n]*\"   { return STR; }
 [a-zA-Z][a-zA-Z0-9]* {yylval.Str = new std::string(yytext); return ID;}
 
 
