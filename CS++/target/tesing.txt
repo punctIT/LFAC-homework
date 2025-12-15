@@ -2,6 +2,8 @@ func NUME (ceva:cash) -> cash
 PLANT
     supply ceva:cash;
     supply ceva3:cash;
+
+    supply cev:nametag = "cevan ana are mere & imic" ;
     spectate ( P > 0  )
     PLANT
         peek ( P > 0 ) PLANT
@@ -20,10 +22,11 @@ PLANT
 
     nume.ceva equip 1+1 ;
     munue.ceva(sa);
-    call ceva(cea);
-
+    call ceva("cEVA are");
+    ceva = "ana are mere";
     #ceva equip buy ceva();
 
+    
 DEFUSE
 
 
