@@ -74,8 +74,9 @@
 \"[^\"\n]*\"   { return STR; }
 [a-zA-Z][a-zA-Z0-9]* {yylval.Str = new std::string(yytext); return ID;}
 
+(0|[1-9][0-9]*)"."[0-9]+ {return FLOAT_NR;}
+(0|[1-9][0-9]*) {return INT_NR;}
 
-[0-9]+ {return NR;}
 [ \t] ;
 \n {yylineno++;}
 . {return yytext[0];}

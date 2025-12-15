@@ -22,7 +22,8 @@ int errorCount = 0;
 %token BGIN      
 %token END        
 %token ASSIGN    
-%token NR
+%token INT_NR
+%token FLOAT_NR
 %token FUNC     
 %token CALL
 
@@ -42,7 +43,8 @@ int errorCount = 0;
 %token DELETE       
 %token THIS           
 %token MAIN   
-  
+
+
 %token PLUS
 %token MINUS
 %token DIVIDE
@@ -73,6 +75,7 @@ declarations :  decl
 decl       : func_def
            | let
            | class_def
+           | assignment
            ;
 
 
@@ -115,7 +118,7 @@ let  : SUPPLY ID ':' TYPE_RET ';' {
                                     yyerror("Variable already defined");
                               }
                           }
-    |  SUPPLY ID ':' TYPE_RET ASSIGN  STR ';' { 
+    |  SUPPLY ID ':' TYPE_RET ASSIGN  INT_NR ';' { 
                               if(!current->existsId($2)) {
                                     current->addVar($4,$2);
                                     delete $4;
@@ -125,6 +128,31 @@ let  : SUPPLY ID ':' TYPE_RET ';' {
                                     yyerror("Variable already defined");
                               }
                           }
+
+
+    |  SUPPLY ID ':' TYPE_RET ASSIGN  FLOAT_NR ';' { 
+                              if(!current->existsId($2)) {
+                                    current->addVar($4,$2);
+                                    delete $4;
+                                    delete $2;
+                              } else {
+                                    errorCount++; 
+                                    yyerror("Variable already defined");
+                              }
+                          }
+
+
+      |  SUPPLY ID ':' TYPE_RET ASSIGN  STR ';' { 
+                              if(!current->existsId($2)) {
+                                    current->addVar($4,$2);
+                                    delete $4;
+                                    delete $2;
+                              } else {
+                                    errorCount++; 
+                                    yyerror("Variable already defined");
+                              }
+                          }
+
 
     |  SUPPLY ID ':' TYPE_NORET ';' { 
                               if(!current->existsId($2)) {
@@ -209,7 +237,8 @@ method_class_call: ID'.'ID'('list_param_without_type')' ';'
 /*        Expresii        */
 
 expr : ID
-     | NR
+     | INT_NR
+     | FLOAT_NR
      | STR
      | TRUE
      | FALSE 
