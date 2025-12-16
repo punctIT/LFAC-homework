@@ -51,11 +51,11 @@
 "!"             { return NOT; }
 "->"            { return ARROW; }
 
-"-"          {return MINUS;}
-"+"          {return PLUS;}
-"*"          {return TIMES;}
-"/"          {return DIVIDE;}
-"%"          {return MOD;}
+"remove"          {return MINUS;}
+"add"          {return PLUS;}
+"spread"          {return TIMES;}
+"split"          {return DIVIDE;}
+"kd"          {return MOD;}
 "call"         {return CALL;}
  
 "cash"  { yylval.Str = new string(yytext); return TYPE_RET; }
@@ -74,8 +74,8 @@
 \"[^\"\n]*\"   { return STR; }
 [a-zA-Z][a-zA-Z0-9]* {yylval.Str = new std::string(yytext); return ID;}
 
-(0|[1-9][0-9]*)"."[0-9]+ {return FLOAT_NR;}
-(0|[1-9][0-9]*) {return INT_NR;}
+"-"?(0|[1-9][0-9]*)"."[0-9]+ {return FLOAT_NR;}
+"-"?(0|[1-9][0-9]*) {return INT_NR;}
 
 [ \t] ;
 \n {yylineno++;}

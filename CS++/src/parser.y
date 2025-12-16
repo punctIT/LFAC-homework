@@ -196,7 +196,6 @@ statement: if_statement
          | radio_statment
          | assignment
          | method_class_call
-         | aloc_new
          ;
 
 if_statement: IF '(' expr ')' BGIN statement_body END else_statement
@@ -223,7 +222,6 @@ list_param_without_type:  expr
 
 
 
-aloc_new: '#' ID ASSIGN NEW ID '(' list_param_without_type ')' ';'
 
 /*        Classes         */
 class_body: 
