@@ -94,6 +94,7 @@ main_types_allowed: if_statement
                   | radio_statment
                   | assignment
                   | method_class_call
+                  | return
                   ;
 
 
@@ -153,6 +154,28 @@ let  : SUPPLY ID ':' TYPE_RET ';' {
                               }
                           }
 
+      |  SUPPLY ID ':' TYPE_RET ASSIGN  TRUE ';' { 
+                              if(!current->existsId($2)) {
+                                    current->addVar($4,$2);
+                                    delete $4;
+                                    delete $2;
+                              } else {
+                                    errorCount++; 
+                                    yyerror("Variable already defined");
+                              }
+                          }
+
+      |  SUPPLY ID ':' TYPE_RET ASSIGN  FALSE ';' { 
+                              if(!current->existsId($2)) {
+                                    current->addVar($4,$2);
+                                    delete $4;
+                                    delete $2;
+                              } else {
+                                    errorCount++; 
+                                    yyerror("Variable already defined");
+                              }
+                          }
+
 
     |  SUPPLY ID ':' TYPE_NORET ';' { 
                               if(!current->existsId($2)) {
@@ -196,6 +219,8 @@ statement: if_statement
          | radio_statment
          | assignment
          | method_class_call
+         | BREAK ';'
+         | return
          ;
 
 if_statement: IF '(' expr ')' BGIN statement_body END else_statement
@@ -277,7 +302,6 @@ start      : BGIN func_body END
 func_body : 
           | func_body let
           | func_body statement
-          | func_body return
           ;
 
 return    : RETURN expr ';'
