@@ -109,7 +109,7 @@ let  : SUPPLY ID ':' TYPE_RET ';' {
                                     yyerror("Variable already defined");
                               }
                           }
-    |  SUPPLY ID ':' TYPE_RET ASSIGN  ID ';' { 
+    |  SUPPLY ID ':' TYPE_RET ASSIGN  expr ';' { 
                               if(!current->existsId($2)) {
                                     current->addVar($4,$2);
                                     delete $4;
@@ -119,75 +119,9 @@ let  : SUPPLY ID ':' TYPE_RET ';' {
                                     yyerror("Variable already defined");
                               }
                           }
-    |  SUPPLY ID ':' TYPE_RET ASSIGN  INT_NR ';' { 
-                              if(!current->existsId($2)) {
-                                    current->addVar($4,$2);
-                                    delete $4;
-                                    delete $2;
-                              } else {
-                                    errorCount++; 
-                                    yyerror("Variable already defined");
-                              }
-                          }
-
-
-    |  SUPPLY ID ':' TYPE_RET ASSIGN  FLOAT_NR ';' { 
-                              if(!current->existsId($2)) {
-                                    current->addVar($4,$2);
-                                    delete $4;
-                                    delete $2;
-                              } else {
-                                    errorCount++; 
-                                    yyerror("Variable already defined");
-                              }
-                          }
-
-
-      |  SUPPLY ID ':' TYPE_RET ASSIGN  STR ';' { 
-                              if(!current->existsId($2)) {
-                                    current->addVar($4,$2);
-                                    delete $4;
-                                    delete $2;
-                              } else {
-                                    errorCount++; 
-                                    yyerror("Variable already defined");
-                              }
-                          }
-
-      |  SUPPLY ID ':' TYPE_RET ASSIGN  TRUE ';' { 
-                              if(!current->existsId($2)) {
-                                    current->addVar($4,$2);
-                                    delete $4;
-                                    delete $2;
-                              } else {
-                                    errorCount++; 
-                                    yyerror("Variable already defined");
-                              }
-                          }
-
-      |  SUPPLY ID ':' TYPE_RET ASSIGN  FALSE ';' { 
-                              if(!current->existsId($2)) {
-                                    current->addVar($4,$2);
-                                    delete $4;
-                                    delete $2;
-                              } else {
-                                    errorCount++; 
-                                    yyerror("Variable already defined");
-                              }
-                          }
-
+    
 
     |  SUPPLY ID ':' TYPE_NORET ';' { 
-                              if(!current->existsId($2)) {
-                                    current->addVar($4,$2);
-                                    delete $4;
-                                    delete $2;
-                              } else {
-                                    errorCount++; 
-                                    yyerror("Variable already defined");
-                              }
-                          }
-     |  SUPPLY ID ':' TYPE_NORET ASSIGN  ID ';' { 
                               if(!current->existsId($2)) {
                                     current->addVar($4,$2);
                                     delete $4;
@@ -230,6 +164,7 @@ else_statement:
                | ELSE BGIN statement_body END
                ;
 while_statement: WHILE '(' expr ')' BGIN statement_body END
+               ;
 
 
 
@@ -265,6 +200,7 @@ expr : ID
      | STR
      | TRUE
      | FALSE 
+     | class_call
      | call_func_expr
      | expr AND expr          
      | expr OR expr          
