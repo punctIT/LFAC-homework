@@ -23,9 +23,7 @@
 "score"         { return RETURN ; }    
 "radio"         { return PRINT; }   
 
-"buy"           { return NEW; }      
-"sell"          { return DELETE; }     
-"me"            { return THIS; }       
+"buy"           { return NEW; }          
 "equip"         { return ASSIGN; }      
 
 "ties"          { return EQ; }      

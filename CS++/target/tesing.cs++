@@ -2,6 +2,8 @@ supply stuff:elo equip -22323324;
 
 stuff equip 0.1321131132;
 supply jeff:nametag equip "DDSSDSADASADS";
+
+
 func NUME (ceva:cash) -> cash
 PLANT
     supply ceva:cash;
@@ -11,7 +13,8 @@ PLANT
     supply cev:nametag = "cevan ana are mere & imic" ;
     spectate ( P > 0  )
     PLANT
-        peek ( P > 0 ) PLANT
+        peek ( P > 0 ) 
+        PLANT
             rushB;
         DEFUSE 
         fallback
@@ -27,10 +30,11 @@ PLANT
 
     nume.ceva equip 1 add 1 spread 1 remove -1.4434;
     munue.ceva(sa);
-    call ceva("cEVA are");
-    ceva = "ana are mere";
+    call ceva("CEVA are",12);
 
-    peek( ceva ties "vasile" teamwork ceva3 lose 12.333)
+    ceva2 = "ana are mere";
+
+    peek( (ceva ties "vasile") teamwork ceva3 lose 12.333)
     PLANT
         ceva equip "ce mai faci?";
     DEFUSE
@@ -53,7 +57,9 @@ PLANT
     PLANT
         supply pi:elo;
     DEFUSE
-    supply nume22:cash;
+
+    supply nume22:cash=100;
+    supply NRvirgula1:elo = 1.24;
 DEFUSE
 
 func SPAWN() PLANT
