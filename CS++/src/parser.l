@@ -22,8 +22,7 @@
 "rushB"         { return BREAK; }    
 "score"         { return RETURN ; }    
 "radio"         { return PRINT; }   
-
-"buy"           { return NEW; }          
+         
 "equip"         { return ASSIGN; }      
 
 "ties"          { return EQ; }      
@@ -63,17 +62,17 @@
 "xen"    { yylval.Str = new string(yytext); return TYPE; }
 
 
-"Alive"  { return TRUE; }
-"Dead"  { return FALSE; }
+"Alive"  { yylval.Str = new std::string(yytext); return TRUE;}
+"Dead"  { yylval.Str = new std::string(yytext); return FALSE;}
 
 "="  {return ASSIGN;}
 "equip" {return ASSIGN;}
 
-\"[^\"\n]*\"   { return STR; }
+\"[^\"\n]*\"   { yylval.Str = new std::string(yytext); return STR;}
 [a-zA-Z][a-zA-Z0-9]* {yylval.Str = new std::string(yytext); return ID;}
 
-"-"?(0|[1-9][0-9]*)"."[0-9]+ {return FLOAT_NR;}
-"-"?(0|[1-9][0-9]*) {return INT_NR;}
+"-"?(0|[1-9][0-9]*)"."[0-9]+ {yylval.Str = new std::string(yytext); return FLOAT_NR;}
+"-"?(0|[1-9][0-9]*) {yylval.Str = new std::string(yytext); return INT_NR;}
 
 [ \t] ;
 \n {yylineno++;}

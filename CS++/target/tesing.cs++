@@ -2,7 +2,13 @@ supply stuff:elo equip -22323324;
 
 stuff equip 0.1321131132;
 supply jeff:nametag equip "DDSSDSADASADS";
+supply jeff:nametag equip "DDSSDSADASADS";
 
+
+func NUME2 (ceva:cash) -> cash
+PLANT
+
+DEFUSE
 
 func NUME (ceva:cash) -> cash
 PLANT
