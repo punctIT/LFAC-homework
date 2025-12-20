@@ -2,23 +2,36 @@
 using namespace std;
 
 void SymTable::addVar(string* type, string*name) {
-    IdInfo var(type, name);
-    ids[*name] = var; 
+    VarInfo var(type, name);
+    ids_var[*name] = var; 
 }
 
+void SymTable::addFunct(string *type, string *name)
+{
+    FuncInfo var(type, name);
+    ids_fun[*name] = var; 
+}
 
 bool SymTable::existsId(string* var) {
-    return ids.count(*var) > 0;  
+    return ids_var.count(*var) > 0;  
 }
 
 void SymTable::printVars() {
-    for (const pair<string, IdInfo>& v : ids) {
+    for (const pair<string, VarInfo>& v : ids_var) {
         cout << "name: " << v.first << " type:" << v.second.type << endl; 
-     }
+    }
+}
+
+void SymTable::printFunc()
+{
+    for (const pair<string, FuncInfo>& v : ids_fun) {
+        cout << "name: " << v.first << " type:" << v.second.returnType << endl; 
+    }
 }
 
 SymTable::~SymTable() {
-    ids.clear();
+    ids_fun.clear();
+    ids_var.clear();
 }
 
 
