@@ -39,9 +39,7 @@ int errorCount = 0;
 
 %token SUPPLY
 %token CLASS      
-%token NEW      
-%token DELETE       
-%token THIS           
+%token NEW                  
 %token MAIN   
 
 
@@ -183,7 +181,7 @@ list_param_without_type:  expr
 
 
 
-/*        Classes         */
+/*        Clase         */
 class_body: 
           | class_body let
           | class_body func_def
@@ -266,7 +264,7 @@ void yyerror(const char * s){
 }
 
 int main(int argc, char** argv){
-     yyin=fopen("tesing.txt","r");
+     yyin=fopen("tesing.cs++","r");
      current = new SymTable("global");
      yyparse();
      cout << "Variables:" <<endl;
