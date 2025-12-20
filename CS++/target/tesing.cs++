@@ -2,7 +2,6 @@ supply stuff:elo equip -22323324;
 
 stuff equip 0.1321131132;
 supply jeff:nametag equip "DDSSDSADASADS";
-supply jeff:nametag equip "DDSSDSADASADS";
 
 
 func NUME2 (ceva:cash) -> cash
@@ -56,7 +55,19 @@ DEFUSE
 supply ionel:flag equip Dead;
 
 
-agent NUME:
+agent NUMEC:
+PLANT
+    supply nume2:cash;
+    func ceva(nimic:elo)->elo
+    PLANT
+        supply pi:elo;
+    DEFUSE
+
+    supply nume22:cash=100;
+    supply NRvirgula1:elo = 1.24;
+DEFUSE
+
+agent NUMEClasa:
 PLANT
     supply nume2:cash;
     func ceva(nimic:elo)->elo

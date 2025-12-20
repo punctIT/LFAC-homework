@@ -1,5 +1,7 @@
 %code requires {
   #include <string>
+  #include <vector>
+
   using namespace std;
 }
 
@@ -13,6 +15,8 @@ extern int yylex();
 void yyerror(const char * s);
 class SymTable* current;
 int errorCount = 0;
+vector<string> tempParamTypes;
+vector<string> tempParamNames;
 %}
 
 %union {
@@ -93,23 +97,17 @@ main_types_allowed: if_statement
 
 let  : SUPPLY ID ':' TYPE ';' { 
                               auto error = current->addVar($4,$2);
-                              if(error.empty()){
-                                    delete $4;
-                                    delete $2;
-                              } else {
-                                    errorCount++; 
-                                   yyerror(error.c_str());
-                              }
+                              if(!error.empty()){
+                                 errorCount++; 
+                                 yyerror(error.c_str());
+                              } 
                           }
     |  SUPPLY ID ':' TYPE ASSIGN  expr ';' { 
                               auto error = current->addVar($4,$2,$6);
-                              if(error.empty()){
-                                    delete $4;
-                                    delete $2;
-                              } else {
-                                    errorCount++; 
-                                   yyerror(error.c_str());
-                              }
+                               if(!error.empty()){
+                                 errorCount++; 
+                                 yyerror(error.c_str());
+                              } 
                           }
 
       ;
@@ -119,7 +117,11 @@ list_param  : param
             ;
 
 
-param : ID ':' TYPE
+param : ID ':' TYPE{
+            tempParamTypes.push_back(*$3);
+            tempParamNames.push_back(*$1);
+            current->addVar($3, $1);
+      }
       ; 
       
 
@@ -168,7 +170,16 @@ class_body:
           | class_body let
           | class_body func_def
           ;
-class_def: CLASS ID':' BGIN class_body END;
+class_def: CLASS ID {
+                auto error =  current->addClass($2);
+                if(!error.empty()) {
+                   yyerror(error.c_str());
+                }
+                string scopeName = "Class_" + *$2;
+                current = new SymTable(scopeName.c_str(), current);
+            } ':' BGIN class_body END{
+                current = current->getParent();
+            };
 class_call: ID'.'ID 
 method_class_call: ID'.'ID'('list_param_without_type')' ';'
 
@@ -207,7 +218,7 @@ call_func : CALL ID '(' list_param_without_type ')' ';'
 call_func_expr : ID '(' list_param_without_type ')'
 
 func_header : FUNC ID {
-                auto error =  current->addFunct(new string("pending"), $2);
+                auto error =  current->addFunct(new string("pending"), $2,{});
                 if(!error.empty()) {
                    yyerror(error.c_str());
                 }
@@ -216,14 +227,19 @@ func_header : FUNC ID {
             }
 
 func_def   : func_header '(' list_param ')' ARROW TYPE start{
-                 current = current->getParent();
-                 current->updateFuncType($6);
+                current->updateFuncType($6, tempParamTypes, tempParamNames);
+                current = current->getParent();
+                
+                
+                tempParamTypes.clear();
+                tempParamNames.clear();
             }
            | func_header '(' ')' ARROW TYPE start
             { 
-                 
-                 current = current->getParent();
-                 current->updateFuncType($5);
+                current->updateFuncType($5, tempParamTypes, tempParamNames);
+                current = current->getParent();
+                tempParamTypes.clear();
+                tempParamNames.clear();
             }
            ;
 
@@ -262,5 +278,8 @@ int main(int argc, char** argv){
 
      cout<<"functions:"<<endl;
      current->printFunc();
+
+     cout<<"clases:"<<endl;
+     current->printClass();
      delete current;
 }

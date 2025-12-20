@@ -21,13 +21,24 @@ class VarInfo {
     }
 };
 
+struct FuncParam {
+    string type;
+    string name;
+};
+
 class FuncInfo {
 public:
     string returnType;
     string name; 
-    vector<string> paramTypes;
+    vector<FuncParam> paramTypes;
     FuncInfo() {}
-    FuncInfo(string* type, string* name) : returnType(*type), name(*name) {} 
+    FuncInfo(string* type, string* name,vector<FuncParam> paramTypes) : returnType(*type), name(*name),paramTypes(paramTypes) {} 
+};
+class ClassInfo {
+public:
+    string name; 
+    ClassInfo() {}
+    ClassInfo(string* name) : name(*name) {} 
 };
 
 
@@ -35,24 +46,22 @@ class SymTable {
     SymTable* parent;
     map<string, VarInfo> ids_var;
     map<string, FuncInfo> ids_fun;
+     map<string, ClassInfo> ids_class;
     string name;
-    string *f_name;
-    public: 
-   
+    string current_func_name;  
+    
+public:  
     SymTable(string n, SymTable* p = nullptr) : name(n), parent(p) {}
-    void set_name(string *name);
-    void updateFuncType(string* type);
+    void updateFuncType(string* type, vector<string> pTypes, vector<string> pNames);
     SymTable * getParent();
-
-    std::string addVar(string* type, string* name,string *value=nullptr);
-    std::string addFunct(string* type, string* name );
-
+    std::string addVar(string* type, string* name, string *value=nullptr);
+    std::string addClass(string* name);
+    std::string addFunct(string* type, string* name, vector<FuncParam> param);
     void printVars();
     void printFunc();
-  
+    void printClass();
     ~SymTable();
 };
-
 
 
 
