@@ -60,7 +60,7 @@ int errorCount = 0;
 
 %token PRINT
 
-%token<Str> ID TYPE_NORET TYPE_RET
+%token<Str> ID TYPE
 %start progr
 %%
 progr :  declarations main {if (errorCount == 0) cout<< "The program is correct!" << endl;}
@@ -97,7 +97,7 @@ main_types_allowed: if_statement
 
 
 
-let  : SUPPLY ID ':' TYPE_RET ';' { 
+let  : SUPPLY ID ':' TYPE ';' { 
                               if(!current->existsId($2)) {
                                     current->addVar($4,$2);
                                     delete $4;
@@ -107,7 +107,7 @@ let  : SUPPLY ID ':' TYPE_RET ';' {
                                     yyerror("Variable already defined");
                               }
                           }
-    |  SUPPLY ID ':' TYPE_RET ASSIGN  expr ';' { 
+    |  SUPPLY ID ':' TYPE ASSIGN  expr ';' { 
                               if(!current->existsId($2)) {
                                     current->addVar($4,$2);
                                     delete $4;
@@ -117,18 +117,7 @@ let  : SUPPLY ID ':' TYPE_RET ';' {
                                     yyerror("Variable already defined");
                               }
                           }
-    
 
-    |  SUPPLY ID ':' TYPE_NORET ';' { 
-                              if(!current->existsId($2)) {
-                                    current->addVar($4,$2);
-                                    delete $4;
-                                    delete $2;
-                              } else {
-                                    errorCount++; 
-                                    yyerror("Variable already defined");
-                              }
-                          }
       ;
 
 list_param  : param
@@ -136,8 +125,7 @@ list_param  : param
             ;
 
 
-param : ID ':' TYPE_NORET
-      | ID ':' TYPE_RET
+param : ID ':' TYPE
       ; 
       
 
@@ -224,10 +212,8 @@ call_func : CALL ID '(' list_param_without_type ')' ';'
 
 call_func_expr : ID '(' list_param_without_type ')'
 
-func_def   : FUNC ID '(' list_param ')' ARROW TYPE_RET start
-           | FUNC ID '(' list_param ')' ARROW TYPE_NORET start_void
-           | FUNC ID '(' ')' ARROW TYPE_NORET start_void
-           | FUNC ID '(' ')' ARROW TYPE_RET start
+func_def   : FUNC ID '(' list_param ')' ARROW TYPE start
+           | FUNC ID '(' ')' ARROW TYPE start
            ;
 
 start      : BGIN func_body END
@@ -241,13 +227,6 @@ func_body :
 return    : RETURN expr ';'
           ;
 
-start_void : BGIN func_body_void END
-           ;
-
-func_body_void : /* empty */
-               | func_body_void let
-               | func_body_void statement
-               ;
 
 /*        Asignare        */
 

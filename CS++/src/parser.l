@@ -56,11 +56,11 @@
 "kd"          {return MOD;}
 "call"         {return CALL;}
  
-"cash"  { yylval.Str = new string(yytext); return TYPE_RET; }
-"elo"   { yylval.Str = new string(yytext); return TYPE_RET; }
-"nametag" { yylval.Str = new string(yytext); return TYPE_RET; }
-"flag"   { yylval.Str = new string(yytext); return TYPE_RET; }
-"xen"    { yylval.Str = new string(yytext); return TYPE_NORET; }
+"cash"  { yylval.Str = new string(yytext); return TYPE; }
+"elo"   { yylval.Str = new string(yytext); return TYPE; }
+"nametag" { yylval.Str = new string(yytext); return TYPE; }
+"flag"   { yylval.Str = new string(yytext); return TYPE; }
+"xen"    { yylval.Str = new string(yytext); return TYPE; }
 
 
 "Alive"  { return TRUE; }
