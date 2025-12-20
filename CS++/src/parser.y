@@ -22,8 +22,6 @@ int errorCount = 0;
 %token BGIN      
 %token END        
 %token ASSIGN    
-%token INT_NR
-%token FLOAT_NR
 %token FUNC     
 %token CALL
 
@@ -35,11 +33,8 @@ int errorCount = 0;
 %token RETURN     
 %token ARROW
 
-%token STR
-
 %token SUPPLY
-%token CLASS      
-%token NEW                  
+%token CLASS            
 %token MAIN   
 
 
@@ -55,12 +50,11 @@ int errorCount = 0;
 %left PLUS MINUS DIVIDE TIMES MOD 
 %right NOT
 
-%token TRUE
-%token FALSE
 
 %token PRINT
 
-%token<Str> ID TYPE
+%token<Str> ID FLOAT_NR INT_NR TYPE STR TRUE FALSE
+%type <Str> expr call_func_expr class_call 
 %start progr
 %%
 progr :  declarations main {if (errorCount == 0) cout<< "The program is correct!" << endl;}
@@ -98,23 +92,23 @@ main_types_allowed: if_statement
 
 
 let  : SUPPLY ID ':' TYPE ';' { 
-                              if(!current->existsId($2)) {
-                                    current->addVar($4,$2);
+                              auto error = current->addVar($4,$2);
+                              if(error.empty()){
                                     delete $4;
                                     delete $2;
                               } else {
                                     errorCount++; 
-                                    yyerror("Variable already defined");
+                                   yyerror(error.c_str());
                               }
                           }
     |  SUPPLY ID ':' TYPE ASSIGN  expr ';' { 
-                              if(!current->existsId($2)) {
-                                    current->addVar($4,$2);
+                              auto error = current->addVar($4,$2,$6);
+                              if(error.empty()){
                                     delete $4;
                                     delete $2;
                               } else {
                                     errorCount++; 
-                                    yyerror("Variable already defined");
+                                   yyerror(error.c_str());
                               }
                           }
 
@@ -180,60 +174,57 @@ method_class_call: ID'.'ID'('list_param_without_type')' ';'
 
 /*        Expresii        */
 
-expr : ID
-     | INT_NR
-     | FLOAT_NR
-     | STR
-     | TRUE
-     | FALSE 
-     | class_call
-     | call_func_expr
-     | expr AND expr          
-     | expr OR expr          
-     | NOT expr            
-     | expr EQ expr       
-     | expr NEQ expr
-     | expr LT expr
-     | expr LTE expr
-     | expr GT expr
-     | expr GTE expr
-     | '(' expr ')'  
-     | expr PLUS expr
-     | expr MINUS expr
-     | expr DIVIDE expr
-     | expr TIMES expr
-     | expr MOD expr   
-     | NEW ID '(' list_param_without_type ')'  
+expr : ID { $$ = $1; }
+     | INT_NR { $$ = $1; }
+     | FLOAT_NR { $$ = $1; }
+     | STR { $$ = $1; }
+     | TRUE { $$ = $1; }
+     | FALSE { $$ = $1; }
+     | class_call { $$ = $1; }
+     | call_func_expr { $$ = $1; }
+     | expr AND expr  {$$ = new string(*$1 + " && " + *$3);}     
+     | expr OR expr   {$$ = new string(*$1 + " || " + *$3);}        
+     | NOT expr       {$$ = new string(*"!" + *$2);} 
+     | expr EQ expr   {$$ = new string(*$1 + " == " + *$3);}   
+     | expr NEQ expr {$$ = new string(*$1 + " != " + *$3);} 
+     | expr LT expr {$$ = new string(*$1 + " < " + *$3);} 
+     | expr LTE expr {$$ = new string(*$1 + " <= " + *$3);} 
+     | expr GT expr {$$ = new string(*$1 + " > " + *$3);} 
+     | expr GTE expr {$$ = new string(*$1 + " >= " + *$3);} 
+     | '(' expr ')'  { $$ = $2 ;}
+     | expr PLUS expr {$$ = new string(*$1 + " + " + *$3);} 
+     | expr MINUS expr {$$ = new string(*$1 + " - " + *$3);} 
+     | expr DIVIDE expr {$$ = new string(*$1 + " / " + *$3);} 
+     | expr TIMES expr {$$ = new string(*$1 + " * " + *$3);} 
+     | expr MOD expr   {$$ = new string(*$1 + " % " + *$3);} 
      ;
 
 /*        Functii        */
 
-call_func : CALL ID '(' list_param_without_type ')' ';'
-
+//TO DO
+call_func : CALL ID '(' list_param_without_type ')' ';' 
+//TO DO
 call_func_expr : ID '(' list_param_without_type ')'
 
-func_def   : FUNC ID '(' list_param ')' ARROW TYPE start{ 
-                              if(!current->existsId($2)) {
-                                    current->addFunct($7,$2);
-                                    delete $7;
-                                    delete $2;
-                              } else {
-                                    errorCount++; 
-                                    yyerror("Variable already defined");
-                              }
+func_header : FUNC ID {
+                auto error =  current->addFunct(new string("pending"), $2);
+                if(!error.empty()) {
+                   yyerror(error.c_str());
+                }
+                string scopeName = "Function_" + *$2;
+                current = new SymTable(scopeName.c_str(), current);
             }
-           | FUNC ID '(' ')' ARROW TYPE start
-           { 
-                              if(!current->existsId($2)) {
-                                    string *vo = new string("xen");
-                                    current->addFunct(vo,$2);
-                                    delete $2;
-                                    delete vo;
-                              } else {
-                                    errorCount++; 
-                                    yyerror("Variable already defined");
-                              }
-           }
+
+func_def   : func_header '(' list_param ')' ARROW TYPE start{
+                 current = current->getParent();
+                 current->updateFuncType($6);
+            }
+           | func_header '(' ')' ARROW TYPE start
+            { 
+                 
+                 current = current->getParent();
+                 current->updateFuncType($5);
+            }
            ;
 
 start      : BGIN func_body END
