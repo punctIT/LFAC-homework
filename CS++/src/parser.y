@@ -212,8 +212,28 @@ call_func : CALL ID '(' list_param_without_type ')' ';'
 
 call_func_expr : ID '(' list_param_without_type ')'
 
-func_def   : FUNC ID '(' list_param ')' ARROW TYPE start
+func_def   : FUNC ID '(' list_param ')' ARROW TYPE start{ 
+                              if(!current->existsId($2)) {
+                                    current->addFunct($7,$2);
+                                    delete $7;
+                                    delete $2;
+                              } else {
+                                    errorCount++; 
+                                    yyerror("Variable already defined");
+                              }
+            }
            | FUNC ID '(' ')' ARROW TYPE start
+           { 
+                              if(!current->existsId($2)) {
+                                    string *vo = new string("xen");
+                                    current->addFunct(vo,$2);
+                                    delete $2;
+                                    delete vo;
+                              } else {
+                                    errorCount++; 
+                                    yyerror("Variable already defined");
+                              }
+           }
            ;
 
 start      : BGIN func_body END
@@ -248,5 +268,8 @@ int main(int argc, char** argv){
      yyparse();
      cout << "Variables:" <<endl;
      current->printVars();
+
+     cout<<"functions:"<<endl;
+     current->printFunc();
      delete current;
 }
