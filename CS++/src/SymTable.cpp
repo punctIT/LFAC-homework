@@ -12,23 +12,36 @@ using namespace std;
     return "";
 }
 
-std::string SymTable::addFunct(string *type, string *name)
+std::string SymTable::addClass(string *name)
 {
-    if (ids_fun.count(*name)>0) {
+    if (ids_class.count(*name)>0) {
+        return "Class already defined";
+    }
+    ClassInfo var( name);
+    ids_class[*name] = var; 
+    return "";
+}
+
+std::string SymTable::addFunct(string *type, string *name, vector<FuncParam> param)
+{
+    if (ids_fun.count(*name) > 0) {
         return "Function already defined";
     }
-    this->f_name=name;
-    FuncInfo var(type, name);
+    this->current_func_name = *name;
+    FuncInfo var(type, name, param);
     ids_fun[*name] = var; 
     return "";
 }
 
-void SymTable::updateFuncType(string *type)
+void SymTable::updateFuncType(string* type, vector<string> pTypes, vector<string> pNames)
 {
-    FuncInfo var(type, this->f_name);
-    ids_fun[*this->f_name] = var; 
+    vector<FuncParam> param;
+    for(int i = 0; i < pTypes. size(); ++i){
+        param.push_back(FuncParam{pTypes[i], pNames[i]});
+    }   
+    FuncInfo var(type, &this->current_func_name, param); 
+    ids_fun[this->current_func_name] = var; 
 }
-
 
 
 void SymTable::printVars() {
@@ -41,6 +54,13 @@ void SymTable::printFunc()
 {
     for (const pair<string, FuncInfo>& v : ids_fun) {
         cout << "name: " << v.first << " type:" << v.second.returnType << endl; 
+    }
+}
+
+void SymTable::printClass()
+{
+    for (const pair<string, ClassInfo>& v : ids_class) {
+        cout << "name: " << v.first <<endl;
     }
 }
 
