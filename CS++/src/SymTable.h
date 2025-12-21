@@ -57,6 +57,7 @@ public:
     std::string addVar(string* type, string* name, string *value=nullptr);
     std::string addClass(string* name);
     std::string addFunct(string* type, string* name, vector<FuncParam> param);
+    void show_path(SymTable *tab);
     void printVars();
     void printFunc();
     void printClass();
