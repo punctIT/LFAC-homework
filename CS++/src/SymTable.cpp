@@ -75,7 +75,7 @@ void SymTable::updateFuncType(string *type, vector<string> pTypes, vector<string
 
 void SymTable::printVars() {
     ofstream tabel(table_name.c_str(), ios::app);
-    tabel<<"VARIABLES:";
+    tabel<<"VARIABLES: \n";
     show_path(this);
     for (const pair<string, VarInfo>& v : ids_var) {
         tabel << "name: " << v.first << " type:" << v.second.type<<" value: "<<v.second.value << endl; 
@@ -83,9 +83,23 @@ void SymTable::printVars() {
     tabel<<std::endl;
 }
 
+VarInfo *SymTable::lookupVar(string* nume)
+{   SymTable *cpy = this;
+    while(cpy->parent){
+        if(cpy->ids_var.count(*nume)){
+            return &cpy->ids_var[*nume];
+        }
+        cpy=cpy->parent;
+    }
+    if(cpy->ids_var.count(*nume)){
+        return &cpy->ids_var[*nume];
+    }
+    return nullptr;
+}
+
 void SymTable::printFunc()
 {   ofstream tabel(table_name.c_str(), ios::app);
-    tabel<<"FUNCTIONS:";
+    tabel<<"FUNCTIONS: \n";
     show_path(this);
     for (const pair<string, FuncInfo>& v : ids_fun) {
         tabel << "name: " << v.first << " type:" << v.second.returnType << endl; 
@@ -93,15 +107,45 @@ void SymTable::printFunc()
     tabel<<std::endl;
 }
 
+FuncInfo *SymTable::lookupFunc(string* nume)
+{
+    SymTable *cpy = this;
+    while(cpy->parent){
+        if(cpy->ids_fun.count(*nume)){
+            return &cpy->ids_fun[*nume];
+        }
+        cpy=cpy->parent;
+    }
+    if(cpy->ids_fun.count(*nume)){
+        return &cpy->ids_fun[*nume];
+    }
+    return nullptr;
+}
+
 void SymTable::printClass()
 {   ofstream tabel(table_name.c_str(), ios::app);
-    tabel<<"CLASSES:";
+    tabel<<"CLASSES: \n";
     show_path(this);
     for (const pair<string, ClassInfo>& v : ids_class) {
         tabel << "name: " << v.first <<endl;
     }
     tabel<< "\n";
    
+}
+
+ClassInfo *SymTable::lookupClass(string* nume)
+{
+    SymTable *cpy = this;
+    while(cpy->parent){
+        if(cpy->ids_class.count(*nume)){
+            return &cpy->ids_class[*nume];
+        }
+        cpy=cpy->parent;
+    }
+    if(cpy->ids_class.count(*nume)){
+        return &cpy->ids_class[*nume];
+    }
+    return nullptr;
 }
 
 SymTable *SymTable::getParent()
