@@ -1,4 +1,5 @@
 #include "SymTable.h"
+#include <filesystem>
 
 
 using namespace std;
@@ -36,7 +37,7 @@ std::string SymTable::addFunct(string *type, string *name, vector<FuncParam> par
 void SymTable::show_path(SymTable *tab)
 {
     std::vector<string> tables;
-    ofstream tabel(table_name.c_str(), ios::app);
+    ofstream tabel(table_file_path.c_str(), ios::app);
     SymTable *cpy = tab;
     while(cpy->parent){
         tables.push_back(cpy->name);
@@ -56,9 +57,10 @@ SymTable::SymTable(string n, SymTable *p)
 {
     this->name = n;
     this->parent = p;
-    this->table_name = "../informatii/tables.txt";
+    std::filesystem::create_directory("table_info");
+    this->table_file_path = "table_info/tables.txt";
     if(p==nullptr){
-        remove(table_name.c_str());
+        remove(table_file_path.c_str());
     }
 }
 
@@ -74,7 +76,7 @@ void SymTable::updateFuncType(string *type, vector<string> pTypes, vector<string
 
 
 void SymTable::printVars() {
-    ofstream tabel(table_name.c_str(), ios::app);
+    ofstream tabel(table_file_path.c_str(), ios::app);
     tabel<<"VARIABLES: \n";
     show_path(this);
     for (const pair<string, VarInfo>& v : ids_var) {
@@ -98,7 +100,7 @@ VarInfo *SymTable::lookupVar(string* nume)
 }
 
 void SymTable::printFunc()
-{   ofstream tabel(table_name.c_str(), ios::app);
+{   ofstream tabel(table_file_path.c_str(), ios::app);
     tabel<<"FUNCTIONS: \n";
     show_path(this);
     for (const pair<string, FuncInfo>& v : ids_fun) {
@@ -123,7 +125,7 @@ FuncInfo *SymTable::lookupFunc(string* nume)
 }
 
 void SymTable::printClass()
-{   ofstream tabel(table_name.c_str(), ios::app);
+{   ofstream tabel(table_file_path.c_str(), ios::app);
     tabel<<"CLASSES: \n";
     show_path(this);
     for (const pair<string, ClassInfo>& v : ids_class) {
@@ -146,6 +148,97 @@ ClassInfo *SymTable::lookupClass(string* nume)
         return &cpy->ids_class[*nume];
     }
     return nullptr;
+}
+
+std::string SymTable::check_var(std::string *name)
+{
+    auto data = lookupVar(name);
+    if(data == nullptr){
+        std::string error = "Undeclared variab:";
+        error += *name;
+        return error;
+    }
+    return "";
+}
+
+std::string SymTable::check_fun(std::string *name)
+{
+    auto data = lookupFunc(name);
+    if(data == nullptr){
+        std::string error = "Undeclared func:";
+        error += *name;
+        return error;
+    }
+    return "";
+}
+
+std::string SymTable::check_class(std::string *name)
+{
+    auto data = lookupClass(name);
+    if(data == nullptr){
+        std::string error = "Undeclared class:";
+        error += *name;
+        return error;
+    }
+    return "";
+}
+
+std::string SymTable::check_class_var(std::string *var_name, std::string *field, vector<SymTable*>tables)
+{
+    auto data = lookupVar(var_name);
+    if(data==nullptr){
+        std::string error = "Undeclared var:";
+        error += *var_name;
+        return error;
+    }
+    SymTable *class_table=nullptr;
+    //std::cout<<data->type<<std::endl;
+    for(auto table:tables){
+        //std::cout<<table->name<<" ";
+        if(("Class_"+data->type)==table->name){
+            class_table=table;
+        }
+    }
+    if(class_table==nullptr){
+        return "Ceva eroare , nu a gasit tipu de date in lista cu tabele";
+    }
+    if(!class_table->ids_var.count(*field)){
+        std::string error = "Variable:";
+        error += *var_name;
+        error += " not found in class:";
+        error += class_table->name;
+        return error;
+    }
+    return "";
+}
+
+std::string SymTable::check_class_func(std::string *var_name, std::string *field, vector<SymTable *> tables)
+{
+     auto data = lookupVar(var_name);
+    if(data==nullptr){
+        std::string error = "Undeclared Func:";
+        error += *var_name;
+        return error;
+    }
+    SymTable *class_table=nullptr;
+    //std::cout<<data->type<<std::endl;
+    for(auto table:tables){
+        //std::cout<<table->name<<" ";
+        if(("Class_"+data->type)==table->name){
+            class_table=table;
+        }
+    }
+    if(class_table==nullptr){
+        return "Ceva eroare , nu a gasit tipu de date in lista cu tabele";
+    }
+    if(!class_table->ids_fun.count(*field)){
+        std::string error = "Func:";
+        error += *var_name;
+        error += " not found in class:";
+        error += class_table->name;
+        return error;
+    }
+    return "";
 }
 
 SymTable *SymTable::getParent()

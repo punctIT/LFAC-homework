@@ -1,0 +1,26 @@
+global-->Class_ceva-->Function_nimic
+VARIABLES: 
+
+global-->Class_ceva
+VARIABLES: 
+name: ceve type:cash value: 1
+
+global-->Class_ceva
+FUNCTIONS: 
+name: nimic type:pending
+
+global-->Function_ceva2
+VARIABLES: 
+name: cev type:ceva value: not_initialized
+
+global
+VARIABLES: 
+
+global
+FUNCTIONS: 
+name: ceva2 type:pending
+
+global
+CLASSES: 
+name: ceva
+

@@ -17,6 +17,7 @@ class SymTable* current;
 int errorCount = 0;
 vector<string> tempParamTypes;
 vector<string> tempParamNames;
+vector<SymTable*> tables;
 %}
 
 %union {
@@ -58,10 +59,11 @@ vector<string> tempParamNames;
 %token PRINT
 
 %token<Str> ID FLOAT_NR INT_NR TYPE STR TRUE FALSE
-%type <Str> expr call_func_expr class_call 
+%type <Str> expr call_func_expr class_call method_class_call
 %start progr
 %%
-progr :  declarations main {if (errorCount == 0) cout<< "The program is correct!" << endl;}
+progr : main
+      | declarations main {if (errorCount == 0) cout<< "The program is correct!" << endl;}
       ;
 
 declarations :  decl           
@@ -89,7 +91,6 @@ main_types_allowed: if_statement
                   | for_statement
                   | radio_statment
                   | assignment
-                  | method_class_call
                   | return
                   ;
 
@@ -103,13 +104,24 @@ let  : SUPPLY ID ':' TYPE ';' {
                               } 
                           }
     |  SUPPLY ID ':' TYPE ASSIGN  expr ';' { 
-                              auto error = current->addVar($4,$2,$6);
+                               auto error = current->addVar($4,$2,$6);
                                if(!error.empty()){
                                  errorCount++; 
                                  yyerror(error.c_str());
                               } 
                           }
-
+     | SUPPLY ID ':' ID ';' { 
+                              auto exists = current->check_class($4);
+                              if(!exists.empty()){
+                                 errorCount++; 
+                                 yyerror(exists.c_str());
+                              } 
+                              auto error = current->addVar($4,$2);
+                              if(!error.empty()){
+                                 errorCount++; 
+                                 yyerror(error.c_str());
+                              } 
+                          }
       ;
 
 list_param  : param
@@ -134,7 +146,6 @@ statement: if_statement
          | for_statement
          | radio_statment
          | assignment
-         | method_class_call
          | BREAK ';'
          | return
          ;
@@ -177,23 +188,42 @@ class_def: CLASS ID {
                 }
                 string scopeName = "Class_" + *$2;
                 current = new SymTable(scopeName.c_str(), current);
+                tables.push_back(current);
             } ':' BGIN class_body END{
-               current->printVars();
-               current->printFunc();
+                current->printVars();
+                current->printFunc();
                 current = current->getParent();
             };
-class_call: ID'.'ID 
-method_class_call: ID'.'ID'('list_param_without_type')' ';'
+class_call: ID'.'ID {
+     auto data = current-> check_class_var($1,$3,tables);
+     if(data.empty()==false){
+          yyerror(data.c_str());
+     }
+}
+method_class_call: ID'.'ID'('list_param_without_type')'{
+     auto data = current-> check_class_func($1,$3,tables);
+     if(data.empty()==false){
+          yyerror(data.c_str());
+     }
+     $$ = $1;
+}
 
 /*        Expresii        */
 
-expr : ID { $$ = $1; }
+expr : ID {
+          auto data = current->check_var($1);
+          if(!data.empty()){
+               yyerror(data.c_str());
+          } 
+          $$ = $1;
+     }
      | INT_NR { $$ = $1; }
      | FLOAT_NR { $$ = $1; }
      | STR { $$ = $1; }
      | TRUE { $$ = $1; }
      | FALSE { $$ = $1; }
      | class_call { $$ = $1; }
+     | method_class_call { $$ = $1; }
      | call_func_expr { $$ = $1; }
      | expr AND expr  {$$ = new string(*$1 + " && " + *$3);}     
      | expr OR expr   {$$ = new string(*$1 + " || " + *$3);}        
@@ -215,9 +245,19 @@ expr : ID { $$ = $1; }
 /*        Functii        */
 
 //TO DO
-call_func : CALL ID '(' list_param_without_type ')' ';' 
+call_func : CALL ID '(' list_param_without_type ')' ';' {
+     auto data = current->check_fun($2);
+     if(!data.empty()){
+          yyerror(data.c_str());
+     }
+}
 //TO DO
-call_func_expr : ID '(' list_param_without_type ')'
+call_func_expr : ID '(' list_param_without_type ')'{
+     auto data = current->check_fun($1);
+     if(!data.empty()){
+          yyerror(data.c_str());
+     }
+}
 
 func_header : FUNC ID {
                 auto error =  current->addFunct(new string("pending"), $2,{});
@@ -226,6 +266,7 @@ func_header : FUNC ID {
                 }
                 string scopeName = "Function_" + *$2;
                 current = new SymTable(scopeName.c_str(), current);
+                tables.push_back(current);
             }
 
 func_def   : func_header '(' list_param ')' ARROW TYPE start{
@@ -263,8 +304,14 @@ return    : RETURN expr ';'
 
 
 
-assignment : ID ASSIGN expr ';'
+assignment : ID ASSIGN expr ';' {
+               auto data = current->check_var($1);
+               if(!data.empty()){
+                    yyerror(data.c_str());
+               }
+           }
            | class_call ASSIGN expr ';'
+           | method_class_call ';'
            ;
 
 %%
@@ -276,6 +323,7 @@ void yyerror(const char * s){
 int main(int argc, char** argv){
      yyin=fopen("tesing.cs++","r");
      current = new SymTable("global");
+     tables.push_back(current);
      yyparse();
      
      current->printVars();
@@ -286,4 +334,5 @@ int main(int argc, char** argv){
    
      current->printClass();
      delete current;
+     
 }
