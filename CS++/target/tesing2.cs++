@@ -1,0 +1,89 @@
+supply stuff:elo equip -22323324;
+
+stuff equip 0.1321131132;
+supply jeff:nametag equip "DDSSDSADASADS";
+
+
+func NUME2 (ceva:cash) -> cash
+PLANT
+
+DEFUSE
+
+func NUME (ceva:cash) -> cash
+PLANT
+    supply ceva:cash;
+    supply ceva3:cash;
+    jeff equip "revolver";
+
+    supply cev:nametag = "cevan ana are mere & imic" ;
+    supply P:cash =0;
+    spectate ( P > 0  )
+    PLANT
+        peek ( P > 0 ) 
+        PLANT
+            rushB;
+        DEFUSE 
+        fallback
+        PLANT
+            score 12;
+        DEFUSE
+    DEFUSE
+    supply i : cash = 1;
+    burst ( i equip i ; i < -0.11 ; i equip 1 )
+    PLANT   
+        radio ( "salut" ) ;
+    DEFUSE
+
+    nume.ceva equip 1 add 1 spread 1 remove -1.4434;
+    munue.ceva("sa");
+    call ceva("CEVA are",12);
+
+    ceva2 = "ana are mere";
+
+    peek( (ceva ties "vasile") teamwork ceva3 lose 12.333)
+    PLANT
+        ceva equip "ce mai faci?";
+    DEFUSE
+    fallback
+    PLANT
+        rushB;
+    DEFUSE
+    
+    score ceva3 add 3.3333;
+    
+DEFUSE
+
+supply ionel:flag equip Dead;
+
+
+agent NUMEC:
+PLANT
+    supply nume2:cash;
+    func ceva(nimic:elo)->elo
+    PLANT
+        supply pi:elo;
+    DEFUSE
+
+    supply nume22:cash=100;
+    supply NRvirgula1:elo = 1.24;
+DEFUSE
+
+agent NUMEClasa:
+PLANT
+    supply nume2:cash;
+    func ceva(nimic:elo)->elo
+    PLANT
+        supply pi:elo;
+    DEFUSE
+
+    supply nume22:cash=nume(ceva);
+    supply NRvirgula1:elo = 1.24;
+DEFUSE
+
+func SPAWN() PLANT
+
+    x equip 10;
+    radio(x);
+    stuff equip Alive;
+    score 0;
+DEFUSE

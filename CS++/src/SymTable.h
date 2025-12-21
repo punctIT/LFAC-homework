@@ -50,24 +50,36 @@ class SymTable {
     map<string, VarInfo> ids_var;
     map<string, FuncInfo> ids_fun;
     map<string, ClassInfo> ids_class;
-    string name;
+    
     string current_func_name;  
-    string table_name;
+    string table_file_path;
+
+    VarInfo* lookupVar(string* nume);
+    FuncInfo* lookupFunc(string* nume);
+    ClassInfo* lookupClass(string* nume);
     
 public:  
+    string name;
     SymTable(string n, SymTable* p = nullptr);
     void updateFuncType(string* type, vector<string> pTypes, vector<string> pNames);
     SymTable * getParent();
     std::string addVar(string* type, string* name, string *value=nullptr);
     std::string addClass(string* name);
     std::string addFunct(string* type, string* name, vector<FuncParam> param);
+
+   
+    std::string check_var(std::string *name);
+    std::string check_fun(std::string *name);
+    std::string check_class(std::string *name);
+    std::string check_class_var(std::string *var_name,std::string *field, vector<SymTable*>tables);
+    std::string check_class_func(std::string *var_name,std::string *field, vector<SymTable*>tables);
+
+
     void show_path(SymTable *tab);
     void printVars();
-    VarInfo* lookupVar(string* nume);
     void printFunc();
-    FuncInfo* lookupFunc(string* nume);
     void printClass();
-    ClassInfo* lookupClass(string* nume);
+    
     ~SymTable();
 };
 
