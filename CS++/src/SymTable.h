@@ -63,8 +63,11 @@ public:
     std::string addFunct(string* type, string* name, vector<FuncParam> param);
     void show_path(SymTable *tab);
     void printVars();
+    VarInfo* lookupVar(string* nume);
     void printFunc();
+    FuncInfo* lookupFunc(string* nume);
     void printClass();
+    ClassInfo* lookupClass(string* nume);
     ~SymTable();
 };
 
