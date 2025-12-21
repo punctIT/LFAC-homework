@@ -2,6 +2,9 @@
 #include <map>
 #include <string>
 #include <vector>
+#include <fstream>
+#include <stdio.h>
+
 using namespace std;
 
 class VarInfo {
@@ -46,12 +49,13 @@ class SymTable {
     SymTable* parent;
     map<string, VarInfo> ids_var;
     map<string, FuncInfo> ids_fun;
-     map<string, ClassInfo> ids_class;
+    map<string, ClassInfo> ids_class;
     string name;
     string current_func_name;  
+    string table_name;
     
 public:  
-    SymTable(string n, SymTable* p = nullptr) : name(n), parent(p) {}
+    SymTable(string n, SymTable* p = nullptr);
     void updateFuncType(string* type, vector<string> pTypes, vector<string> pNames);
     SymTable * getParent();
     std::string addVar(string* type, string* name, string *value=nullptr);

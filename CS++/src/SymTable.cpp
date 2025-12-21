@@ -36,6 +36,7 @@ std::string SymTable::addFunct(string *type, string *name, vector<FuncParam> par
 void SymTable::show_path(SymTable *tab)
 {
     std::vector<string> tables;
+    ofstream tabel(table_name.c_str(), ios::app);
     SymTable *cpy = tab;
     while(cpy->parent){
         tables.push_back(cpy->name);
@@ -43,15 +44,25 @@ void SymTable::show_path(SymTable *tab)
     }
     tables.push_back(cpy->name);
     for(int i=tables.size()-1;i>=0;i--){
-        std::cout<<tables[i];
+        tabel<<tables[i];
         if(i!=0){
-            std::cout<<"-->";
+            tabel<<"-->";
         }
     }
-    std::cout<<endl;
+    tabel<<endl;
 }
 
-void SymTable::updateFuncType(string* type, vector<string> pTypes, vector<string> pNames)
+SymTable::SymTable(string n, SymTable *p)
+{
+    this->name = n;
+    this->parent = p;
+    this->table_name = "../informatii/tables.txt";
+    if(p==nullptr){
+        remove(table_name.c_str());
+    }
+}
+
+void SymTable::updateFuncType(string *type, vector<string> pTypes, vector<string> pNames)
 {
     vector<FuncParam> param;
     for(int i = 0; i < pTypes. size(); ++i){
@@ -63,31 +74,33 @@ void SymTable::updateFuncType(string* type, vector<string> pTypes, vector<string
 
 
 void SymTable::printVars() {
-    std::cout<<"VARIBAILES:";
+    ofstream tabel(table_name.c_str(), ios::app);
+    tabel<<"VARIABLES:";
     show_path(this);
     for (const pair<string, VarInfo>& v : ids_var) {
-        cout << "name: " << v.first << " type:" << v.second.type<<" value: "<<v.second.value << endl; 
+        tabel << "name: " << v.first << " type:" << v.second.type<<" value: "<<v.second.value << endl; 
     }
-    std::cout<<std::endl;
+    tabel<<std::endl;
 }
 
 void SymTable::printFunc()
-{
-    std::cout<<"FUNCIONS:";
+{   ofstream tabel(table_name.c_str(), ios::app);
+    tabel<<"FUNCTIONS:";
     show_path(this);
     for (const pair<string, FuncInfo>& v : ids_fun) {
-        cout << "name: " << v.first << " type:" << v.second.returnType << endl; 
+        tabel << "name: " << v.first << " type:" << v.second.returnType << endl; 
     }
-    std::cout<<std::endl;
+    tabel<<std::endl;
 }
 
 void SymTable::printClass()
-{
-    std::cout<<"CLASSES:";
+{   ofstream tabel(table_name.c_str(), ios::app);
+    tabel<<"CLASSES:";
     show_path(this);
     for (const pair<string, ClassInfo>& v : ids_class) {
-        cout << "name: " << v.first <<endl;
+        tabel << "name: " << v.first <<endl;
     }
+    tabel<< "\n";
    
 }
 
