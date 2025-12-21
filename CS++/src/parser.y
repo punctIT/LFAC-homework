@@ -178,6 +178,8 @@ class_def: CLASS ID {
                 string scopeName = "Class_" + *$2;
                 current = new SymTable(scopeName.c_str(), current);
             } ':' BGIN class_body END{
+               current->printVars();
+               current->printFunc();
                 current = current->getParent();
             };
 class_call: ID'.'ID 
@@ -228,6 +230,7 @@ func_header : FUNC ID {
 
 func_def   : func_header '(' list_param ')' ARROW TYPE start{
                 current->updateFuncType($6, tempParamTypes, tempParamNames);
+                current->printVars();
                 current = current->getParent();
                 
                 
@@ -237,6 +240,7 @@ func_def   : func_header '(' list_param ')' ARROW TYPE start{
            | func_header '(' ')' ARROW TYPE start
             { 
                 current->updateFuncType($5, tempParamTypes, tempParamNames);
+                current->printVars();
                 current = current->getParent();
                 tempParamTypes.clear();
                 tempParamNames.clear();
@@ -273,13 +277,13 @@ int main(int argc, char** argv){
      yyin=fopen("tesing.cs++","r");
      current = new SymTable("global");
      yyparse();
-     cout << "Variables:" <<endl;
+     
      current->printVars();
 
-     cout<<"functions:"<<endl;
+     
      current->printFunc();
 
-     cout<<"clases:"<<endl;
+   
      current->printClass();
      delete current;
 }
