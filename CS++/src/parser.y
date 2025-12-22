@@ -201,12 +201,9 @@ class_call: ID'.'ID {
      if(data.first.empty()==false){
           yyerror(data.first.c_str());
      }
-     //TO DO
      $$ =new ExprResult("CLASA", data.second);
 }
 method_class_call: ID'.'ID'('list_param_without_type')'{
-     //TO DO   
-     //DE VERIFACT TIPU VAIAVILEI (METHIDEI)
      auto data = current-> check_class_func($1,$3,tables);
      if(data.first.empty()==false){
           yyerror(data.first.c_str());
@@ -410,6 +407,14 @@ assignment : ID ASSIGN expr ';' {
                auto data = current->check_var($1);
                if(!data.first.empty()){
                     yyerror(data.first.c_str());
+               }
+               if(data.second !=$3->type){
+                    std::string err = "Error " ;
+                    err+=data.second;
+                    err+=" and ";
+                    err+= ($3->type)+" not the same type";
+                    yyerror( err.c_str());
+                    errorCount+=1;
                }
            }
            | class_call ASSIGN expr ';'
