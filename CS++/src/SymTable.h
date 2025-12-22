@@ -7,6 +7,23 @@
 
 using namespace std;
 
+
+struct ExprResult {
+    std::string text; 
+    std::string type; 
+    ExprResult(string txt, string typ) : text(txt), type(typ) {}
+    static std::string check_type(ExprResult *expr1,ExprResult *expr2){
+        if(expr1->type !=expr2->type){
+               std::string err = "Error " ;
+               err+=(expr1->type);
+               err+=" and ";
+               err+= (expr2->type)+" not the same type";
+               return err;
+          }
+        return "";
+    }
+};
+
 class VarInfo {
     public:
     string type;
@@ -75,11 +92,8 @@ public:
     std::string check_class(std::string *name);
     std::string check_class_var(std::string *var_name,std::string *field, vector<SymTable*>tables);
     std::string check_class_func(std::string *var_name,std::string *field, vector<SymTable*>tables);
-
+    std::string returnVar_Type(string *nume);
     
-    
-
-
     void show_path(SymTable *tab);
     void printVars();
     void printFunc();
