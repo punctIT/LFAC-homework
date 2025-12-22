@@ -8,9 +8,8 @@ DEFUSE
 
 func ceva2() -> xen
 PLANT
-    supply cev:ceva;
-    cev.ceve=1;
-    cev.nimic1();
+    supply cev:cash = 1;    
+    cev = 1.2 add cev;
 DEFUSE
 
 func SPAWN()

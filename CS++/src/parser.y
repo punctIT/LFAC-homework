@@ -22,6 +22,7 @@ vector<SymTable*> tables;
 
 %union {
      std::string* Str;
+     struct ExprResult* Expr;
 }
 
 %token BGIN      
@@ -59,7 +60,7 @@ vector<SymTable*> tables;
 %token PRINT
 
 %token<Str> ID FLOAT_NR INT_NR TYPE STR TRUE FALSE
-%type <Str> expr call_func_expr class_call method_class_call
+%type <Expr> expr call_func_expr class_call method_class_call
 %start progr
 %%
 progr : main
@@ -104,7 +105,7 @@ let  : SUPPLY ID ':' TYPE ';' {
                               } 
                           }
     |  SUPPLY ID ':' TYPE ASSIGN  expr ';' { 
-                               auto error = current->addVar($4,$2,$6);
+                               auto error = current->addVar($4, $2, &($6->text));
                                if(!error.empty()){
                                  errorCount++; 
                                  yyerror(error.c_str());
@@ -195,51 +196,141 @@ class_def: CLASS ID {
                 current = current->getParent();
             };
 class_call: ID'.'ID {
+     //TO DO
+     //DE VERIFICAT TIPUL CLASEI
      auto data = current-> check_class_var($1,$3,tables);
      if(data.empty()==false){
           yyerror(data.c_str());
      }
+     $$ =new ExprResult("CLASA", "CLASA");
 }
 method_class_call: ID'.'ID'('list_param_without_type')'{
+     //TO DO   
+     //DE VERIFACT TIPU VAIAVILEI (METHIDEI)
      auto data = current-> check_class_func($1,$3,tables);
      if(data.empty()==false){
           yyerror(data.c_str());
      }
-     $$ = $1;
+     $$ =new ExprResult("CLASA", "CLASA");
 }
 
 /*        Expresii        */
 
 expr : ID {
-          auto data = current->check_var($1);
-          if(!data.empty()){
-               yyerror(data.c_str());
-          } 
-          $$ = $1;
+          auto type = current->returnVar_Type($1);
+          std::cout<<type<<std::endl;
+          if(type.empty()){
+               std::string err = "Undeclared varibale: '";
+               err+=*$1;err+="'";
+               yyerror(err.c_str());
+               errorCount+=1;
+          }
+     
+          $$ =new ExprResult("Value", type);
      }
-     | INT_NR { $$ = $1; }
-     | FLOAT_NR { $$ = $1; }
-     | STR { $$ = $1; }
-     | TRUE { $$ = $1; }
-     | FALSE { $$ = $1; }
-     | class_call { $$ = $1; }
-     | method_class_call { $$ = $1; }
-     | call_func_expr { $$ = $1; }
-     | expr AND expr  {$$ = new string(*$1 + " && " + *$3);}     
-     | expr OR expr   {$$ = new string(*$1 + " || " + *$3);}        
-     | NOT expr       {$$ = new string(*"!" + *$2);} 
-     | expr EQ expr   {$$ = new string(*$1 + " == " + *$3);}   
-     | expr NEQ expr {$$ = new string(*$1 + " != " + *$3);} 
-     | expr LT expr {$$ = new string(*$1 + " < " + *$3);} 
-     | expr LTE expr {$$ = new string(*$1 + " <= " + *$3);} 
-     | expr GT expr {$$ = new string(*$1 + " > " + *$3);} 
-     | expr GTE expr {$$ = new string(*$1 + " >= " + *$3);} 
-     | '(' expr ')'  { $$ = $2 ;}
-     | expr PLUS expr {$$ = new string(*$1 + " + " + *$3);} 
-     | expr MINUS expr {$$ = new string(*$1 + " - " + *$3);} 
-     | expr DIVIDE expr {$$ = new string(*$1 + " / " + *$3);} 
-     | expr TIMES expr {$$ = new string(*$1 + " * " + *$3);} 
-     | expr MOD expr   {$$ = new string(*$1 + " % " + *$3);} 
+     | INT_NR { $$ = new ExprResult{*$1, "cash"}; }
+     | FLOAT_NR {$$ = new ExprResult{*$1, "elo"}; }
+     | STR { $$ = new ExprResult{*$1, "nametag"}; }
+     | TRUE { $$ = new ExprResult{*$1, "flag"}; }
+     | FALSE { $$ = new ExprResult{*$1, "flag"};  }
+     | class_call { $$ = $1; } //TO DO
+     | method_class_call { $$ = $1; } //TO DO
+     | call_func_expr { $$ = $1; } // TO DO
+     | expr AND expr  {
+          auto val = ExprResult::check_type($1,$3);
+          if(!val.empty()){
+               yyerror(val.c_str());
+               errorCount+=1;
+          }
+          $$ =new ExprResult($1->text, $1->type);
+     }     
+     | expr OR expr   {
+          auto val = ExprResult::check_type($1,$3);
+          if(!val.empty()){
+               yyerror(val.c_str());
+               errorCount+=1;
+          }
+          $$ =new ExprResult($1->text, $1->type);
+     }        
+     | NOT expr      {$$ = new ExprResult($2->text, $2->type);}  
+     | expr EQ expr  {
+          auto val = ExprResult::check_type($1,$3);
+          if(!val.empty()){
+               yyerror(val.c_str());
+               errorCount+=1;
+          }
+          $$ =new ExprResult($1->text, $1->type);}    
+     | expr NEQ expr  {
+          auto val = ExprResult::check_type($1,$3);
+          if(!val.empty()){
+               yyerror(val.c_str());
+               errorCount+=1;
+          }
+          $$ =new ExprResult($1->text, $1->type);}
+     | expr LT expr  {
+          auto val = ExprResult::check_type($1,$3);
+          if(!val.empty()){
+               yyerror(val.c_str());
+               errorCount+=1;
+          }
+          $$ =new ExprResult($1->text, $1->type);}
+     | expr LTE expr {
+          auto val = ExprResult::check_type($1,$3);
+          if(!val.empty()){
+               yyerror(val.c_str());
+               errorCount+=1;
+          }
+          $$ =new ExprResult($1->text, $1->type);}
+     | expr GT expr  {
+          auto val = ExprResult::check_type($1,$3);
+          if(!val.empty()){
+               yyerror(val.c_str());
+               errorCount+=1;
+          }
+          $$ =new ExprResult($1->text, $1->type);}
+     | expr GTE expr  {
+          auto val = ExprResult::check_type($1,$3);
+          if(!val.empty()){
+               yyerror(val.c_str());
+               errorCount+=1;
+          }
+          $$ =new ExprResult($1->text, $1->type);}
+     | '(' expr ')'   {$$ = new ExprResult($2->text, $2->type);}
+     | expr PLUS expr  {
+          auto val = ExprResult::check_type($1,$3);
+          if(!val.empty()){
+               yyerror(val.c_str());
+               errorCount+=1;
+          }
+          $$ =new ExprResult($1->text, $1->type);}
+     | expr MINUS expr  {
+          auto val = ExprResult::check_type($1,$3);
+          if(!val.empty()){
+               yyerror(val.c_str());
+               errorCount+=1;
+          }
+          $$ =new ExprResult($1->text, $1->type);}
+     | expr DIVIDE expr  {
+          auto val = ExprResult::check_type($1,$3);
+          if(!val.empty()){
+               yyerror(val.c_str());
+               errorCount+=1;
+          }
+          $$ =new ExprResult($1->text, $1->type);}
+     | expr TIMES expr  {
+          auto val = ExprResult::check_type($1,$3);
+          if(!val.empty()){
+               yyerror(val.c_str());
+               errorCount+=1;
+          }
+          $$ =new ExprResult($1->text, $1->type);}
+     | expr MOD expr    {
+          auto val = ExprResult::check_type($1,$3);
+          if(!val.empty()){
+               yyerror(val.c_str());
+               errorCount+=1;
+          }
+          $$ =new ExprResult($1->text, $1->type);}
      ;
 
 /*        Functii        */

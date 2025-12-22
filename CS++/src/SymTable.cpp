@@ -190,6 +190,17 @@ std::string SymTable::check_class(std::string *name)
     return "";
 }
 
+string SymTable::returnVar_Type(string *nume)
+{
+    auto cpy = this;
+    while(cpy!=nullptr){
+        if(cpy->ids_var.count(*nume)){
+            return ids_var[*nume].type;
+        }
+        cpy = cpy->parent;
+    }
+    return "";
+}
 std::string SymTable::check_class_var(std::string *var_name, std::string *field, vector<SymTable*>tables)
 {
     auto data = lookupVar(var_name);
