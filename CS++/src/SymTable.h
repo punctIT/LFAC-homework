@@ -92,6 +92,7 @@ public:
     std::string check_class(std::string *name);
     std::pair<std::string,std::string> check_class_var(std::string *var_name,std::string *field, vector<SymTable*>tables);
     std::pair<std::string,std::string> check_class_func(std::string *var_name,std::string *field, vector<SymTable*>tables);
+    string call_func(string *name, vector<string> param_types);
 
     void show_path(SymTable *tab);
     void printVars();

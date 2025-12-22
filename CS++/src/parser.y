@@ -170,8 +170,8 @@ radio_statment : PRINT '(' expr ')' ';' { /* print */}
       ;
 
 
-list_param_without_type:  expr
-                        | list_param_without_type ','  expr
+list_param_without_type:  expr {tempParamTypes.push_back($1->type);}
+                        | list_param_without_type ','  expr {tempParamTypes.push_back($3->type);}
                         |
                         ;
 
@@ -208,6 +208,12 @@ method_class_call: ID'.'ID'('list_param_without_type')'{
      if(data.first.empty()==false){
           yyerror(data.first.c_str());
      }
+
+     auto error = current->call_func($1, tempParamTypes);
+     if(!error.empty()){
+          yyerror(error.c_str());
+     }
+     tempParamTypes.clear();
      $$ =new ExprResult("CLASA", data.second);
 }
 
@@ -348,6 +354,12 @@ call_func : CALL ID '(' list_param_without_type ')' ';' {
      if(!data.first.empty()){
           yyerror(data.first.c_str());
      }
+
+     auto error = current->call_func($2, tempParamTypes);
+     if(!error.empty()){
+          yyerror(error.c_str());
+     }
+     tempParamTypes.clear();
 }
 
 call_func_expr : ID '(' list_param_without_type ')'{
@@ -355,6 +367,14 @@ call_func_expr : ID '(' list_param_without_type ')'{
      if(!data.first.empty()){
           yyerror(data.first.c_str());
      }
+
+
+
+     auto error = current->call_func($1, tempParamTypes);
+     if(!error.empty()){
+          yyerror(error.c_str());
+     }
+     tempParamTypes.clear();
      $$ =new ExprResult("Value", data.second);
 }
 
