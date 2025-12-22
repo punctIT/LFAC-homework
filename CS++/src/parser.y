@@ -108,7 +108,7 @@ let  : SUPPLY ID ':' TYPE ';' {
                                if(!error.empty()){
                                  errorCount++; 
                                  yyerror(error.c_str());
-                              } 
+                              }
                           }
      | SUPPLY ID ':' ID ';' { 
                               auto exists = current->check_class($4);
