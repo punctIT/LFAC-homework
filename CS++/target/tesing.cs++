@@ -1,15 +1,22 @@
 agent ceva:
 PLANT
     supply ceve:cash = 1;
-    func nimic()->xen
+    func nimic()->cash
     PLANT
     DEFUSE
 DEFUSE
 
-func ceva2() -> xen
+func dinero()->cash
 PLANT
-    supply cev:cash = 1;    
-    cev = 1.2 add cev;
+
+DEFUSE
+
+func ceva2() -> cash
+PLANT
+    supply cev:cash = 1; 
+    supply c:ceva;
+
+    cev = c.nimic() add 1 add cev;
 DEFUSE
 
 func SPAWN()

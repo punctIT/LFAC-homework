@@ -4,7 +4,7 @@
 #include <vector>
 #include <fstream>
 #include <stdio.h>
-
+#include <utility>
 using namespace std;
 
 
@@ -80,20 +80,19 @@ class SymTable {
 public:  
     string name;
     SymTable(string n, SymTable* p = nullptr);
-    void updateFuncType(string* type, vector<string> pTypes, vector<string> pNames);
+    void updateFuncType(string *name, string *type, vector<string> pTypes, vector<string> pNames);
     SymTable * getParent();
     std::string addVar(string* type, string* name, string *value=nullptr);
     std::string addClass(string* name);
     std::string addFunct(string* type, string* name, vector<FuncParam> param);
 
    
-    std::string check_var(std::string *name);
-    std::string check_fun(std::string *name);
+    std::pair<std::string,std::string> check_var(std::string *name);
+    std::pair<std::string,std::string> check_fun(std::string *name);
     std::string check_class(std::string *name);
-    std::string check_class_var(std::string *var_name,std::string *field, vector<SymTable*>tables);
-    std::string check_class_func(std::string *var_name,std::string *field, vector<SymTable*>tables);
-    std::string returnVar_Type(string *nume);
-    
+    std::pair<std::string,std::string> check_class_var(std::string *var_name,std::string *field, vector<SymTable*>tables);
+    std::pair<std::string,std::string> check_class_func(std::string *var_name,std::string *field, vector<SymTable*>tables);
+
     void show_path(SymTable *tab);
     void printVars();
     void printFunc();
