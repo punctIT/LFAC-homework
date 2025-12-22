@@ -7,10 +7,14 @@ name: ceve type:cash value: 1
 
 global-->Class_ceva
 FUNCTIONS: 
-name: nimic type:pending
+name: nimic type:cash
+
+global-->Function_dinero
+VARIABLES: 
 
 global-->Function_ceva2
 VARIABLES: 
+name: c type:ceva value: not_initialized
 name: cev type:cash value: 1
 
 global
@@ -18,7 +22,8 @@ VARIABLES:
 
 global
 FUNCTIONS: 
-name: ceva2 type:pending
+name: ceva2 type:cash
+name: dinero type:cash
 
 global
 CLASSES: 

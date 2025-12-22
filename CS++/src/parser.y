@@ -59,8 +59,9 @@ vector<SymTable*> tables;
 
 %token PRINT
 
-%token<Str> ID FLOAT_NR INT_NR TYPE STR TRUE FALSE
+%token<Str> ID FLOAT_NR INT_NR TYPE STR TRUE FALSE 
 %type <Expr> expr call_func_expr class_call method_class_call
+%type <Str> func_header
 %start progr
 %%
 progr : main
@@ -196,37 +197,34 @@ class_def: CLASS ID {
                 current = current->getParent();
             };
 class_call: ID'.'ID {
-     //TO DO
-     //DE VERIFICAT TIPUL CLASEI
      auto data = current-> check_class_var($1,$3,tables);
-     if(data.empty()==false){
-          yyerror(data.c_str());
+     if(data.first.empty()==false){
+          yyerror(data.first.c_str());
      }
-     $$ =new ExprResult("CLASA", "CLASA");
+     //TO DO
+     $$ =new ExprResult("CLASA", data.second);
 }
 method_class_call: ID'.'ID'('list_param_without_type')'{
      //TO DO   
      //DE VERIFACT TIPU VAIAVILEI (METHIDEI)
      auto data = current-> check_class_func($1,$3,tables);
-     if(data.empty()==false){
-          yyerror(data.c_str());
+     if(data.first.empty()==false){
+          yyerror(data.first.c_str());
      }
-     $$ =new ExprResult("CLASA", "CLASA");
+     $$ =new ExprResult("CLASA", data.second);
 }
 
 /*        Expresii        */
 
 expr : ID {
-          auto type = current->returnVar_Type($1);
-          std::cout<<type<<std::endl;
-          if(type.empty()){
-               std::string err = "Undeclared varibale: '";
-               err+=*$1;err+="'";
-               yyerror(err.c_str());
-               errorCount+=1;
+          auto type = current->check_var($1);
+          //std::cout<<type<<std::endl;
+          if(!type.first.empty()){
+              errorCount+=1;
+              yyerror(type.first.c_str()); 
           }
      
-          $$ =new ExprResult("Value", type);
+          $$ =new ExprResult("Value", type.second);
      }
      | INT_NR { $$ = new ExprResult{*$1, "cash"}; }
      | FLOAT_NR {$$ = new ExprResult{*$1, "elo"}; }
@@ -242,7 +240,8 @@ expr : ID {
                yyerror(val.c_str());
                errorCount+=1;
           }
-          $$ =new ExprResult($1->text, $1->type);
+          std::string value = $1->text;value+="&&";value+= $3->text;
+          $$ =new ExprResult(value, $1->type);
      }     
      | expr OR expr   {
           auto val = ExprResult::check_type($1,$3);
@@ -250,7 +249,8 @@ expr : ID {
                yyerror(val.c_str());
                errorCount+=1;
           }
-          $$ =new ExprResult($1->text, $1->type);
+          std::string value = $1->text;value+="||";value+= $3->text;
+          $$ =new ExprResult(value, $1->type);
      }        
      | NOT expr      {$$ = new ExprResult($2->text, $2->type);}  
      | expr EQ expr  {
@@ -259,42 +259,48 @@ expr : ID {
                yyerror(val.c_str());
                errorCount+=1;
           }
-          $$ =new ExprResult($1->text, $1->type);}    
+          std::string value = $1->text;value+="==";value+= $3->text;
+          $$ =new ExprResult(value, $1->type);}    
      | expr NEQ expr  {
           auto val = ExprResult::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-          $$ =new ExprResult($1->text, $1->type);}
+          std::string value = $1->text;value+="!=";value+= $3->text;
+          $$ =new ExprResult(value, $1->type);}
      | expr LT expr  {
           auto val = ExprResult::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-          $$ =new ExprResult($1->text, $1->type);}
+         std::string value = $1->text;value+="<";value+= $3->text;
+          $$ =new ExprResult(value, $1->type);}
      | expr LTE expr {
           auto val = ExprResult::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-          $$ =new ExprResult($1->text, $1->type);}
+          std::string value = $1->text;value+="<=";value+= $3->text;
+          $$ =new ExprResult(value, $1->type);}
      | expr GT expr  {
           auto val = ExprResult::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-          $$ =new ExprResult($1->text, $1->type);}
+          std::string value = $1->text;value+=">";value+= $3->text;
+          $$ =new ExprResult(value, $1->type);}
      | expr GTE expr  {
           auto val = ExprResult::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-          $$ =new ExprResult($1->text, $1->type);}
+         std::string value = $1->text;value+=">=";value+= $3->text;
+          $$ =new ExprResult(value, $1->type);}
      | '(' expr ')'   {$$ = new ExprResult($2->text, $2->type);}
      | expr PLUS expr  {
           auto val = ExprResult::check_type($1,$3);
@@ -302,52 +308,57 @@ expr : ID {
                yyerror(val.c_str());
                errorCount+=1;
           }
-          $$ =new ExprResult($1->text, $1->type);}
+          std::string value = $1->text;value+="+";value+= $3->text;
+          $$ =new ExprResult(value, $1->type);}
      | expr MINUS expr  {
           auto val = ExprResult::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-          $$ =new ExprResult($1->text, $1->type);}
+          std::string value = $1->text;value+="-";value+= $3->text;
+          $$ =new ExprResult(value, $1->type);}
      | expr DIVIDE expr  {
           auto val = ExprResult::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-          $$ =new ExprResult($1->text, $1->type);}
+          std::string value = $1->text;value+="/";value+= $3->text;
+          $$ =new ExprResult(value, $1->type);}
      | expr TIMES expr  {
           auto val = ExprResult::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-          $$ =new ExprResult($1->text, $1->type);}
+          std::string value = $1->text;value+="*";value+= $3->text;
+          $$ =new ExprResult(value, $1->type);}
      | expr MOD expr    {
           auto val = ExprResult::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-          $$ =new ExprResult($1->text, $1->type);}
+          std::string value = $1->text;value+="%";value+= $3->text;
+          $$ =new ExprResult(value, $1->type);}
      ;
 
 /*        Functii        */
 
-//TO DO
 call_func : CALL ID '(' list_param_without_type ')' ';' {
      auto data = current->check_fun($2);
-     if(!data.empty()){
-          yyerror(data.c_str());
+     if(!data.first.empty()){
+          yyerror(data.first.c_str());
      }
 }
-//TO DO
+
 call_func_expr : ID '(' list_param_without_type ')'{
      auto data = current->check_fun($1);
-     if(!data.empty()){
-          yyerror(data.c_str());
+     if(!data.first.empty()){
+          yyerror(data.first.c_str());
      }
+     $$ =new ExprResult("Value", data.second);
 }
 
 func_header : FUNC ID {
@@ -356,22 +367,22 @@ func_header : FUNC ID {
                    yyerror(error.c_str());
                 }
                 string scopeName = "Function_" + *$2;
+                
                 current = new SymTable(scopeName.c_str(), current);
                 tables.push_back(current);
+                $$ = $2;
             }
 
 func_def   : func_header '(' list_param ')' ARROW TYPE start{
-                current->updateFuncType($6, tempParamTypes, tempParamNames);
+                current->getParent()->updateFuncType($1, $6, tempParamTypes, tempParamNames);
                 current->printVars();
                 current = current->getParent();
-                
-                
                 tempParamTypes.clear();
                 tempParamNames.clear();
             }
            | func_header '(' ')' ARROW TYPE start
             { 
-                current->updateFuncType($5, tempParamTypes, tempParamNames);
+                current->getParent()->updateFuncType($1, $5, tempParamTypes, tempParamNames);
                 current->printVars();
                 current = current->getParent();
                 tempParamTypes.clear();
@@ -397,8 +408,8 @@ return    : RETURN expr ';'
 
 assignment : ID ASSIGN expr ';' {
                auto data = current->check_var($1);
-               if(!data.empty()){
-                    yyerror(data.c_str());
+               if(!data.first.empty()){
+                    yyerror(data.first.c_str());
                }
            }
            | class_call ASSIGN expr ';'
