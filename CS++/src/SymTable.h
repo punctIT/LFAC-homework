@@ -12,6 +12,7 @@ class VarInfo {
     string type;
     string name;
     string value; 
+    string scope;
     VarInfo() {}
     VarInfo(string* t, string* n, string* v = nullptr) {
         if (t) type = *t;
@@ -73,6 +74,9 @@ public:
     std::string check_class(std::string *name);
     std::string check_class_var(std::string *var_name,std::string *field, vector<SymTable*>tables);
     std::string check_class_func(std::string *var_name,std::string *field, vector<SymTable*>tables);
+
+    
+    string var_exists(string *name);
 
 
     void show_path(SymTable *tab);

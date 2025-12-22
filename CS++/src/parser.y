@@ -102,13 +102,24 @@ let  : SUPPLY ID ':' TYPE ';' {
                                  errorCount++; 
                                  yyerror(error.c_str());
                               } 
+                              auto error2 = current->var_exists($2);
+                              if(!error2.empty()){
+                                   errorCount++;
+                                   yyerror(error2.c_str());
+                              }
                           }
     |  SUPPLY ID ':' TYPE ASSIGN  expr ';' { 
                                auto error = current->addVar($4,$2,$6);
                                if(!error.empty()){
                                  errorCount++; 
                                  yyerror(error.c_str());
-                              } 
+                              }
+
+                              auto error2 = current->var_exists($2);
+                              if(!error2.empty()){
+                                   errorCount++;
+                                   yyerror(error2.c_str());
+                              }
                           }
      | SUPPLY ID ':' ID ';' { 
                               auto exists = current->check_class($4);

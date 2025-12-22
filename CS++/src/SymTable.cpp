@@ -6,7 +6,8 @@ using namespace std;
 
  std::string  SymTable::addVar(string* type, string*name,string *value ) {
     if (ids_var.count(*name)>0) {
-        return "Variable already defined";
+        string error = "Variabila " + *name + " a fost declarata anterior";
+        return error;
     }
     VarInfo var(type, name, value);
     ids_var[*name] = var; 
@@ -16,7 +17,8 @@ using namespace std;
 std::string SymTable::addClass(string *name)
 {
     if (ids_class.count(*name)>0) {
-        return "Class already defined";
+        string error = "Clasa " + *name + " a fost declarata anterior!";
+        return error;
     }
     ClassInfo var( name);
     ids_class[*name] = var; 
@@ -26,7 +28,8 @@ std::string SymTable::addClass(string *name)
 std::string SymTable::addFunct(string *type, string *name, vector<FuncParam> param)
 {
     if (ids_fun.count(*name) > 0) {
-        return "Function already defined";
+        string error = "Functia " + *name + " a fost declarata anterior!";
+        return error;
     }
     this->current_func_name = *name;
     FuncInfo var(type, name, param);
@@ -239,6 +242,22 @@ std::string SymTable::check_class_func(std::string *var_name, std::string *field
         return error;
     }
     return "";
+}
+
+string SymTable::var_exists(string *name)
+{
+    SymTable *cpy = this->parent;
+    while (cpy!=nullptr)
+    {
+        if(cpy->ids_var.count(*name)){
+            string error = "Variabila " + *name + " a fost declarata anterior";
+            return error;
+        }
+        cpy = cpy->parent;
+    }
+    
+    return "";
+    
 }
 
 SymTable *SymTable::getParent()
