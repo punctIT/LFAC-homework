@@ -249,6 +249,35 @@ std::pair<std::string,std::string> SymTable::check_class_func(std::string *var_n
     return {"",class_table->ids_fun[*field].returnType};
 }
 
+string SymTable::call_func(string *name, vector<string> param_types)
+{
+    auto functie = lookupFunc(name);
+    if(functie==nullptr){
+        string error = "Eroare la apelul functiei: Functia " + *name + " nu exista!";
+        return error;
+    }
+
+    if(param_types.size()!=functie->paramTypes.size()){
+        string error = "Functia " + *name + " accepta doar " + to_string(functie->paramTypes.size()) + " parametri!";
+        return error;
+    }
+
+    if(param_types.size()==0){
+        return "";
+    }
+
+    for(int i=0;i<functie->paramTypes.size();i++){
+        string current_type = functie->paramTypes[i].type;
+        if(param_types[i]!=current_type){
+            string error = "Eroare la apelul functiei: Variabila de tipul " + param_types[i] + ", cand functia cere " + current_type + "!";
+            return error;
+        }
+    }
+
+    return "";
+
+}
+
 string SymTable::var_exists(string *name)
 {
     SymTable *cpy = this->parent;

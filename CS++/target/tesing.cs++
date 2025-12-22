@@ -11,7 +11,7 @@ PLANT
 
 DEFUSE
 
-func ceva2() -> cash
+func ceva2(cevaaa:cash, elodia:elo) -> cash
 PLANT
     supply cev:cash = 1; 
     supply c:ceva;
@@ -19,7 +19,21 @@ PLANT
     cev = 1.1;
 DEFUSE
 
+func spawncamp() -> xen
+PLANT
+
+DEFUSE
+
+supply branza:cash;
+supply oaie:elo;
+supply csgo:nametag;
+
 func SPAWN()
 PLANT
+
+    call ceva2(branza, oaie);
+    call spawncamp();
+    call spawncamp(oaie);
+    call ceva2(oaie, csgo);
     
 DEFUSE
