@@ -54,7 +54,7 @@ class BoolNode : public ASTNode {
     std::string value;
 public:
     BoolNode(string value) {
-        this->value=value;
+        this->value = value;
         type="flag";
     }
     Value evaluate() override;
@@ -64,7 +64,8 @@ class StrNode : public ASTNode {
     std::string value;
 public:
     StrNode(string value) {
-        this->value=value;
+        this->value=value.substr(1, value.size()-2);
+        //FII ATENT LA ASTA! CHESTIA ASTA ELIMINA GHINIMELEL DIN STRING, NU CRED CA AR CAUZA PROBLEME, DAR IN CAZ CA APAR E BINE SA FIM PE FAZA!
         type="nametag";
     }
     Value evaluate() override ;
@@ -85,7 +86,9 @@ public:
     string op;
 
     BinaryNode(string o, ASTNode* l, ASTNode* r, string t) 
-        : op(o), left(l), right(r) {}
+        : op(o), left(l), right(r) {
+            type = t;
+        }
 
     Value evaluate() override ;
 };

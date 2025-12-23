@@ -54,7 +54,8 @@ vector<SymTable*> tables;
 %left OR
 %left AND
 %nonassoc EQ NEQ GT LT GTE LTE
-%left PLUS MINUS DIVIDE TIMES MOD 
+%left PLUS MINUS
+%left DIVIDE TIMES MOD 
 %right NOT
 
 
@@ -167,7 +168,10 @@ while_statement: WHILE '(' expr ')' BGIN statement_body END
 for_statement: FOR '(' ID ASSIGN expr ';' expr ';' ID ASSIGN expr ')' BGIN statement_body END
             ;
 
-radio_statment : PRINT '(' expr ')' ';' { /* print */} 
+radio_statment : PRINT '(' expr ')' ';' { auto printeaza = $3->evaluate();
+                                             printeaza.print();
+                                             cout<<endl;
+                                        } 
       ;
 
 
