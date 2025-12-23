@@ -101,17 +101,19 @@ main_types_allowed: if_statement
 
 
 let  : SUPPLY ID ':' TYPE ';' { 
-                              auto error = current->addVar($4,$2);
+                              auto error = current->addVar($4, $2, Value::NEW(*$4, ""));
                               if(!error.empty()){
-                                 errorCount++; 
-                                 yyerror(error.c_str());
+                                   errorCount++; 
+                                   yyerror(error.c_str());
                               } 
-                          }
+                         }
     |  SUPPLY ID ':' TYPE ASSIGN  expr ';' { 
-                               auto error = current->addVar($4, $2, &($6->text));
-                               if(!error.empty()){
-                                 errorCount++; 
-                                 yyerror(error.c_str());
+                              Value val = $6->evaluate(); 
+                              auto error = current->addVar($4, $2, val);
+                              
+                              if(!error.empty()){
+                                   errorCount++; 
+                                   yyerror(error.c_str());
                               }
                           }
      | SUPPLY ID ':' ID ';' { 
@@ -120,7 +122,7 @@ let  : SUPPLY ID ':' TYPE ';' {
                                  errorCount++; 
                                  yyerror(exists.c_str());
                               } 
-                              auto error = current->addVar($4,$2);
+                              auto error = current->addVar($4,$2,Value::NEW(*$4,""));
                               if(!error.empty()){
                                  errorCount++; 
                                  yyerror(error.c_str());
@@ -136,7 +138,7 @@ list_param  : param
 param : ID ':' TYPE{
             tempParamTypes.push_back(*$3);
             tempParamNames.push_back(*$1);
-            current->addVar($3, $1);
+            current->addVar($3, $1,Value::NEW(*$3,""));
       }
       ; 
       
@@ -474,6 +476,13 @@ int main(int argc, char** argv){
 
    
      current->printClass();
+     for(int i=0;i<tables.size();++i){
+          for (auto const& [name, info] : tables[i]->ids_var) {
+               cout << "  -> " << name << " (" << info.type << ") = ";
+               info.val.print();
+               cout << endl;
+          }
+     }
      delete current;
      
 }

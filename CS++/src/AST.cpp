@@ -1,6 +1,33 @@
 #include "AST.h"
 
-void Value::print()
+Value Value::NEW(std::string type, std::string value) {
+    if (value.empty()) {
+        if (type == "cash") return Value(0);
+        if (type == "elo")  return Value(0.0f);
+        if (type == "flag") return Value(false);
+        return Value(std::string(""));
+    }
+
+    try {
+        if (type == "cash") {
+            return Value(std::stoi(value));
+        } 
+        else if (type == "elo") {
+            return Value(std::stof(value));
+        } 
+        else if (type == "flag") {
+            return Value(value == "Alive");
+        } 
+        else if (type == "nametag") {
+            return Value(value);
+        }
+    } catch (...) {
+        std::cerr << "Eroare de conversie pentru tipul " << type << " cu valoarea " << value << std::endl;
+    }
+
+    return Value();
+}
+void Value::print() const
 {
     if (type == INT)
         std::cout << iVal;

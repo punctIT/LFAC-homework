@@ -3,7 +3,7 @@ VARIABLES:
 
 global-->Class_ceva
 VARIABLES: 
-name: ceve type:cash value: 
+name: ceve type:cash value: v.second.value
 
 global-->Class_ceva
 FUNCTIONS: 
@@ -14,20 +14,21 @@ VARIABLES:
 
 global-->Function_ceva2
 VARIABLES: 
-name: c type:ceva value: not_initialized
-name: cev type:cash value: 
-name: cevaaa type:cash value: not_initialized
-name: elodia type:elo value: not_initialized
+name: c type:cash value: v.second.value
+name: cev type:cash value: v.second.value
+name: cevaaa type:cash value: v.second.value
+name: csf type:nametag value: v.second.value
+name: elodia type:elo value: v.second.value
 
 global-->Function_spawncamp
 VARIABLES: 
-name: cevi type:cash value: 
+name: cevi type:cash value: v.second.value
 
 global
 VARIABLES: 
-name: branza type:cash value: not_initialized
-name: csgo type:nametag value: not_initialized
-name: oaie type:elo value: not_initialized
+name: branza type:cash value: v.second.value
+name: csgo type:nametag value: v.second.value
+name: oaie type:elo value: v.second.value
 
 global
 FUNCTIONS: 

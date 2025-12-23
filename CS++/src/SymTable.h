@@ -17,18 +17,9 @@ class VarInfo {
     public:
     string type;
     string name;
-    string value;//TO DO , AICI TREBUIE FACUT CU Value din AST , si modificat si consttoru si tot codu
+    Value val;;
     VarInfo() {}
-    VarInfo(string* t, string* n, string* v = nullptr) {
-        if (t) type = *t;
-        if (n) name = *n;
-        if (v != nullptr) {
-
-            value = *v;
-        } else {
-            value = "not_initialized"; 
-        }
-    }
+    VarInfo(string t, string n, Value v) : type(t), name(n), val(v) {};
 };
 
 struct FuncParam {
@@ -54,7 +45,7 @@ public:
 
 class SymTable {
     SymTable* parent;
-    map<string, VarInfo> ids_var;
+    
     map<string, FuncInfo> ids_fun;
     map<string, ClassInfo> ids_class;
     
@@ -67,11 +58,12 @@ class SymTable {
     string var_exists(string *name);
     
 public:  
+    map<string, VarInfo> ids_var;
     string name;
     SymTable(string n, SymTable* p = nullptr);
     void updateFuncType(string *name, string *type, vector<string> pTypes, vector<string> pNames);
     SymTable * getParent();
-    std::string addVar(string* type, string* name, string *value=nullptr);
+    std::string addVar(string* type, string* name,  Value val);
     std::string addClass(string* name);
     std::string addFunct(string* type, string* name, vector<FuncParam> param);
 

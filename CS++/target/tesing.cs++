@@ -13,10 +13,9 @@ DEFUSE
 
 func ceva2(cevaaa:cash, elodia:elo) -> cash
 PLANT
-    supply cev:cash = 1; 
-    supply c:ceva;
-
-    cev = 1.1;
+    supply cev:cash = 1 add 2; 
+    supply c:cash = cev;
+    supply csf:nametag= "CEVA " add "are";
 DEFUSE
 
 func spawncamp() -> xen

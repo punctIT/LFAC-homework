@@ -4,7 +4,7 @@
 using namespace std;
 
 
-enum DataType { INT, FLOAT, BOOL, STRING, NONE };
+enum DataType { INT, FLOAT, BOOL, STRING, NONE, OTHER };
 
 struct Value {
     DataType type;
@@ -18,7 +18,8 @@ struct Value {
     Value(bool v) : type(BOOL), bVal(v) {}
     Value(std::string v) : type(STRING), sVal(v) {}
     Value() : type(NONE) {}
-    void print() ;
+    static Value NEW(std::string type,std::string value);
+    void print() const;
 };
 
 class ASTNode {

@@ -4,20 +4,14 @@
 
 using namespace std;
 
- std::string  SymTable::addVar(string* type, string*name,string *value ) {
-    if (ids_var.count(*name)>0) {
-        string error = "Variabila " + *name + " a fost declarata anterior";
-        return error;
+std::string SymTable::addVar(string* type, string* name, Value val) {
+    if (ids_var.count(*name) > 0 || !var_exists(name).empty()) {
+        return "Variabila " + *name + " a fost declarata anterior";
     }
-    if(!var_exists(name).empty()){
-        string error = "Variabila " + *name + " a fost declarata anterior";
-        return error;
-    }
-    VarInfo var(type, name, value);
-    ids_var[*name] = var; 
+    ids_var[*name] = VarInfo(*type, *name, val);
+    
     return "";
 }
-
 std::string SymTable::addClass(string *name)
 {
     if (ids_class.count(*name)>0) {
@@ -88,7 +82,7 @@ void SymTable::printVars() {
     tabel<<"VARIABLES: \n";
     show_path(this);
     for (const pair<string, VarInfo>& v : ids_var) {
-        tabel << "name: " << v.first << " type:" << v.second.type<<" value: "<<v.second.value << endl; 
+        tabel << "name: " << v.first << " type:" << v.second.type<<" value: "<<"v.second.value" << endl;//TO DO 
     }
     tabel<<std::endl;
 }
