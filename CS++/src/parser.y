@@ -8,6 +8,7 @@
 %{
 #include <iostream>
 #include "SymTable.h"
+#include "AST.h"
 extern FILE* yyin;
 extern char* yytext;
 extern int yylineno;
@@ -22,7 +23,7 @@ vector<SymTable*> tables;
 
 %union {
      std::string* Str;
-     struct ExprResult* Expr;
+     struct ASTNode* Expr;
 }
 
 %token BGIN      
@@ -201,7 +202,8 @@ class_call: ID'.'ID {
      if(data.first.empty()==false){
           yyerror(data.first.c_str());
      }
-     $$ =new ExprResult("CLASA", data.second);
+     //TO DO < IN FUCNTIE DE TYPE SA DEA < TYPE SI VAL
+     $$ =new IdNode("CLASA", data.second);
 }
 method_class_call: ID'.'ID'('list_param_without_type')'{
      auto data = current-> check_class_func($1,$3,tables);
@@ -214,7 +216,8 @@ method_class_call: ID'.'ID'('list_param_without_type')'{
           yyerror(error.c_str());
      }
      tempParamTypes.clear();
-     $$ =new ExprResult("CLASA", data.second);
+      //TO DO < IN FUCNTIE DE TYPE SA DEA < TYPE SI VAL
+     $$ =new IdNode("CLASA", data.second);
 }
 
 /*        Expresii        */
@@ -226,125 +229,125 @@ expr : ID {
               errorCount+=1;
               yyerror(type.first.c_str()); 
           }
-     
-          $$ =new ExprResult("Value", type.second);
+          //TO DO , LUAT VALOARE 
+          $$ =new IdNode("Value", type.second);
      }
-     | INT_NR { $$ = new ExprResult{*$1, "cash"}; }
-     | FLOAT_NR {$$ = new ExprResult{*$1, "elo"}; }
-     | STR { $$ = new ExprResult{*$1, "nametag"}; }
-     | TRUE { $$ = new ExprResult{*$1, "flag"}; }
-     | FALSE { $$ = new ExprResult{*$1, "flag"};  }
-     | class_call { $$ = $1; } //TO DO
-     | method_class_call { $$ = $1; } //TO DO
-     | call_func_expr { $$ = $1; } // TO DO
+     | INT_NR { $$ = new IntNode{*$1}; }
+     | FLOAT_NR {$$ = new FloatNode{*$1}; }
+     | STR { $$ = new StrNode{*$1}; }
+     | TRUE { $$ = new BoolNode{*$1}; }
+     | FALSE { $$ = new BoolNode{*$1};  }
+     | class_call { $$ = $1; } 
+     | method_class_call { $$ = $1; } 
+     | call_func_expr { $$ = $1; } 
      | expr AND expr  {
-          auto val = ExprResult::check_type($1,$3);
+          auto val = ASTNode::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-          std::string value = $1->text;value+="&&";value+= $3->text;
-          $$ =new ExprResult(value, $1->type);
+          $$ =new BinaryNode("&&",$1,$3,$1->type);
      }     
      | expr OR expr   {
-          auto val = ExprResult::check_type($1,$3);
+          auto val = ASTNode::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-          std::string value = $1->text;value+="||";value+= $3->text;
-          $$ =new ExprResult(value, $1->type);
+
+          $$ =new BinaryNode("||",$1,$3,$1->type);
      }        
-     | NOT expr      {$$ = new ExprResult($2->text, $2->type);}  
+     | NOT expr      {$$ = new IdNode($2->text, $2->type);}  
      | expr EQ expr  {
-          auto val = ExprResult::check_type($1,$3);
+          auto val = ASTNode::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-          std::string value = $1->text;value+="==";value+= $3->text;
-          $$ =new ExprResult(value, $1->type);}    
+          $$ =new BinaryNode("==",$1,$3,$1->type);
+     }    
      | expr NEQ expr  {
-          auto val = ExprResult::check_type($1,$3);
+          auto val = ASTNode::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-          std::string value = $1->text;value+="!=";value+= $3->text;
-          $$ =new ExprResult(value, $1->type);}
+
+          $$ =new BinaryNode("!=",$1,$3,$1->type);
+     }
      | expr LT expr  {
-          auto val = ExprResult::check_type($1,$3);
+          auto val = ASTNode::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-         std::string value = $1->text;value+="<";value+= $3->text;
-          $$ =new ExprResult(value, $1->type);}
+          $$ =new BinaryNode("<",$1,$3,$1->type);
+     }
      | expr LTE expr {
-          auto val = ExprResult::check_type($1,$3);
+          auto val = ASTNode::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-          std::string value = $1->text;value+="<=";value+= $3->text;
-          $$ =new ExprResult(value, $1->type);}
+          $$ =new BinaryNode("<=",$1,$3,$1->type);
+     }
      | expr GT expr  {
-          auto val = ExprResult::check_type($1,$3);
+          auto val = ASTNode::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-          std::string value = $1->text;value+=">";value+= $3->text;
-          $$ =new ExprResult(value, $1->type);}
+          $$ =new BinaryNode(">",$1,$3,$1->type);
+     }
      | expr GTE expr  {
-          auto val = ExprResult::check_type($1,$3);
+          auto val = ASTNode::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-         std::string value = $1->text;value+=">=";value+= $3->text;
-          $$ =new ExprResult(value, $1->type);}
-     | '(' expr ')'   {$$ = new ExprResult($2->text, $2->type);}
+         $$ =new BinaryNode(">=",$1,$3,$1->type);
+     }
+     | '(' expr ')'   {$$ = $2;}
      | expr PLUS expr  {
-          auto val = ExprResult::check_type($1,$3);
+          auto val = ASTNode::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-          std::string value = $1->text;value+="+";value+= $3->text;
-          $$ =new ExprResult(value, $1->type);}
+          $$ =new BinaryNode("+",$1,$3,$1->type);
+     }
      | expr MINUS expr  {
-          auto val = ExprResult::check_type($1,$3);
+          auto val = ASTNode::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-          std::string value = $1->text;value+="-";value+= $3->text;
-          $$ =new ExprResult(value, $1->type);}
+          $$ =new BinaryNode("-",$1,$3,$1->type);
+     }
      | expr DIVIDE expr  {
-          auto val = ExprResult::check_type($1,$3);
+          auto val = ASTNode::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-          std::string value = $1->text;value+="/";value+= $3->text;
-          $$ =new ExprResult(value, $1->type);}
+          $$ =new BinaryNode("/",$1,$3,$1->type);
+     }
      | expr TIMES expr  {
-          auto val = ExprResult::check_type($1,$3);
+          auto val = ASTNode::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-          std::string value = $1->text;value+="*";value+= $3->text;
-          $$ =new ExprResult(value, $1->type);}
+          $$ =new BinaryNode("*",$1,$3,$1->type);
+     }
      | expr MOD expr    {
-          auto val = ExprResult::check_type($1,$3);
+          auto val = ASTNode::check_type($1,$3);
           if(!val.empty()){
                yyerror(val.c_str());
                errorCount+=1;
           }
-          std::string value = $1->text;value+="%";value+= $3->text;
-          $$ =new ExprResult(value, $1->type);}
+          $$ =new BinaryNode("%",$1,$3,$1->type);
+     }
      ;
 
 /*        Functii        */
@@ -375,7 +378,7 @@ call_func_expr : ID '(' list_param_without_type ')'{
           yyerror(error.c_str());
      }
      tempParamTypes.clear();
-     $$ =new ExprResult("Value", data.second);
+     $$ =new IdNode("Value", data.second);
 }
 
 func_header : FUNC ID {
@@ -438,6 +441,13 @@ assignment : ID ASSIGN expr ';' {
                }
            }
            | class_call ASSIGN expr ';'
+           {
+               if($1->type != $3->type) {
+                    string err = "Error: Class field of type " + $1->type + " assigned with " + $3->type;
+                    yyerror(err.c_str());
+                    errorCount++;
+               }
+           }
            | method_class_call ';'
            ;
 

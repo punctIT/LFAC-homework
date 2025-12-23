@@ -5,7 +5,7 @@ PROG := parser
 
 YFILE := $(SRC)/$(PROG).y
 LFILE := $(SRC)/$(PROG).l
-CPPS := $(SRC)/SymTable.cpp
+CPPS := $(SRC)/SymTable.cpp $(SRC)/AST.cpp
 
 
 TAB_C := $(TARGET)/$(PROG).tab.c

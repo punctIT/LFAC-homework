@@ -5,24 +5,13 @@
 #include <fstream>
 #include <stdio.h>
 #include <utility>
+
+#include "AST.h"
+
 using namespace std;
 
 
-struct ExprResult {
-    std::string text; 
-    std::string type; 
-    ExprResult(string txt, string typ) : text(txt), type(typ) {}
-    static std::string check_type(ExprResult *expr1,ExprResult *expr2){
-        if(expr1->type !=expr2->type){
-               std::string err = "Error " ;
-               err+=(expr1->type);
-               err+=" and ";
-               err+= (expr2->type)+" not the same type";
-               return err;
-          }
-        return "";
-    }
-};
+
 
 class VarInfo {
     public:
