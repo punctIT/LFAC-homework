@@ -21,7 +21,7 @@ DEFUSE
 
 func spawncamp() -> xen
 PLANT
-
+    supply cevi:cash = ceva2(1,2.2);
 DEFUSE
 
 supply branza:cash;

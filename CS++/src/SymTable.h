@@ -5,36 +5,25 @@
 #include <fstream>
 #include <stdio.h>
 #include <utility>
+
+#include "AST.h"
+
 using namespace std;
 
 
-struct ExprResult {
-    std::string text; 
-    std::string type; 
-    ExprResult(string txt, string typ) : text(txt), type(typ) {}
-    static std::string check_type(ExprResult *expr1,ExprResult *expr2){
-        if(expr1->type !=expr2->type){
-               std::string err = "Error " ;
-               err+=(expr1->type);
-               err+=" and ";
-               err+= (expr2->type)+" not the same type";
-               return err;
-          }
-        return "";
-    }
-};
+
 
 class VarInfo {
     public:
     string type;
     string name;
-    string value; 
-    string scope;
+    string value;//TO DO , AICI TREBUIE FACUT CU Value din AST , si modificat si consttoru si tot codu
     VarInfo() {}
     VarInfo(string* t, string* n, string* v = nullptr) {
         if (t) type = *t;
         if (n) name = *n;
         if (v != nullptr) {
+
             value = *v;
         } else {
             value = "not_initialized"; 
