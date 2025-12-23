@@ -17,13 +17,13 @@ class VarInfo {
     public:
     string type;
     string name;
-    string value; 
-    string scope;
+    string value;//TO DO , AICI TREBUIE FACUT CU Value din AST , si modificat si consttoru si tot codu
     VarInfo() {}
     VarInfo(string* t, string* n, string* v = nullptr) {
         if (t) type = *t;
         if (n) name = *n;
         if (v != nullptr) {
+
             value = *v;
         } else {
             value = "not_initialized"; 

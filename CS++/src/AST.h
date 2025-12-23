@@ -48,9 +48,7 @@ public:
         this->value=value;
         type="elo";
     }
-    Value evaluate() override {
-        return Value(stof(value));
-    }
+    Value evaluate() override ;
 };
 class BoolNode : public ASTNode {
     std::string value;
@@ -59,12 +57,7 @@ public:
         this->value=value;
         type="flag";
     }
-    Value evaluate() override {
-        if(value=="Alive"){
-            return Value(true);
-        }
-        return Value(false);
-    }
+    Value evaluate() override;
 };
 
 class StrNode : public ASTNode {
@@ -74,9 +67,7 @@ public:
         this->value=value;
         type="nametag";
     }
-    Value evaluate() override {
-       return Value(value);
-    }
+    Value evaluate() override ;
 };
 
 class IdNode : public ASTNode {
@@ -96,15 +87,5 @@ public:
     BinaryNode(string o, ASTNode* l, ASTNode* r, string t) 
         : op(o), left(l), right(r) {}
 
-    Value evaluate() override {
-        Value v1 = left->evaluate(); 
-        Value v2 = right->evaluate();
-
-        if (op == "+") {
-            if (this->type == "cash") return Value(v1.iVal + v2.iVal);
-            if (this->type == "elo") return Value(v1.fVal + v2.fVal);
-        }
-        // TO DO
-        return Value();
-    }
+    Value evaluate() override ;
 };
