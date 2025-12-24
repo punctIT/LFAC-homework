@@ -456,6 +456,7 @@ func_header : FUNC ID {
                 current = new SymTable(scopeName.c_str(), current);
                 tables.push_back(current);
                 currentFunc = &current->getParent()->ids_fun[*$2];
+                currentFunc->has_return = false;
                 $$ = $2;
             }
 
@@ -467,7 +468,13 @@ func_def   : func_header '(' list_param ')' ARROW TYPE{
                     current = current->getParent();
                     tempParamTypes.clear();
                     tempParamNames.clear();
-                    currentFunc = nullptr; 
+                    auto error = current->has_return(currentFunc);
+                    if(!error.empty()){
+                         yyerror(error.c_str());
+                         errorCount+=1;
+                    }
+                    currentFunc = nullptr;
+
                 };
             
            | func_header '(' ')' ARROW TYPE
@@ -475,11 +482,19 @@ func_def   : func_header '(' list_param ')' ARROW TYPE{
                 current->getParent()->updateFuncType($1, $5, tempParamTypes, tempParamNames);
             }
             start{
-                //current->getParent()->ids_fun[*$1].body = *$7; - in caz ca trebuie
+                current->getParent()->ids_fun[*$1].body = *$7;
+                
                 current = current->getParent();
                 tempParamTypes.clear();
                 tempParamNames.clear();
+                //cout<<currentFunc->name<<endl;
+                auto error = current->has_return(currentFunc);
+                if(!error.empty()){
+                    yyerror(error.c_str());
+                    errorCount+=1;
+                    }
                 currentFunc = nullptr;
+
             }
            ;
 
@@ -502,6 +517,8 @@ return    : RETURN expr ';' {
                               yyerror(val.c_str());
                               errorCount+=1;
                               }
+                              //cout<<"functia "<<currentFunc->name<<" are return!"<<endl;
+                              currentFunc->has_return = true;
                               currentFunc->val = $2->evaluate();
                          }
                           ;

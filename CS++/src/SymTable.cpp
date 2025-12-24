@@ -262,6 +262,16 @@ string SymTable::call_func(string *name, vector<string> param_types)
 
 }
 
+string SymTable::has_return(FuncInfo* function)
+{
+    if((function->has_return==false) && function->returnType!="xen"){
+        string err = "Functia nu returneaza nimic! ";
+        return err;
+    }
+    return "";
+
+}
+
 string SymTable::var_exists(string *name)
 {
     SymTable *cpy = this->parent;
