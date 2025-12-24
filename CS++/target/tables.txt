@@ -8,49 +8,44 @@ Scope: global
   ceva2 : cash = 
   dinero : cash = 
   spawncamp : xen = 
+--- clases ---
+  ceva : ceva
+  cevc : cevc
 
 === Table: Class_ceva ===
-Scope: Class_ceva
+Scope: global -> Class_ceva
 --- Variables ---
   ceve : cash = 2
 --- Functions ---
   nimic : cash = 
 
 === Table: Function_nimic ===
-Scope: Function_nimic
---- Variables ---
---- Functions ---
+Scope: global -> Class_ceva -> Function_nimic
 
 === Table: Class_cevc ===
-Scope: Class_cevc
+Scope: global -> Class_cevc
 --- Variables ---
-  ceve : cash = 0
+  ceve : cash = 3
 --- Functions ---
   nimic : cash = 
 
 === Table: Function_nimic ===
-Scope: Function_nimic
---- Variables ---
---- Functions ---
+Scope: global -> Class_cevc -> Function_nimic
 
 === Table: Function_dinero ===
-Scope: Function_dinero
---- Variables ---
---- Functions ---
+Scope: global -> Function_dinero
 
 === Table: Function_ceva2 ===
-Scope: Function_ceva2
+Scope: global -> Function_ceva2
 --- Variables ---
   cevaaa : cash = 10
   csf : nametag = CEVA are
   elodia : elo = 0.000000
   f : ceva = 
   f2 : cevc = 
---- Functions ---
 
 === Table: Function_spawncamp ===
-Scope: Function_spawncamp
+Scope: global -> Function_spawncamp
 --- Variables ---
   cevi : cash = 0
---- Functions ---
 

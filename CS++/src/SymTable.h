@@ -30,7 +30,6 @@ public:
     vector<ASTNode*> classInitInstructions;
     VarInfo* lookupVar(string* nume);
     FuncInfo* lookupFunc(string* nume);
-    
     string name;
     SymTable(string n, SymTable* p = nullptr);
     void updateFuncType(string *name, string *type, vector<string> pTypes, vector<string> pNames);

@@ -36,17 +36,41 @@ std::string SymTable::addFunct(string *type, string *name, vector<FuncParam> par
 
 void SymTable::printToFile(ofstream & out)
 {
-    out << "Scope: " << this->name << endl;
-    out << "--- Variables ---" << endl;
-    for (auto const& [name, info] : ids_var) {
-        out << "  " << name << " : " << info.type << " = " << info.val.get_string()<<std::endl;
+    SymTable *cpy = this;
+    std::vector<std::string> names;
+    while(cpy != nullptr){
+        names.push_back(cpy->name);
+        cpy = cpy->getParent();
     }
-    out << "--- Functions ---" << endl;
-    for (auto const& [name, info] : ids_fun) {
-        out << "  " << name << " : " << info.returnType << " = " << info.val.get_string()<<std::endl;
-    }
-}   
 
+    out << "Scope: ";
+    for(int i = names.size() - 1; i >= 0; i--){
+        out << names[i];
+        if(i > 0){
+            out << " -> ";
+        }
+    }
+    out << endl;
+
+    if(!ids_var.empty()){
+        out << "--- Variables ---" << endl;
+        for (auto const& [name, info] : ids_var) {
+            out << "  " << name << " : " << info.type << " = " << info.val.get_string() << std::endl;
+        }
+    }
+    if(!ids_fun.empty()){
+        out << "--- Functions ---" << endl;
+        for (auto const& [name, info] : ids_fun) {
+            out << "  " << name << " : " << info.returnType << " = " << info.val.get_string() << std::endl;
+        }
+    }
+    if(!ids_class.empty()){
+        out << "--- clases ---" << endl;
+        for (auto const& [name, info] : ids_class) {
+            out << "  " << name << " : " << info.name << std::endl;
+        }
+    }
+}
 SymTable::SymTable(string n, SymTable *p)
 {
     this->name = n;
