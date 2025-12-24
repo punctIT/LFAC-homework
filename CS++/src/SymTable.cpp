@@ -60,8 +60,9 @@ void SymTable::updateFuncType(string *name, string *type, vector<string> pTypes,
         for(int i = 0; i < pTypes.size(); ++i){
             param.push_back(FuncParam{pTypes[i], pNames[i]});
         }
-        ids_fun[*name].returnType = *type;
-        ids_fun[*name].paramTypes = param;
+        auto& func = ids_fun[*name];
+        func.returnType = *type;
+        func.paramTypes = param;
     }
 }
 

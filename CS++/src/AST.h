@@ -15,6 +15,7 @@ public:
     string type;
     virtual Value evaluate() = 0; 
     static std::string check_type(ASTNode *expr1,ASTNode *expr2);
+    static std::string check_retType(FuncInfo* func, ASTNode *expr);
 };
 
 class IntNode : public ASTNode {
