@@ -1,6 +1,6 @@
 agent ceva:
 PLANT
-    supply ceve:cash = 1;
+    supply ceve:cash = 2;
     func nimic()->cash
     PLANT
     DEFUSE
@@ -13,8 +13,10 @@ DEFUSE
 
 func ceva2(cevaaa:cash, elodia:elo) -> cash
 PLANT
+    supply f :ceva; 
     supply cev:cash = 1 add 2; 
     supply c:cash = cev;
+    cev=(2 add c) spread 3 add f.ceve;
     supply csf:nametag= "CEVA " add "are";
 DEFUSE
 
@@ -30,9 +32,8 @@ supply csgo:nametag;
 func SPAWN()
 PLANT
 
+    branza = 10; 
     call ceva2(branza, oaie);
     call spawncamp();
-    call spawncamp(oaie);
-    call ceva2(oaie, csgo);
     
 DEFUSE
