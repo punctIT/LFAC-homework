@@ -5,6 +5,14 @@ PLANT
     PLANT
     DEFUSE
 DEFUSE
+agent cevc:
+PLANT
+    supply ceve:cash = 3;
+    func nimic()->cash
+    PLANT
+    DEFUSE
+DEFUSE
+
 
 func dinero()->cash
 PLANT
@@ -14,9 +22,9 @@ DEFUSE
 func ceva2(cevaaa:cash, elodia:elo) -> cash
 PLANT
     supply f :ceva; 
-    supply cev:cash = 1 add 2; 
-    supply c:cash = cev;
-    cev=(2 add c) spread 3 add f.ceve;
+    supply f2 :cevc; 
+    radio(f2.ceve);
+    radio(f.ceve);
     supply csf:nametag= "CEVA " add "are";
 DEFUSE
 

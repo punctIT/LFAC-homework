@@ -64,16 +64,19 @@ public:
 
 class ClassFieldNode : public ASTNode {
     std::string objName; 
-    std::string fieldName; 
-    std::vector<SymTable*>& allTables;
+    std::string fieldName;
+    std::string className;
+    // REMOVED: std::vector<SymTable*>& allTables; <--- CAUSE OF BUG
 public:
-    ClassFieldNode(std::string obj, std::string field, std::string t, std::vector<SymTable*>& tables) 
-        : objName(obj), fieldName(field), allTables(tables) {
+    // Modified constructor: removed 'tables' parameter
+    ClassFieldNode(std::string obj, std::string field, std::string clsName, std::string t) 
+        : objName(obj), fieldName(field), className(clsName) {
         type = t;
     }
 
     Value evaluate() override ;
 };
+
 class ClassMethodCallNode : public ASTNode {
     std::string objName;
     std::string methodName;
@@ -106,6 +109,7 @@ public:
     PrintNode(ASTNode* exp) : expression(exp) { type = exp->type; }
     Value evaluate() override {
         Value val = expression->evaluate();
+        std::cout<<val.get_string()<<std::endl;
         return val;
     }
 };

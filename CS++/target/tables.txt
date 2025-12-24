@@ -21,6 +21,18 @@ Scope: Function_nimic
 --- Variables ---
 --- Functions ---
 
+=== Table: Class_cevc ===
+Scope: Class_cevc
+--- Variables ---
+  ceve : cash = 0
+--- Functions ---
+  nimic : cash = 
+
+=== Table: Function_nimic ===
+Scope: Function_nimic
+--- Variables ---
+--- Functions ---
+
 === Table: Function_dinero ===
 Scope: Function_dinero
 --- Variables ---
@@ -29,12 +41,11 @@ Scope: Function_dinero
 === Table: Function_ceva2 ===
 Scope: Function_ceva2
 --- Variables ---
-  c : cash = 3
-  cev : cash = 17
   cevaaa : cash = 10
   csf : nametag = CEVA are
   elodia : elo = 0.000000
   f : ceva = 
+  f2 : cevc = 
 --- Functions ---
 
 === Table: Function_spawncamp ===
