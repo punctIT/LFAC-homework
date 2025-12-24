@@ -1,25 +1,13 @@
 #pragma once 
 #include <string>
 #include <iostream>
+
+#include "DataInfo.h"
+#include "Value.h"
 using namespace std;
+class SymTable;
 
 
-enum DataType { INT, FLOAT, BOOL, STRING, NONE };
-
-struct Value {
-    DataType type;
-    int iVal;
-    float fVal;
-    bool bVal;
-    std::string sVal;
-
-    Value(int v) : type(INT), iVal(v) {}
-    Value(float v) : type(FLOAT), fVal(v) {}
-    Value(bool v) : type(BOOL), bVal(v) {}
-    Value(std::string v) : type(STRING), sVal(v) {}
-    Value() : type(NONE) {}
-    void print() ;
-};
 
 class ASTNode {
 public:
@@ -32,52 +20,36 @@ public:
 class IntNode : public ASTNode {
     std::string value;
 public:
-    IntNode(string value) {
-        this->value=value;
-        type="cash";
-    }
-    Value evaluate() override {
-        return Value(stoi(value));
-    }
+    IntNode(string value);
+    Value evaluate() override ;
 };
 
 class FloatNode : public ASTNode {
     std::string value;
 public:
-    FloatNode(string value) {
-        this->value=value;
-        type="elo";
-    }
+    FloatNode(string value);
     Value evaluate() override ;
 };
 class BoolNode : public ASTNode {
     std::string value;
 public:
-    BoolNode(string value) {
-        this->value = value;
-        type="flag";
-    }
+    BoolNode(string value) ;
     Value evaluate() override;
 };
 
 class StrNode : public ASTNode {
     std::string value;
 public:
-    StrNode(string value) {
-        this->value=value.substr(1, value.size()-2);
-        //FII ATENT LA ASTA! CHESTIA ASTA ELIMINA GHINIMELEL DIN STRING, NU CRED CA AR CAUZA PROBLEME, DAR IN CAZ CA APAR E BINE SA FIM PE FAZA!
-        type="nametag";
-    }
+    StrNode(string value) ;
     Value evaluate() override ;
 };
 
 class IdNode : public ASTNode {
     std::string name;
+    SymTable* scope;
 public:
-    IdNode(std::string n, std::string t) : name(n) { type = t; }
-    Value evaluate() override {
-        return Value(10);
-    }
+    IdNode(std::string n, std::string t, SymTable* s) ;
+    Value evaluate() override ;
 };
 
 class BinaryNode : public ASTNode {
@@ -85,10 +57,66 @@ public:
     ASTNode *left, *right;
     string op;
 
-    BinaryNode(string o, ASTNode* l, ASTNode* r, string t) 
-        : op(o), left(l), right(r) {
-            type = t;
-        }
+    BinaryNode(string o, ASTNode* l, ASTNode* r, string t) ;
 
+    Value evaluate() override ;
+};
+
+class ClassFieldNode : public ASTNode {
+    std::string objName; 
+    std::string fieldName; 
+    std::vector<SymTable*>& allTables;
+public:
+    ClassFieldNode(std::string obj, std::string field, std::string t, std::vector<SymTable*>& tables) 
+        : objName(obj), fieldName(field), allTables(tables) {
+        type = t;
+    }
+
+    Value evaluate() override ;
+};
+class ClassMethodCallNode : public ASTNode {
+    std::string objName;
+    std::string methodName;
+    std::vector<ASTNode*> params;
+public:
+    ClassMethodCallNode(std::string obj, std::string meth, std::string retType, std::vector<ASTNode*> p) 
+        : objName(obj), methodName(meth), params(p) {
+        this->type = retType; 
+    }
+
+    Value evaluate() override {
+        return Value::NEW(this->type, ""); 
+    }
+};
+
+class AssignmentNode : public ASTNode {
+    string id;
+    ASTNode* rightSide;
+    SymTable* scope;
+public:
+    AssignmentNode(string name, ASTNode* rs, SymTable* s) : id(name), rightSide(rs), scope(s) {
+        type = rs->type; 
+    }
+    Value evaluate() override ;
+};
+
+class PrintNode : public ASTNode {
+    ASTNode* expression;
+public:
+    PrintNode(ASTNode* exp) : expression(exp) { type = exp->type; }
+    Value evaluate() override {
+        Value val = expression->evaluate();
+        return val;
+    }
+};
+class CallNode : public ASTNode {
+    string funcName;
+    vector<ASTNode*> args;
+    SymTable* scope; 
+    
+public:
+    CallNode(string name, vector<ASTNode*> a, SymTable* s) 
+        : funcName(name), args(a), scope(s) {}
+    
     Value evaluate() override ;
 };

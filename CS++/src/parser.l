@@ -18,7 +18,6 @@
 "peek"          { return IF; }    
 "fallback"      { return ELSE; } 
 "spectate"      { return WHILE; } 
-"burst"         { return FOR; }   
 "rushB"         { return BREAK; }    
 "score"         { return RETURN ; }    
 "radio"         { return PRINT; }   
