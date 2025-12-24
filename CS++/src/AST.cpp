@@ -288,6 +288,7 @@ Value CallNode::evaluate() {
        
         for (size_t i = 0; i < args.size() && i < info->paramTypes.size(); ++i) {
             Value valArg = args[i]->evaluate();
+            vector<FuncParam> param;
             // cout << "[DEBUG] Parametru " << info->paramTypes[i].name 
             //      << " primește:  " << valArg.get_string() << endl;
             funcTable->updateVarValue(info->paramTypes[i].name, valArg); 

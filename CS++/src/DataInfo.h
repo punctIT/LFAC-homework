@@ -31,6 +31,7 @@ public:
     vector<FuncParam> paramTypes;
     vector<ASTNode*> body;
     Value val;
+    bool has_return;
     FuncInfo() {}
     FuncInfo(string *type, string *name, vector<FuncParam> paramTypes) : returnType(*type), name(*name), paramTypes(paramTypes) {}
 };

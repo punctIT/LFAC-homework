@@ -45,6 +45,7 @@ public:
     std::pair<std::string,VarInfo> check_class_var(std::string *var_name,std::string *field, vector<SymTable*>tables);
     std::pair<std::string,FuncInfo> check_class_func(std::string *var_name,std::string *field, vector<SymTable*>tables);
     string call_func(string *name, vector<string> param_types);
+    string has_return(FuncInfo* function);
 
     void printToFile(ofstream& out);
     ~SymTable();
