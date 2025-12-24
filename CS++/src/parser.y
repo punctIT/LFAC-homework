@@ -260,7 +260,12 @@ class_call: ID '.' ID {
           yyerror(data.first.c_str());
            errorCount+=1;
      }
-     $$ = new ClassFieldNode(*$1, *$3, data.second.type, tables);
+     
+     auto objectInfo = current->check_var($1); 
+     string className = objectInfo.second.type;
+     
+     // UPDATED LINE: Removed 'tables' from arguments
+     $$ = new ClassFieldNode(*$1, *$3, className, data.second.type);
 }
 method_class_call: ID'.'ID'('list_param_without_type')'{
      auto data = current-> check_class_func($1,$3,tables);

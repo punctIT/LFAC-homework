@@ -239,29 +239,27 @@ Value IdNode::evaluate()
 
 Value ClassFieldNode::evaluate()
 {
-    cout << "[DEBUG] Accesez " << this->objName << "." << fieldName << endl;
-    
-    for (auto table :  allTables)
+    string targetTableName = "Class_" + this->className;
+
+    // Use the global 'tables' variable directly instead of the member reference
+    for (auto table : tables) 
     {
-        if (table->name.find("Class_") != std::string::npos)
+        if (table->name == targetTableName)
         {
             if (table->ids_var.count(fieldName))
             {
-                Value v = table->ids_var[fieldName].val;
-                cout << "[DEBUG] Găsit în " << table->name << " cu valoare: " << v.get_string() << endl;
-                return v;
+                return table->ids_var[fieldName].val;
             }
         }
     }
-    cout << "[DEBUG] NU AM GĂSIT " << fieldName << "!" << endl;
     return Value();
 }
 
 Value AssignmentNode::evaluate()
 {
     Value v = rightSide->evaluate();
-    cout << "[DEBUG] Atribui " << id << " valoarea: " << v.get_string();
-    cout << endl;
+    //cout << "[DEBUG] Atribui " << id << " valoarea: " << v.get_string();
+    //cout << endl;
     scope->updateVarValue(id, v);
     return v;
 }
@@ -281,8 +279,8 @@ Value CallNode::evaluate() {
        
         for (size_t i = 0; i < args.size() && i < info->paramTypes.size(); ++i) {
             Value valArg = args[i]->evaluate();
-            cout << "[DEBUG] Parametru " << info->paramTypes[i].name 
-                 << " primește:  " << valArg.get_string() << endl;
+            // cout << "[DEBUG] Parametru " << info->paramTypes[i].name 
+            //      << " primește:  " << valArg.get_string() << endl;
             funcTable->updateVarValue(info->paramTypes[i].name, valArg); 
         }
 
