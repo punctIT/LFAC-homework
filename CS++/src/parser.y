@@ -461,13 +461,13 @@ func_header : FUNC ID {
 
 func_def   : func_header '(' list_param ')' ARROW TYPE{
                 current->getParent()->updateFuncType($1, $6, tempParamTypes, tempParamNames);
-
                }
                start{
                     current->getParent()->ids_fun[*$1].body = *$8;
                     current = current->getParent();
                     tempParamTypes.clear();
                     tempParamNames.clear();
+                    currentFunc = nullptr; 
                 };
             
            | func_header '(' ')' ARROW TYPE
@@ -479,6 +479,7 @@ func_def   : func_header '(' list_param ')' ARROW TYPE{
                 current = current->getParent();
                 tempParamTypes.clear();
                 tempParamNames.clear();
+                currentFunc = nullptr;
             }
            ;
 
