@@ -459,16 +459,23 @@ func_header : FUNC ID {
                 $$ = $2;
             }
 
-func_def   : func_header '(' list_param ')' ARROW TYPE start{
-                current->getParent()->ids_fun[*$1].body = *$7;
+func_def   : func_header '(' list_param ')' ARROW TYPE{
                 current->getParent()->updateFuncType($1, $6, tempParamTypes, tempParamNames);
-                current = current->getParent();
-                tempParamTypes.clear();
-                tempParamNames.clear();
-            }
-           | func_header '(' ')' ARROW TYPE start
+
+               }
+               start{
+                    current->getParent()->ids_fun[*$1].body = *$8;
+                    current = current->getParent();
+                    tempParamTypes.clear();
+                    tempParamNames.clear();
+                };
+            
+           | func_header '(' ')' ARROW TYPE
             { 
                 current->getParent()->updateFuncType($1, $5, tempParamTypes, tempParamNames);
+            }
+            start{
+                //current->getParent()->ids_fun[*$1].body = *$7; - in caz ca trebuie
                 current = current->getParent();
                 tempParamTypes.clear();
                 tempParamNames.clear();
@@ -488,8 +495,15 @@ func_body : { $$ = new vector<ASTNode*>(); }
           }
           ;
           ;
-return    : RETURN expr ';' { $$ = nullptr; }
-          ;
+return    : RETURN expr ';' { 
+                              auto val = ASTNode::check_retType(currentFunc,$2);
+                              if(!val.empty()){
+                              yyerror(val.c_str());
+                              errorCount+=1;
+                              }
+                              currentFunc->val = $2->evaluate();
+                         }
+                          ;
 
 
 /*        Asignare        */

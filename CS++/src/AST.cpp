@@ -16,6 +16,15 @@ std::string ASTNode::check_type(ASTNode *expr1, ASTNode *expr2)
     return "";
 }
 
+std::string ASTNode::check_retType(FuncInfo* func, ASTNode *expr)
+{
+    if(func->returnType!=expr->type){
+        string error = "Error: functia " + func->name + " poate returna doar elemente de tip " + func->returnType;
+        return error; 
+    }
+    return "";
+}
+
 BinaryNode::BinaryNode(string o, ASTNode *l, ASTNode *r, string t)
     : op(o), left(l), right(r)
 {
