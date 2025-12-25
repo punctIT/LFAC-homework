@@ -15,7 +15,7 @@ Scope: global
 === Table: Class_ceva ===
 Scope: global -> Class_ceva
 --- Variables ---
-  ceve : cash = 0
+  ceve : cash = 2
 --- Functions ---
   nimic : xen = 
 
@@ -25,7 +25,7 @@ Scope: global -> Class_ceva -> Function_nimic
 === Table: Class_cevc ===
 Scope: global -> Class_cevc
 --- Variables ---
-  ceve : cash = 0
+  ceve : cash = 4
 --- Functions ---
   nimic : xen = 
 

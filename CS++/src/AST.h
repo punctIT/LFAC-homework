@@ -132,3 +132,17 @@ public:
     ReturnNode(ASTNode* expr, string t) : expression(expr) { type = t; }
     Value evaluate() override;
 };
+
+class ClassAssignmentNode : public ASTNode {
+    std::string objName;
+    std::string fieldName;
+    ASTNode* rightSide;
+    SymTable* scope;
+public:
+    ClassAssignmentNode(std::string obj, std::string field, ASTNode* val, SymTable* s)
+        : objName(obj), fieldName(field), rightSide(val), scope(s) {
+        type = val->type;
+    }
+
+    Value evaluate() override;
+};

@@ -25,6 +25,7 @@ func ceva2(cevaaa:cash, elodia:elo) -> cash
 PLANT
     supply f :ceva; 
     supply f2 :cevc; 
+    f2.ceve = 4;
     radio(f2.ceve);
     radio(f.ceve);
     supply csf:nametag= "CEVA " add "are";
@@ -36,6 +37,7 @@ func spawncamp() -> cash
 PLANT
     radio("fm");
     supply cevi:cash = ceva2(1,2.2);
+    radio(dinero());
     score 1;
 DEFUSE
 
@@ -47,5 +49,7 @@ func SPAWN()
 PLANT
 
     branza = 10; 
+
     call spawncamp();
+    
 DEFUSE
