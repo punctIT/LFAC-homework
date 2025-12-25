@@ -11,8 +11,8 @@ struct Value
     bool bVal;
     std::string sVal;
 
-    Value(int v) : type("cash"), iVal(v) {}
-    Value(float v) : type("elo"), fVal(v) {}
+    Value(int v) : type("cash"), iVal(v), bVal(v) {}
+    Value(float v) : type("elo"), fVal(v), bVal(v) {}
     Value(bool v) : type("flag"), bVal(v) {}
     Value(std::string v) : type("nametag"), sVal(v) {}
     Value() : type("unknown") {}

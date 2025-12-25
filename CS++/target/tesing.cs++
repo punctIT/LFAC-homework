@@ -51,5 +51,30 @@ PLANT
     branza = 10; 
 
     call spawncamp();
+    radio("Inegalitate 1!=1");
+    radio(1!=1);
+    radio("Egalitate 1==1");
+    radio(1==1);
+    radio("comparatie 1+2<1+3");
+    radio((1 add 2)<(1 add 3));
+    radio("comparatie 1+2>1+3");
+    radio((1 add 2)>(1 add 3));
+    radio("comparatie 1.3+2.3>0.3+3.3");
+    radio((1.3 add 2.3)>(0.3 add 3.3));
+    radio("comparatie 1.3+2.3<=0.3+3.3");
+    radio((1.3 add 2.3)<=(0.3 add 3.3));
+    radio("1==1 && 1!=1");
+    radio((1==1)&&(1!=1));
+    radio("Negative Alive");
+    radio(!Alive);
+    radio("((1>3) && (1<2)) || (1 add 1==2)");
+    radio(((1>3) && (1<2)) || (1 add 1==2));
+    radio("(1>3) && (1<2)");
+    radio((1>3) && (1<2));
+    radio(1 add 1 !=2);
+    radio((1 add 1 != 2) || (1 add 0 == 123));
+    radio((1 add 1 == 2) && (1 add 0 != 123));
+    radio((1 add 1 != 2) && (1 add 0 != 123));
+
     
 DEFUSE

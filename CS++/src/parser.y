@@ -321,7 +321,7 @@ expr : ID {
 
           $$ =new BinaryNode("||",$1,$3,$1->type);
      }        
-     | NOT expr      {$$ = new IdNode("temp_not", $2->type, current);} 
+     | NOT expr      {$$ = new UnaryNode("not", $2, $2->type);} 
      | expr EQ expr  {
           auto val = ASTNode::check_type($1,$3);
           if(!val.empty()){
