@@ -302,3 +302,33 @@ Value CallNode::evaluate() {
     }
     return Value();
 }
+
+Value ReturnNode::evaluate() {
+    return expression->evaluate();
+}
+
+
+Value ClassAssignmentNode::evaluate()
+{
+    Value v = rightSide->evaluate();
+    VarInfo* objInfo = scope->lookupVar(&objName);
+    
+    if (objInfo) {
+        string targetTableName = "Class_" + objInfo->type;
+        for (auto table : tables) 
+        {
+            if (table->name == targetTableName)
+            {
+                if (table->ids_var.count(fieldName)) {
+                    table->updateVarValue(fieldName, v);
+                    return v;
+                } else {
+                    cout << "Eroare: Campul " << fieldName << " nu exista in clasa " << targetTableName << endl;
+                }
+            }
+        }
+    } else {
+        cout << "Eroare: Obiectul " << objName << " nu a fost gasit." << endl;
+    }
+    return Value();
+}

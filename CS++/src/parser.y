@@ -75,14 +75,15 @@ FuncInfo* currentFunc = nullptr;
 %%
 progr : main { 
             if (errorCount == 0 && $1 != nullptr) {
-                for (SymTable* t : tables) {
-                    if (t->name.find("Class_") == 0) {
-                        for (ASTNode* node : t->classInitInstructions) {
-                            if (node) node->evaluate();
+                cout << "The program is correct! Starting execution..." << endl;
+                cout << "--- Executing Main Block ---" << endl;
+                for (SymTable* table : tables) {
+                    if (!table->classInitInstructions.empty()) {
+                        for (ASTNode* node : table->classInitInstructions) {
+                            if (node != nullptr) node->evaluate();
                         }
                     }
                 }
-                cout << "--- Executing Main Block ---" << endl;
                 for (ASTNode* node : *$1) {
                     if (node != nullptr) node->evaluate();
                 }
@@ -90,14 +91,15 @@ progr : main {
          }
       | declarations main {
             if (errorCount == 0 && $2 != nullptr) {
-                for (SymTable* t : tables) {
-                    if (t->name.find("Class_") == 0) {
-                        for (ASTNode* node : t->classInitInstructions) {
-                            if (node) node->evaluate();
+                cout << "The program is correct! Starting execution..." << endl;
+                cout << "--- Executing Main Block ---" << endl;
+                for (SymTable* table : tables) {
+                    if (!table->classInitInstructions.empty()) {
+                        for (ASTNode* node : table->classInitInstructions) {
+                            if (node != nullptr) node->evaluate();
                         }
                     }
                 }
-                cout << "--- Executing Main Block ---" << endl;
                 for (ASTNode* node : *$2) {
                     if (node != nullptr) node->evaluate();
                 }
@@ -155,6 +157,7 @@ let  : SUPPLY ID ':' TYPE ';' {
             } else {
                 $$ = initAsgn;
             }
+            
        }
      | SUPPLY ID ':' ID ';' { 
             auto exists = current->check_class($4);
@@ -442,8 +445,9 @@ call_func_expr : ID '(' list_param_without_type ')' {
           yyerror(error.c_str());
           errorCount++;
      }
-     
-     $$ = new CallNode(*$1, *$3, current);
+     ASTNode* node = new CallNode(*$1, *$3, current);
+     node->type = data.second.returnType; 
+     $$ = node;
 }
 
 func_header : FUNC ID {
@@ -519,7 +523,7 @@ return    : RETURN expr ';' {
                               }
                               //cout<<"functia "<<currentFunc->name<<" are return!"<<endl;
                               currentFunc->has_return = true;
-                              currentFunc->val = $2->evaluate();
+                              $$ = new ReturnNode($2, $2->type);
                          }
                           ;
 
@@ -543,14 +547,19 @@ assignment : ID ASSIGN expr ';' {
                }
                $$ = new AssignmentNode(*$1, $3, current);
            }
-           | class_call ASSIGN expr ';'
+           | ID '.' ID ASSIGN expr ';' 
            {
-               //TO DO
-               if($1->type != $3->type) {
-                    string err = "Error: Class field of type " + $1->type + " assigned with " + $3->type;
+               auto data = current->check_class_var($1, $3, tables);
+               if (!data.first.empty()) {
+                    yyerror(data.first.c_str());
+                    errorCount+=1;
+               }
+               if(data.second.type != $5->type) {
+                    string err = "Error: Class field of type " + data.second.type + " assigned with " + $5->type;
                     yyerror(err.c_str());
                     errorCount++;
                }
+               $$ = new ClassAssignmentNode(*$1, *$3, $5, current);
            }
            | method_class_call ';'
            ;
@@ -565,10 +574,7 @@ int main(int argc, char** argv){
      yyin=fopen("tesing.cs++","r");
      current = new SymTable("global");
      tables.push_back(current);
-     if (yyparse() == 0 && errorCount == 0) {
-         cout << "The program is correct! Starting execution..." << endl;
-         cout << "--- Executing Main Block ---" << endl;
-     }
+     yyparse();
      ofstream out("tables.txt"); 
      for(int i = 0; i < tables.size(); ++i) {
           out << "=== Table: " << tables[i]->name << " ===" << endl;

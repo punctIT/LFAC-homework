@@ -1,14 +1,14 @@
 agent ceva:
 PLANT
     supply ceve:cash = 2;
-    func nimic()->cash
+    func nimic()->xen
     PLANT
     DEFUSE
 DEFUSE
 agent cevc:
 PLANT
     supply ceve:cash = 3;
-    func nimic()->cash
+    func nimic()->xen
     PLANT
     DEFUSE
 DEFUSE
@@ -17,20 +17,28 @@ DEFUSE
 func dinero()->cash
 PLANT
 
+    score 13;
+
 DEFUSE
 
 func ceva2(cevaaa:cash, elodia:elo) -> cash
 PLANT
     supply f :ceva; 
     supply f2 :cevc; 
+    f2.ceve = 4;
     radio(f2.ceve);
     radio(f.ceve);
     supply csf:nametag= "CEVA " add "are";
+    radio(csf);
+    score 12;
 DEFUSE
 
-func spawncamp() -> xen
+func spawncamp() -> cash
 PLANT
+    radio("fm");
     supply cevi:cash = ceva2(1,2.2);
+    radio(dinero());
+    score 1;
 DEFUSE
 
 supply branza:cash;
@@ -41,7 +49,7 @@ func SPAWN()
 PLANT
 
     branza = 10; 
-    call ceva2(branza, oaie);
+
     call spawncamp();
     
 DEFUSE
