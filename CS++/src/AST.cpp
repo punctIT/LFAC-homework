@@ -101,10 +101,12 @@ Value BinaryNode::evaluate()
 
     else if (op == "==")
     {
-        if (this->type == "cash")
-            return Value(v1.iVal == v2.iVal);
-        if (this->type == "elo")
-            return Value(v1.fVal == v2.fVal);
+        if (this->type == "cash"){
+            return Value((bool)(v1.iVal == v2.iVal));
+        }
+        if (this->type == "elo"){
+            return Value((bool)(v1.fVal == v2.fVal));
+        }
         if (this->type == "nametag")
             return Value(v1.sVal == v2.sVal);
         if (this->type == "flag")
@@ -114,9 +116,9 @@ Value BinaryNode::evaluate()
     else if (op == "||")
     {
         if (this->type == "cash")
-            return Value(v1.iVal || v2.iVal);
+            return Value(v1.bVal || v2.bVal);
         if (this->type == "elo")
-            return Value(v1.fVal || v2.fVal);
+            return Value(v1.bVal || v2.bVal);
         if (this->type == "flag")
             return Value(v1.bVal || v2.bVal);
     }
@@ -124,9 +126,9 @@ Value BinaryNode::evaluate()
     else if (op == "&&")
     {
         if (this->type == "cash")
-            return Value(v1.iVal && v2.iVal);
+            return Value(((bool)v1.bVal && (bool)v2.bVal));
         if (this->type == "elo")
-            return Value(v1.fVal && v2.fVal);
+            return Value((bool)v1.bVal && (bool)v2.bVal);
         if (this->type == "flag")
             return Value(v1.bVal && v2.bVal);
     }
@@ -134,9 +136,9 @@ Value BinaryNode::evaluate()
     else if (op == "<")
     {
         if (this->type == "cash")
-            return Value(v1.iVal < v2.iVal);
+            return Value((bool)(v1.iVal < v2.iVal));
         if (this->type == "elo")
-            return Value(v1.fVal < v2.fVal);
+            return Value((bool)(v1.fVal < v2.fVal));
         if (this->type == "flag")
             return Value(v1.bVal < v2.bVal);
     }
@@ -144,9 +146,9 @@ Value BinaryNode::evaluate()
     else if (op == "<=")
     {
         if (this->type == "cash")
-            return Value(v1.iVal <= v2.iVal);
+            return Value((bool)(v1.iVal <= v2.iVal));
         if (this->type == "elo")
-            return Value(v1.fVal <= v2.fVal);
+            return Value((bool)(v1.fVal <= v2.fVal));
         if (this->type == "flag")
             return Value(v1.bVal <= v2.bVal);
     }
@@ -154,9 +156,9 @@ Value BinaryNode::evaluate()
     else if (op == ">")
     {
         if (this->type == "cash")
-            return Value(v1.iVal > v2.iVal);
+            return Value((bool)(v1.iVal > v2.iVal));
         if (this->type == "elo")
-            return Value(v1.fVal > v2.fVal);
+            return Value((bool)(v1.fVal > v2.fVal));
         if (this->type == "flag")
             return Value(v1.bVal > v2.bVal);
     }
@@ -164,23 +166,54 @@ Value BinaryNode::evaluate()
     else if (op == ">=")
     {
         if (this->type == "cash")
-            return Value(v1.iVal >= v2.iVal);
+            return Value((bool)(v1.iVal >= v2.iVal));
         if (this->type == "elo")
-            return Value(v1.fVal >= v2.fVal);
+            return Value((bool)(v1.fVal >= v2.fVal));
         if (this->type == "flag")
             return Value(v1.bVal >= v2.bVal);
     }
 
     else if (op == "!=")
     {
-        if (this->type == "cash")
-            return Value(v1.iVal != v2.iVal);
-        if (this->type == "elo")
-            return Value(v1.fVal != v2.fVal);
+        if (this->type == "cash"){
+            return Value((bool)(v1.iVal != v2.iVal));
+        }
+        if (this->type == "elo"){
+            return Value((bool)(v1.fVal != v2.fVal));
+        }
         if (this->type == "nametag")
-            return Value(v1.sVal != v2.sVal);
+            return Value((bool)(v1.sVal != v2.sVal));
         if (this->type == "flag")
             return Value(v1.bVal != v2.bVal);
+    }
+    return Value();
+}
+
+UnaryNode::UnaryNode(string o, ASTNode *e, string t)
+{
+    this->expr = e;
+    this->op = o;
+    type = t;
+}
+
+Value UnaryNode::evaluate()
+{
+    Value expresie = this->expr->evaluate();
+    if(op=="not"){
+        if(type=="cash"){
+        return Value(!expresie.bVal);
+        }
+        if(type=="flag"){
+            //cout<<"Valoarea flag anterioara: "<<expresie.bVal<<endl;
+            return Value(!expresie.bVal);
+        }
+        if(type=="elo"){
+           // cout<<"Valoarea elo anterioara: "<<expresie.bVal<<endl;
+            return Value(!expresie.bVal);
+        }
+        if(type=="nametag"){
+            return Value(!expresie.bVal);
+        }
     }
     return Value();
 }

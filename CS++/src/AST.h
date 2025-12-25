@@ -63,6 +63,16 @@ public:
     Value evaluate() override ;
 };
 
+class UnaryNode : public ASTNode {
+    public:
+        ASTNode *expr;
+        string op;
+    
+        UnaryNode(string o, ASTNode* e, string t) ;
+    
+        Value evaluate() override ;
+    };
+
 class ClassFieldNode : public ASTNode {
     std::string objName; 
     std::string fieldName;
