@@ -75,13 +75,7 @@ FuncInfo* currentFunc = nullptr;
 %%
 progr : main { 
             if (errorCount == 0 && $1 != nullptr) {
-                for (SymTable* t : tables) {
-                    if (t->name.find("Class_") == 0) {
-                        for (ASTNode* node : t->classInitInstructions) {
-                            if (node) node->evaluate();
-                        }
-                    }
-                }
+                cout << "The program is correct! Starting execution..." << endl;
                 cout << "--- Executing Main Block ---" << endl;
                 for (ASTNode* node : *$1) {
                     if (node != nullptr) node->evaluate();
@@ -90,13 +84,7 @@ progr : main {
          }
       | declarations main {
             if (errorCount == 0 && $2 != nullptr) {
-                for (SymTable* t : tables) {
-                    if (t->name.find("Class_") == 0) {
-                        for (ASTNode* node : t->classInitInstructions) {
-                            if (node) node->evaluate();
-                        }
-                    }
-                }
+                cout << "The program is correct! Starting execution..." << endl;
                 cout << "--- Executing Main Block ---" << endl;
                 for (ASTNode* node : *$2) {
                     if (node != nullptr) node->evaluate();
@@ -519,7 +507,7 @@ return    : RETURN expr ';' {
                               }
                               //cout<<"functia "<<currentFunc->name<<" are return!"<<endl;
                               currentFunc->has_return = true;
-                              currentFunc->val = $2->evaluate();
+                              $$ = new ReturnNode($2, $2->type);
                          }
                           ;
 
@@ -565,10 +553,7 @@ int main(int argc, char** argv){
      yyin=fopen("tesing.cs++","r");
      current = new SymTable("global");
      tables.push_back(current);
-     if (yyparse() == 0 && errorCount == 0) {
-         cout << "The program is correct! Starting execution..." << endl;
-         cout << "--- Executing Main Block ---" << endl;
-     }
+     yyparse();
      ofstream out("tables.txt"); 
      for(int i = 0; i < tables.size(); ++i) {
           out << "=== Table: " << tables[i]->name << " ===" << endl;

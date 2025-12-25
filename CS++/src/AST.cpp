@@ -302,3 +302,7 @@ Value CallNode::evaluate() {
     }
     return Value();
 }
+
+Value ReturnNode::evaluate() {
+    return expression->evaluate();
+}

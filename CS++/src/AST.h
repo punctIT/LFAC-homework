@@ -125,3 +125,10 @@ public:
     
     Value evaluate() override ;
 };
+
+class ReturnNode : public ASTNode {
+    ASTNode* expression;
+public:
+    ReturnNode(ASTNode* expr, string t) : expression(expr) { type = t; }
+    Value evaluate() override;
+};
