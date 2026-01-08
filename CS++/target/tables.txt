@@ -1,51 +1,25 @@
 === Table: global ===
 Scope: global
 --- Variables ---
-  branza : cash = 10
-  csgo : nametag = 
-  oaie : elo = 0.000000
+  x : A = 
 --- Functions ---
-  ceva2 : cash = 
-  dinero : cash = 
-  spawncamp : cash = 
+  test : xen = 
 --- clases ---
-  ceva : ceva
-  cevc : cevc
+  A : A
 
-=== Table: Class_ceva ===
-Scope: global -> Class_ceva
+=== Table: Class_A ===
+Scope: global -> Class_A
 --- Variables ---
-  ceve : cash = 2
+  x : cash = 0
+  y : cash = 0
 --- Functions ---
-  nimic : xen = 
+  new1 : xen = 
 
-=== Table: Function_nimic ===
-Scope: global -> Class_ceva -> Function_nimic
+=== Table: Function_new1 ===
+Scope: global -> Class_A -> Function_new1
 
-=== Table: Class_cevc ===
-Scope: global -> Class_cevc
+=== Table: Function_test ===
+Scope: global -> Function_test
 --- Variables ---
-  ceve : cash = 4
---- Functions ---
-  nimic : xen = 
-
-=== Table: Function_nimic ===
-Scope: global -> Class_cevc -> Function_nimic
-
-=== Table: Function_dinero ===
-Scope: global -> Function_dinero
-
-=== Table: Function_ceva2 ===
-Scope: global -> Function_ceva2
---- Variables ---
-  cevaaa : cash = 1
-  csf : nametag = CEVA are
-  elodia : elo = 2.200000
-  f : ceva = 
-  f2 : cevc = 
-
-=== Table: Function_spawncamp ===
-Scope: global -> Function_spawncamp
---- Variables ---
-  cevi : cash = 12
+  x : A = 
 

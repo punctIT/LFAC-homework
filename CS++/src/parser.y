@@ -164,6 +164,8 @@ main_body: { $$ = new vector<ASTNode*>(); }
 main_types_allowed: assignment { $$ = $1; } // dupa cum se vede mai sus , se adauga in lista cu AST uri , ast ul per tip
                   | radio_statment { $$ = $1; }//analog
                   | call_func  { $$ = $1; }//analog
+                  | if_statement {$$ = $1;}
+                  | while_statement{$$=$1;}
                   | return { $$ = nullptr; }//...
                   ;
 
@@ -333,14 +335,14 @@ method_class_call: ID'.'ID'('list_param_without_type')'{
      // adica , daca sunt de tipul corespunzator , etc etc 
      // daca is numarul care trbuie , SA NU fie mai multi mai putini 
      // tot ce trebuie 
-     auto error = current->call_func($1, tempParamTypes);
+     auto error = current->call_method_check($1, $3, tempParamTypes, tables);
      if(!error.empty()){
           yyerror(error.c_str());
            errorCount+=1;
      }
      // Si iar ca mai sus
      // se face un Nod AST pt Method Call
-     $$ = new ClassMethodCallNode(*$1, *$3, data.second.returnType, {}); 
+     $$ = new ClassMethodCallNode(*$1, *$3, data.second.returnType, {}, current);
      tempParamTypes.clear();
      // de asemenea la final , nu mai avem nevoide de parametii temporali , asa ca se sterg
 }
@@ -690,7 +692,7 @@ void yyerror(const char * s){
 }
 
 int main(int argc, char** argv){
-     yyin=fopen("tesing.cs++","r");
+     yyin=fopen("tesing3.cs++","r");
      current = new SymTable("global");
      tables.push_back(current);
      yyparse();

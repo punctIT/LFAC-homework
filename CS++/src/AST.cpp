@@ -282,8 +282,6 @@ Value IdNode::evaluate()
 Value ClassFieldNode::evaluate()
 {
     string targetTableName = "Class_" + this->className;
-
-    // Use the global 'tables' variable directly instead of the member reference
     for (auto table : tables) 
     {
         if (table->name == targetTableName)
@@ -364,4 +362,40 @@ Value ClassAssignmentNode::evaluate()
         cout << "Eroare: Obiectul " << objName << " nu a fost gasit." << endl;
     }
     return Value();
+}
+
+Value ClassMethodCallNode::evaluate() {
+    VarInfo* objInfo = scope->lookupVar(&objName);
+    
+    if (!objInfo) {
+        cout << "Runtime Error: Object " << objName << " not found!" << endl;
+        return Value();
+    }
+    string targetTableName = "Class_" + objInfo->type;
+    SymTable* classTable = nullptr;
+    for (auto table : tables) {
+        if (table->name == targetTableName) {
+            classTable = table;
+            break;
+        }
+    }
+
+    if (!classTable) {
+        cout << "Runtime Error: Class definition for " << objInfo->type << " not found!" << endl;
+        return Value();
+    }
+
+    if (classTable->ids_fun.find(methodName) == classTable->ids_fun.end()) {
+        cout << "Runtime Error: Method " << methodName << " not found in class " << objInfo->type << endl;
+        return Value();
+    }
+    FuncInfo& method = classTable->ids_fun[methodName];
+    Value retVal;
+    for (ASTNode* node : method.body) {
+        if (node != nullptr) {
+            retVal = node->evaluate(); 
+        }
+    }
+    
+    return retVal;
 }
