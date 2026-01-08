@@ -335,14 +335,18 @@ method_class_call: ID'.'ID'('list_param_without_type')'{
      // adica , daca sunt de tipul corespunzator , etc etc 
      // daca is numarul care trbuie , SA NU fie mai multi mai putini 
      // tot ce trebuie 
-     auto error = current->call_method_check($1, $3, tempParamTypes, tables);
+
+     std::vector<std::string> types;
+     for(auto node : *$5) types.push_back(node->type);
+
+     auto error = current->call_method_check($1, $3, types, tables);
      if(!error.empty()){
           yyerror(error.c_str());
            errorCount+=1;
      }
      // Si iar ca mai sus
      // se face un Nod AST pt Method Call
-     $$ = new ClassMethodCallNode(*$1, *$3, data.second.returnType, {}, current);
+     $$ = new ClassMethodCallNode(*$1, *$3, data.second.returnType, *$5, current);
      tempParamTypes.clear();
      // de asemenea la final , nu mai avem nevoide de parametii temporali , asa ca se sterg
 }
@@ -692,7 +696,7 @@ void yyerror(const char * s){
 }
 
 int main(int argc, char** argv){
-     yyin=fopen("tesing3.cs++","r");
+     yyin=fopen("input_corect.cs++","r");
      current = new SymTable("global");
      tables.push_back(current);
      yyparse();
