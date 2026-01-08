@@ -4,7 +4,12 @@
 
 using namespace std;
 
+
+
+//functie care adauga variabilea in symtable
+//adauga tipu , numele si valoarea
 std::string SymTable::addVar(string* type, string* name, Value val) {
+    //verificari necesairecl
     if (ids_var.count(*name) > 0 || !var_exists(name).empty()) {
         return "Variabila " + *name + " a fost declarata anterior";
     }
@@ -12,6 +17,7 @@ std::string SymTable::addVar(string* type, string* name, Value val) {
     
     return "";
 }
+//adauga clase in symtable
 std::string SymTable::addClass(string *name)
 {
     if (ids_class.count(*name)>0) {
@@ -22,7 +28,7 @@ std::string SymTable::addClass(string *name)
     ids_class[*name] = var; 
     return "";
 }
-
+//adaugare de functii in symatvble
 std::string SymTable::addFunct(string *type, string *name, vector<FuncParam> param)
 {
     if (ids_fun.count(*name) > 0) {
@@ -34,6 +40,9 @@ std::string SymTable::addFunct(string *type, string *name, vector<FuncParam> par
     return "";
 }
 
+
+//asta e functia care afiseaza tot contentu unui symatable in fisier
+//el se apeleaza pt fiecare tabel
 void SymTable::printToFile(ofstream & out)
 {
     SymTable *cpy = this;
@@ -77,6 +86,8 @@ SymTable::SymTable(string n, SymTable *p)
     this->parent = p;
 }
 
+// post update deoarce gramatica e in asa natura
+
 void SymTable::updateFuncType(string *name, string *type, vector<string> pTypes, vector<string> pNames)
 {
     if (ids_fun.count(*name) > 0) {
@@ -90,6 +101,8 @@ void SymTable::updateFuncType(string *name, string *type, vector<string> pTypes,
     }
 }
 
+//lookup var , e folosit pentru a verifica o variabila
+// cauta din ce in ce mai sus
 
 VarInfo *SymTable::lookupVar(string* nume)
 {   SymTable *cpy = this;
@@ -105,7 +118,7 @@ VarInfo *SymTable::lookupVar(string* nume)
     return nullptr;
 }
 
-
+// analog ca mai sus
 
 FuncInfo *SymTable::lookupFunc(string* nume)
 {
@@ -122,6 +135,8 @@ FuncInfo *SymTable::lookupFunc(string* nume)
     return nullptr;
 }
 
+//analog ca mai sus
+
 ClassInfo *SymTable::lookupClass(string* nume)
 {
     SymTable *cpy = this;
@@ -137,6 +152,11 @@ ClassInfo *SymTable::lookupClass(string* nume)
     return nullptr;
 }
 
+//verifica daca e declarata varibaila 
+//intai o cauta cu loock up 
+// daca da returneeaza VarInfo
+
+
 std::pair<std::string,VarInfo> SymTable::check_var(std::string *name)
 {
     auto data = lookupVar(name);
@@ -147,6 +167,10 @@ std::pair<std::string,VarInfo> SymTable::check_var(std::string *name)
     }
     return {"",*data};
 }
+
+
+//analog ca mai sus 
+//cauta functia si o daca o gasteste retunreaza informatiile despre ea
 
 std::pair<std::string,FuncInfo> SymTable::check_fun(std::string *name)
 {
@@ -159,6 +183,7 @@ std::pair<std::string,FuncInfo> SymTable::check_fun(std::string *name)
     return {"",*data};
 }
 
+// analog ca mai sus dar pt un class
 std::pair<std::string,ClassInfo> SymTable::check_class(std::string *name)
 {
     auto data = lookupClass(name);
@@ -169,12 +194,15 @@ std::pair<std::string,ClassInfo> SymTable::check_class(std::string *name)
     }
     return {"",*data};
 }
+// asta e folositia pebtry a updata valoare unei varibaiile
 void SymTable::updateVarValue(std::string name, Value newVal) {
     VarInfo* info = lookupVar(&name); 
     if (info) {
         info->val = newVal;
     }
 }
+//aici verifica daca exista o variabila intr o clasa
+//daca da retunreaza infroamtiile despre ea
 std::pair<std::string,VarInfo> SymTable::check_class_var(std::string *var_name, std::string *field, vector<SymTable *> tables)
 {
     auto data = lookupVar(var_name);
@@ -204,6 +232,8 @@ std::pair<std::string,VarInfo> SymTable::check_class_var(std::string *var_name, 
     return {"", class_table->ids_var[*field]};
 }
 
+
+//analog ca mai sus , cauta o funtie intro clasa
 std::pair<std::string,FuncInfo> SymTable::check_class_func(std::string *var_name, std::string *field, vector<SymTable *> tables)
 {
      auto data = lookupVar(var_name);
@@ -232,7 +262,8 @@ std::pair<std::string,FuncInfo> SymTable::check_class_func(std::string *var_name
     }
     return {"",class_table->ids_fun[*field]};
 }
-
+// aici e folosit la apel de funcite
+//face ce trebuie . verficia daca exista fucntia in sine
 string SymTable::call_func(string *name, vector<string> param_types)
 {
     auto functie = lookupFunc(name);
@@ -249,7 +280,7 @@ string SymTable::call_func(string *name, vector<string> param_types)
     if(param_types.size()==0){
         return "";
     }
-
+    //verifica ca parametrii sa fie ce ce trebuie
     for(int i=0;i<functie->paramTypes.size();i++){
         string current_type = functie->paramTypes[i].type;
         if(param_types[i]!=current_type){
@@ -261,7 +292,7 @@ string SymTable::call_func(string *name, vector<string> param_types)
     return "";
 
 }
-
+//verifica ca fucntia sa reuntreze, daca e valoare de return
 string SymTable::has_return(FuncInfo* function)
 {
     if((function->has_return==false) && function->returnType!="xen"){
@@ -300,7 +331,8 @@ SymTable::~SymTable() {
 }
 
 
-
+//analog ca call_fun
+//doar pentru clase
 string SymTable::call_method_check(string *objName, string *methodName, vector<string> param_types, vector<SymTable *> tables)
 {
     auto result = check_class_func(objName, methodName, tables);
