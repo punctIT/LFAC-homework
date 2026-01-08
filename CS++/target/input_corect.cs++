@@ -1,3 +1,4 @@
+supply constanta_simbolica:elo;
 
 
 agent A:
@@ -42,14 +43,19 @@ PLANT
 	supply op:Calculator;
 	radio(op.sum_cash(6,7));
 	radio(!Alive);
+	radio("constanta simbolica cia");
+	radio(constanta_simbolica);
 DEFUSE
 
 
+
 func SPAWN() PLANT
+	constanta_simbolica = 3.14;
 	obj_a.new_100();
     radio(obj_a.val);
 	obj_a_second.new();
 	radio(obj_a_second.val);
+
 
 	call test("Aici se afiseaza niste operatii matematice complexe cica");
 DEFUSE

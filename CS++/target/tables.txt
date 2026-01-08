@@ -1,6 +1,7 @@
 === Table: global ===
 Scope: global
 --- Variables ---
+  constanta_simbolica : elo = 3.140000
   obj_a : A = 
   obj_a_second : A = 
 --- Functions ---
