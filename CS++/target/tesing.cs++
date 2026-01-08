@@ -36,6 +36,11 @@ DEFUSE
 func spawncamp() -> cash
 PLANT
     radio("fm");
+    peek ( 1 < 2 )
+    PLANT   
+       radio("TEST DIN IF DIN FUNTIA SPAPWNCAPM");
+    DEFUSE
+    
     supply cevi:cash = ceva2(1,2.2);
     radio(dinero());
     score 1;
@@ -76,5 +81,8 @@ PLANT
     radio((1 add 1 == 2) && (1 add 0 != 123));
     radio((1 add 1 != 2) && (1 add 0 != 123));
 
-    
+    peek ( 1 < 2 )
+    PLANT   
+       radio("TEST DIN IF DIN MAIn");
+    DEFUSE
 DEFUSE

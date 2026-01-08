@@ -282,8 +282,6 @@ Value IdNode::evaluate()
 Value ClassFieldNode::evaluate()
 {
     string targetTableName = "Class_" + this->className;
-
-    // Use the global 'tables' variable directly instead of the member reference
     for (auto table : tables) 
     {
         if (table->name == targetTableName)

@@ -164,6 +164,8 @@ main_body: { $$ = new vector<ASTNode*>(); }
 main_types_allowed: assignment { $$ = $1; } // dupa cum se vede mai sus , se adauga in lista cu AST uri , ast ul per tip
                   | radio_statment { $$ = $1; }//analog
                   | call_func  { $$ = $1; }//analog
+                  | if_statement {$$ = $1;}
+                  | while_statement{$$=$1;}
                   | return { $$ = nullptr; }//...
                   ;
 
