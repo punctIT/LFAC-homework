@@ -68,7 +68,7 @@
 "equip" {return ASSIGN;}
 
 \"[^\"\n]*\"   { yylval.Str = new std::string(yytext); return STR;}
-[a-zA-Z][a-zA-Z0-9]* {yylval.Str = new std::string(yytext); return ID;}
+[a-zA-Z][a-zA-Z0-9_]* {yylval.Str = new std::string(yytext); return ID;}
 
 "-"?(0|[1-9][0-9]*)"."[0-9]+ {yylval.Str = new std::string(yytext); return FLOAT_NR;}
 "-"?(0|[1-9][0-9]*) {yylval.Str = new std::string(yytext); return INT_NR;}

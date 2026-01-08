@@ -186,7 +186,12 @@ let  : SUPPLY ID ':' TYPE ';' {
             //daca se afla intr o CLASA se adauga la AST ul instructiiunilor claselor (FIECARE CLASA ARE O LISTA DE ASTURI)
             auto error = current->addVar($4, $2, Value::NEW(*$4, ""));
             if(!error.empty()){ yyerror(error.c_str()); errorCount++; }
-            
+            if (*$4 != $6->type) {
+                string err = "Error: Cannot initialize variable '" + *$2 + 
+                             "' of type " + *$4 + " with value of type " + $6->type;
+                yyerror(err.c_str());
+                errorCount++;
+            }
             ASTNode* initAsgn = new AssignmentNode(*$2, $6, current);
             // ATENTIE <DE VERIRICAT> (parerea mea? ceva ciudat cu currentfFunc)
             if (currentFunc != nullptr) {

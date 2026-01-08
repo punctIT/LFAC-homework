@@ -1,113 +1,55 @@
+
+
 agent A:
 PLANT
-	supply x:cash;
-	supply y:cash;
-	func A()->xen
+	supply val:cash;
+	func new()->xen
 	PLANT
-		x equip 19;
-		y equip 90;
+		val = 0;
 	DEFUSE
-	
-	func g(z:cash)->cash
+	func new_100()->xen
 	PLANT
-		score z add 100;
+		val = 100;
 	DEFUSE
-	
 DEFUSE
 
-func f(z:cash)->cash
+supply obj_a:A;
+supply obj_a_second:A;
+
+
+agent Calculator:
 PLANT
-	supply x:cash;
-	supply b:cash;
-	x equip 5;
-	b equip 10;
-	supply steag:flag;
-	
-	peek(steag == Alive)
+	supply una_suta_mie_lei:cash = 1000;
+	func sum_cash(a:cash,b:cash)->cash
 	PLANT
-	      score x add b;
-	DEFUSE
-	score z spread 10;
+		radio(a);
+		score a add b add una_suta_mie_lei;
+	DEFUSE 
 DEFUSE
 
-agent B:
+func degeaba()->xen
 PLANT
-	supply b:cash;
-	supply bb:cash;
-	func B()->xen
-	PLANT
-		b equip 5;
-		bb equip 10;
-	DEFUSE
-	
-	func g(z:cash)->cash
-	PLANT
-		supply a:A;
-		supply x:cash;
-		x equip 100;
-		score x add a.x add z;
-	DEFUSE
-	
-	func f(z:cash)->cash
-	PLANT
-		score 200 spread z;
-	DEFUSE
-	
+	radio("ACEST TEXT ESTE DEGEANGA");
+	radio("ACEST TEXT degeaba se afiseaza doar daca e apeltata functia");
+	radio("funtia care este degeaba");
 DEFUSE
 
-func bfunc(b:flag, s:nametag)->nametag
+func test(start_msg:nametag)->xen
 PLANT
-	peek( b == Alive)
-	PLANT
-		score s;
-	DEFUSE
-	fallback
-	PLANT
-		score "bau";
-	DEFUSE
+	radio(start_msg);
+	supply ceva : elo = 12.2;
+	radio(ceva);
+	supply op:Calculator;
+	radio(op.sum_cash(6,7));
+	radio(!Alive);
 DEFUSE
 
-supply fx:elo;
-supply s:nametag;
-supply ix:cash;
-supply b1:flag;
-supply b2:flag;
-
-supply obb:B;
-supply oba:A;
 
 func SPAWN() PLANT
+	obj_a.new_100();
+    radio(obj_a.val);
+	obj_a_second.new();
+	radio(obj_a_second.val);
 
-    fx equip 65.0;
-    fx = fx add 10.0 spread fx remove 65.0;
-    radio(fx);
-    
-    
-    s equip "test";
-    radio(s);
-    s equip "otherstr";
-    radio(s);
-    
-    
-    ix equip 10;
-    ix equip ix add (ix add f(ix spread 4)) spread 2 add oba.x spread oba.y add oba.f(10) add obb.b spread obb.bb;
-    
-    oba.x equip f(1000);
-    oba.y = f(100);
-    b2 equip Alive;
-    b1 equip b2 trade !b2;
-    radio(bfunc(b1, "s"));
-    
-    radio(f(ix) add 5 > 5 add obb.b);
-    radio(ix add 5 > ix add 6);
-    radio(b1 == Dead);
-    radio(oba.x == oba.y);
-    
-    radio (ix add 5 > ix add 6 trade (b1 == Dead teamwork f(ix) add 5 > 5 add obb.b) trade oba.x == oba.y);
-    
-    peek(ix add 2 > ix add 5 teamwork ix add 3 > f(45 spread 3) remove 10)
-    PLANT
-    	ix = 100;
-    DEFUSE
-    
+	call test("Aici se afiseaza niste operatii matematice complexe cica");
 DEFUSE
