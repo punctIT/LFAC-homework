@@ -2,18 +2,22 @@ agent A:
 PLANT
     supply x:cash;
     supply y:cash;
-    func new1()->xen
+    func new1(ceva:nametag)->xen
     PLANT
-        radio("new function");
+        radio(ceva);
+        x = 10;
     DEFUSE
 DEFUSE
 
 func test()->xen
 PLANT
     supply x:A;
-    x.new1();
 DEFUSE
 
+func ceva(i:cash)->cash
+PLANT
+    score i add 10;
+DEFUSE
 
 
 supply x:A;
@@ -22,5 +26,8 @@ func SPAWN()
 PLANT
 
     call test();
-    x.new1();
+    x.new1("salut");
+    radio(x.x);
+    radio("test");
+    radio(ceva(2));
 DEFUSE

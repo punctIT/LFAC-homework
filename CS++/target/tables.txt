@@ -1,25 +1,49 @@
 === Table: global ===
 Scope: global
 --- Variables ---
-  x : A = 
+  obj_a : A = 
+  obj_a_second : A = 
 --- Functions ---
+  degeaba : xen = 
   test : xen = 
 --- clases ---
   A : A
+  Calculator : Calculator
 
 === Table: Class_A ===
 Scope: global -> Class_A
 --- Variables ---
-  x : cash = 0
-  y : cash = 0
+  val : cash = 0
 --- Functions ---
-  new1 : xen = 
+  new : xen = 
+  new_100 : xen = 
 
-=== Table: Function_new1 ===
-Scope: global -> Class_A -> Function_new1
+=== Table: Function_new ===
+Scope: global -> Class_A -> Function_new
+
+=== Table: Function_new_100 ===
+Scope: global -> Class_A -> Function_new_100
+
+=== Table: Class_Calculator ===
+Scope: global -> Class_Calculator
+--- Variables ---
+  una_suta_mie_lei : cash = 1000
+--- Functions ---
+  sum_cash : cash = 
+
+=== Table: Function_sum_cash ===
+Scope: global -> Class_Calculator -> Function_sum_cash
+--- Variables ---
+  a : cash = 6
+  b : cash = 7
+
+=== Table: Function_degeaba ===
+Scope: global -> Function_degeaba
 
 === Table: Function_test ===
 Scope: global -> Function_test
 --- Variables ---
-  x : A = 
+  ceva : elo = 12.200000
+  op : Calculator = 
+  start_msg : nametag = Aici se afiseaza niste operatii matematice complexe cica
 
