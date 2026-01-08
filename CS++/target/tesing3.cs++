@@ -1,0 +1,26 @@
+agent A:
+PLANT
+    supply x:cash;
+    supply y:cash;
+    func new1()->xen
+    PLANT
+        radio("new function");
+    DEFUSE
+DEFUSE
+
+func test()->xen
+PLANT
+    supply x:A;
+    x.new1();
+DEFUSE
+
+
+
+supply x:A;
+
+func SPAWN()
+PLANT
+
+    call test();
+    x.new1();
+DEFUSE

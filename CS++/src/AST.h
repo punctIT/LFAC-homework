@@ -92,15 +92,14 @@ class ClassMethodCallNode : public ASTNode {
     std::string objName;
     std::string methodName;
     std::vector<ASTNode*> params;
+    SymTable* scope;
 public:
-    ClassMethodCallNode(std::string obj, std::string meth, std::string retType, std::vector<ASTNode*> p) 
-        : objName(obj), methodName(meth), params(p) {
+    ClassMethodCallNode(std::string obj, std::string meth, std::string retType, std::vector<ASTNode*> p, SymTable* s) 
+        : objName(obj), methodName(meth), params(p), scope(s) {
         this->type = retType; 
     }
 
-    Value evaluate() override {
-        return Value::NEW(this->type, ""); 
-    }
+    Value evaluate() override;
 };
 
 class AssignmentNode : public ASTNode {

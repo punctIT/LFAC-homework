@@ -301,11 +301,31 @@ SymTable::~SymTable() {
 
 
 
+string SymTable::call_method_check(string *objName, string *methodName, vector<string> param_types, vector<SymTable *> tables)
+{
+    auto result = check_class_func(objName, methodName, tables);
+    if (!result.first.empty()) {
+        return result.first;
+    }
+    FuncInfo functie = result.second;
+    if(param_types.size() != functie.paramTypes.size()){
+        string error = "Metoda " + *methodName + " din obiectul " + *objName + 
+                       " accepta " + to_string(functie.paramTypes.size()) + " parametri, dar a primit " + 
+                       to_string(param_types.size()) + "!";
+        return error;
+    }
 
+    if(param_types.size() == 0){
+        return "";
+    }
+    for(int i = 0; i < functie.paramTypes.size(); i++){
+        string current_type = functie.paramTypes[i].type;
+        if(param_types[i] != current_type){
+            string error = "Eroare la apelul metodei " + *methodName + ": Parametrul " + to_string(i+1) + 
+                           " este de tipul " + param_types[i] + ", dar functia cere " + current_type + "!";
+            return error;
+        }
+    }
 
-
-
-
-
-
-
+    return "";
+}

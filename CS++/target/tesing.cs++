@@ -84,5 +84,6 @@ PLANT
     peek ( 1 < 2 )
     PLANT   
        radio("TEST DIN IF DIN MAIn");
+       radio(ana are );
     DEFUSE
 DEFUSE
