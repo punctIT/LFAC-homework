@@ -1,0 +1,113 @@
+agent A:
+PLANT
+	supply x:cash;
+	supply y:cash;
+	func A()->xen
+	PLANT
+		x equip 19;
+		y equip 90;
+	DEFUSE
+	
+	func g(z:cash)->cash
+	PLANT
+		score z add 100;
+	DEFUSE
+	
+DEFUSE
+
+func f(z:cash)->cash
+PLANT
+	supply x:cash;
+	supply b:cash;
+	x equip 5;
+	b equip 10;
+	supply steag:flag;
+	
+	peek(steag == Alive)
+	PLANT
+	      score x add b;
+	DEFUSE
+	score z spread 10;
+DEFUSE
+
+agent B:
+PLANT
+	supply b:cash;
+	supply bb:cash;
+	func B()->xen
+	PLANT
+		b equip 5;
+		bb equip 10;
+	DEFUSE
+	
+	func g(z:cash)->cash
+	PLANT
+		supply a:A;
+		supply x:cash;
+		x equip 100;
+		score x add a.x add z;
+	DEFUSE
+	
+	func f(z:cash)->cash
+	PLANT
+		score 200 spread z;
+	DEFUSE
+	
+DEFUSE
+
+func bfunc(b:flag, s:nametag)->nametag
+PLANT
+	peek( b == Alive)
+	PLANT
+		score s;
+	DEFUSE
+	fallback
+	PLANT
+		score "bau";
+	DEFUSE
+DEFUSE
+
+supply fx:elo;
+supply s:nametag;
+supply ix:cash;
+supply b1:flag;
+supply b2:flag;
+
+supply obb:B;
+supply oba:A;
+
+func SPAWN() PLANT
+
+    fx equip 65.0;
+    fx = fx add 10.0 spread fx remove 65.0;
+    radio(fx);
+    
+    
+    s equip "test";
+    radio(s);
+    s equip "otherstr";
+    radio(s);
+    
+    
+    ix equip 10;
+    ix equip ix add (ix add f(ix spread 4)) spread 2 add oba.x spread oba.y add oba.f(10) add obb.b spread obb.bb;
+    
+    oba.x equip f(1000);
+    oba.y = f(100);
+    b2 equip Alive;
+    b1 equip b2 trade !b2;
+    radio(bfunc(b1, "s"));
+    
+    radio(f(ix) add 5 > 5 add obb.b);
+    radio(ix add 5 > ix add 6);
+    radio(b1 == Dead);
+    radio(oba.x == oba.y);
+    
+    radio (ix add 5 > ix add 6 trade (b1 == Dead teamwork f(ix) add 5 > 5 add obb.b) trade oba.x == oba.y);
+    
+    peek(ix add 2 > ix add 5 teamwork ix add 3 > f(45 spread 3) remove 10)
+    PLANT
+    	ix = 100;
+    DEFUSE
+    
+DEFUSE
